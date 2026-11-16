@@ -1,0 +1,136 @@
+% Owner: Lohith P (BT2024248). Every number here is read from workflows/w1_when/outputs/results.json
+% or an output CSV beside it; workflows/w1_when/README.md section 6 gives the key for each.
+\section{W1 When: Can Daily Reports Be Forecast?}
+\label{sec:w1}
+
+\subsection{Question and link to A1}
+
+A1 showed three things about time by eye: a dark first-of-month stripe in the calendar, a long filing delay for identity theft and fraud, and a coverage break after 7 March 2024 \cite{latentxA1}. W1 fits a forecasting model to the daily series, lets the model show where it fails, and uses that failure to separate a recording habit from a real stream of reports. The model then measures the 2024 gap instead of only showing it. \Figureref{fig:w1-workflow} is the unrolled workflow.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.92\textwidth]{../workflows/w1_when/figures/w1_12_workflow.png}
+\caption{W1 workflow, unrolled. Iteration 1 fits a harmonic regression to raw daily counts; its errors on the 1st lead to K1 and, through the feedback loop, to de-heaping the late-reported dates (T2). Iteration 2 refits the same model and measures the 2024 gap.}
+\label{fig:w1-workflow}
+\end{figure*}
+
+\subsection{T1, V1 and M1: a first look and a first model}
+
+T1 counts records per occurrence date, crime family and reporting delay (0, 1, 2-7, 8-30, 31-365 and over 365 days), and separately per report date, family and bureau. V1 (\Figref{fig:w1-stl}) is a robust STL decomposition \cite{cleveland1990} of the daily total with a weekly period, a 13-week trend window and no yearly component, because a 365-day seasonal part fitted to four years would memorise single dates, the 1sts above all. \emph{Why this chart:} a decomposition separates the trend and the weekly cycle from what is left, so dates that no smooth pattern explains stand out in the remainder; the 1sts of the month are marked and sit at the top of it.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.92\textwidth]{../workflows/w1_when/figures/w1_01_decomposition.png}
+\caption{V1. Raw daily reports, 2020-2023, split by robust weekly STL into trend, weekly part and remainder. The 1sts of the month (marked) are the largest positive remainders.}
+\label{fig:w1-stl}
+\end{figure*}
+
+M1 is a dynamic harmonic regression \cite{hyndman2021fpp3}: log daily count on six day-of-week dummies, Fourier terms for the year and a federal holiday dummy, with ARIMA errors. The log scale makes the weekly and yearly effects additive. A KPSS test \cite{kpss1992} rejects level stationarity of the log series (statistic 4.07, $p \le 0.01$), so the errors are differenced. The number of Fourier pairs (1 to 3) and the error order were chosen once by AIC on the raw total of 2020-2022 and then frozen for every variant: one pair and ARIMA(1,1,1) errors. The model is evaluated by rolling origin over 2023: 13 folds of 28 days, each refitted on an expanding window from 1 January 2020. M1 has a mean absolute error (MAE) of 39.1 reports a day against 56.4 for the seasonal-naive baseline (\Tableref{tab:w1-variants}).
+
+\subsection{Diagnostic view and K1}
+
+\Figureref{fig:w1-error} plots M1's mean error by day of month. \emph{Why this chart:} the day of month is not a model input, so grouping the error by it tests whether the model misses something tied to the calendar form. It does. The 1st carries 51\% of M1's squared error, and the mean miss there is 245 reports a day, against 6 on day 4. Days 2 and 3 are also under-forecast (96 and 73).
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{../workflows/w1_when/figures/w1_03_error_by_day.png}
+\caption{Diagnostic. M1 mean error (actual minus forecast) by day of month over the 2023 rolling test. The 1st alone holds 51\% of the squared error.}
+\label{fig:w1-error}
+\end{figure}
+
+To ask why, the day ratios are split by how late the report was filed (\Figref{fig:w1-delay}). Each ratio is a day's mean count over the mean of the reference days 4 to 28 without the 15th, a Whipple-style heaping index \cite{shryock1976}. \emph{Why this chart:} if the 1st were a real peak in reported events, it would not depend on how late the report came; if it is a default date written when the day is forgotten, it should grow with delay. It grows: the 1st is 1.10 for same-day reports, 1.30 at 2-7 days, 1.85 at 8-30 days, 5.26 at 31-365 days and 8.97 beyond a year, and 1 January beyond a year is 55.7. In reports filed more than a week late, days 2 and 3 stay between 1.1 and 1.4.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{../workflows/w1_when/figures/w1_04_delay_gradient.png}
+\caption{Day ratios by reporting delay (log scale). The 1st and 1 January rise steeply with delay; the 2nd and 3rd do not. In the 2-7 day bucket days 1, 2 and 3 are equal (1.30, 1.30, 1.27).}
+\label{fig:w1-delay}
+\end{figure}
+
+\Figureref{fig:w1-family} splits the same ratios by crime family, for reports filed within 7 days and later. \emph{Why this chart:} a heatmap of families by days lets one row that behaves differently stand out. Late reports heap on the 1st in every family, from 2.07 for other theft to 13.34 for sex offences. Prompt reports do not, with one exception: identity theft and fraud is raised on days 1, 2 and 3 together (4.72, 5.21, 4.09). Among identity-theft reports filed within a day this stream is absent in 2020 (days 1-3 at 0.90, 0.90, 1.07), present in 2021 (1.83, 1.65, 1.62) and strongest in 2022 (9.48, 10.69, 7.77) and 2023 (5.43, 7.11, 5.38).
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.75\textwidth]{../workflows/w1_when/figures/w1_05_family_split.png}
+\caption{Day ratios by crime family, reports filed within 7 days (left) and later (right); red is above the reference, blue below, on a log colour scale. Late reports heap on the 1st in every family. Among prompt reports only identity theft and fraud is raised, on days 1, 2 and 3 alike.}
+\label{fig:w1-family}
+\end{figure*}
+
+\textbf{K1.} The model's largest errors are on the 1st, and the excess there is two different things. In late reports the 1st stands alone and grows with delay: a default date written when the day is not remembered. In prompt reports days 1, 2 and 3 rise together, almost entirely in identity theft and fraud and mostly in 2022 and 2023. A prompt report corroborates its date, so this is a real stream of reports. The 2-7 day bucket shows days 1 to 3 raised equally, so below 7 days there is no default signature; that is where the cut goes. A single ``flatten the 1st'' fix would treat both mechanisms as one.
+
+\subsection{Feedback loop and T2: de-heap the recalled dates}
+
+The transformation keeps every record filed within 7 days on its date. For records filed later, per crime family and month, the expected 1st is the month's reference-day mean times a factor $s$, the ratio of the control days 2 and 3 to the reference days within that family and year. The excess above it is the heap. The same is done for the 15th with days 14 and 16. On 1 January the part above a typical 1st of that year is a separate year heap. Month heaps are spread back over the month and year heaps over the year, in proportion to the other days' counts; uniform spreading and dropping the heap are built as variants. The factor $s$ is what keeps the real stream: for identity theft in 2022 it is 3.37, so a 1st up to 3.37 times the reference stays. The factor is not clipped at 1.
+
+The transformation moves 9,878 records, 1.13\% of 2020-2023: 7,505 from 1sts, 925 from 1 January and 1,448 from 15ths. A third are identity theft (3,106) and a fifth sex offences (1,907). Annual totals are unchanged by construction. The day-1 heaping index falls from 1.47 (95\% bootstrap interval 1.42-1.53) to 1.17 (1.12-1.22); uniform spreading gives 1.17 as well. A naive alternative that flattens every 1st of the total to its month's reference level would move 13,183 records and delete 3,409 of the 4,326 prompt identity-theft reports dated on a 1st; ours moves none of them.
+
+\subsection{V2 and M2: the same model on the adjusted series}
+
+M2 is the same frozen specification refitted on the adjusted series, scored on the same 2023 folds. \Tableref{tab:w1-variants} compares six variants. Because each variant forecasts its own target, and a target with the 1st smoothed is easier to hit, the fair comparison scores every variant against the raw series on reference days only.
+
+\begin{table}[!t]
+\caption{Forecast variants on the 2023 rolling test (13 folds of 28 days)}
+\label{tab:w1-variants}
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.1}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+\rowcolor{linknavy!14}Variant & MAE & Ref. MAE & Day-1 & Cov. 95 & LB $p$ \\
+\midrule
+a Seasonal naive, raw & 56.4 & 43.05 & 0.38 & 0.98 & 0.000 \\
+b DHR raw (M1) & 39.1 & 28.41 & 0.51 & 0.96 & 0.000 \\
+c DHR raw, day-1 dummies & 33.2 & 27.92 & 0.10 & 0.98 & 0.630 \\
+d DHR adjusted (M2) & 34.6 & 28.99 & 0.20 & 0.98 & 0.523 \\
+e DHR adjusted, heap dropped & 34.4 & 28.07 & 0.20 & 0.98 & 0.465 \\
+f DHR naive flatten & 32.3 & 29.10 & 0.01 & 0.99 & 0.015 \\
+\bottomrule
+\end{tabular}
+
+\vspace{2pt}
+\parbox{\columnwidth}{\scriptsize MAE: against each variant's own target. Ref.\ MAE: against the raw series on days 4-28 without the 15th. Day-1: share of squared error on the 1st. Cov.\ 95: share of days inside the 95\% interval. LB $p$: Ljung-Box \cite{ljungbox1978} at lag 14 on in-sample residuals.}
+\end{table}
+
+De-heaping does \emph{not} improve accuracy on ordinary days. On reference days every harmonic-regression variant is within about one report a day of the others (27.9 to 29.1), and M2 (28.99) is marginally worse than M1 (28.41). Overall MAE falls from 39.1 to 34.6, but two variants score better still: the naive flatten, whose own target has the 1st smoothed, and the day-1 dummy, which fits the 1st directly. Overall MAE rewards whatever hides the 1st, which is the effect the fair comparison exists to remove. What the transformation changes is where the error sits and what the residuals look like (\Figref{fig:w1-before-after}). \emph{Why this chart:} the same error-by-day view as the diagnostic, with one line per variant, shows directly whether the 1st is still special. The day-1 share of squared error falls from 0.51 to 0.20 and the mean day-1 miss from 245 to 108, the level of days 2 and 3 (102 and 77). The residuals become white (Ljung-Box $p$ from 0.0004 to 0.52) and the 95\% interval narrows from 286 to 237 reports. What remains is a three-day bump of similar size on days 1 to 3, the real stream. The day-1 dummy removes day 1 (8) but leaves days 2 and 3 (103 and 79); the naive flatten pushes day 1 slightly negative ($-$12). All intervals over-cover in 2023 (M1: 0.94 and 0.96 for nominal 0.80 and 0.95), so they are conservative.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{../workflows/w1_when/figures/w1_08_error_before_after.png}
+\caption{V2. Mean error by day of month for M1 on raw, M2 on the de-heaped series and the naive flatten, each against its own target. After de-heaping, days 1, 2 and 3 carry a similar error: the real start-of-month stream.}
+\label{fig:w1-before-after}
+\end{figure}
+
+The monthly share of prompt identity-theft reports dated on days 1-3, segmented by least-squares changepoints with the number of breaks chosen by BIC (dynamic programming in the spirit of Bai and Perron \cite{bai1998}), is 0.11 until October 2021, rises in November 2021 and again in February 2022 to 0.49, and falls in April 2023 to 0.27. Uniform dates would give about 0.10. Press reports describe a wave of electronic benefit card theft in California over the same years, with theft often minutes after benefits are loaded, and a police report required for cash-aid reimbursement until a policy change in late January 2023 \cite{kuang2023}. Los Angeles County staggers cash benefits over the first three days of the month \cite{dpssEBT}, the same three days on which the stream sits. This context is consistent with the stream; the data has no field that says what a report concerns, so it does not prove the link.
+
+\paragraph*{2024 against expected} M2 also gives the counterfactual for 2024: the model fitted to the adjusted 2020-2023 series forecasts 2024, with expected values summed as lognormal means. It is calibrated on reliable records of 1 January to 28 February 2024, all filed before the transition: observed over expected is 1.006, and a second check on records filed by 6 March gives 1.016. Early 2024 matches the model, which is what makes the counterfactual believable. \Figureref{fig:w1-counterfactual} shows actual against expected on two clocks. \emph{Why this chart:} the top panel shows the size of the gap in reports per day, the bottom panel turns it into a coverage ratio whose level shifts a changepoint model can date; the report-date clock is shown beside the occurrence-date clock because late reports of late-2024 events are not yet in the file. The calibrated forecast expects 232,093 records with 2024 occurrence dates (95\% band 207,317-258,245); the legacy file holds 127,567, so about 104,500 are missing (band 79,750-130,678). The band comes from 2,000 simulated paths with the model parameters held fixed, so it understates the full uncertainty. ``Missing'' means not present in this legacy file, most plausibly recorded in the new system \cite{lapddata}; it is not a fall in crime.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.92\textwidth]{../workflows/w1_when/figures/w1_09_counterfactual.png}
+\caption{V2. Top: 2024 records per occurrence date against the calibrated expectation and its 95\% band. Bottom: actual over expected on the occurrence and report clocks, with changepoint levels. Both clocks break at the 7 March transition and settle near 0.42; December falls because the extract ends.}
+\label{fig:w1-counterfactual}
+\end{figure*}
+
+The first break is on 8 March on the occurrence clock and on 7 March on the report clock. The ratio then steps down rather than dropping at once: 0.80 and 0.67 on the occurrence clock, 0.85 and 0.69 on the report clock, before settling at 0.42 from mid May on both. The occurrence clock falls again to 0.37 from 13 October because reports of late-2024 events are not yet in; the report clock does not have that problem. Its coverage from June to November is 0.42 (band 0.36-0.50). BIC chose the maximum of five breaks on the occurrence clock, so further breaks are possible; the first break is not affected.
+
+\paragraph*{Phased by bureau} The same changepoint model run per bureau on the report clock dates the first break at 8 March for Central, 2 April for West, 7 May for South and 14 May for Valley. \Figureref{fig:w1-rollout} shows the model-free view: each division's 2024 monthly report count over the same month of 2023. \emph{Why this chart:} a division by month heatmap grouped by bureau shows whether divisions switch together, and the marked model breaks let the model and the raw counts be compared at a glance. A month in which a bureau switched mixes days before and after. At weekly resolution (week of the year on the report date, 2024 over 2023), every division's first run of three weeks below 0.75 starts in the week containing its bureau's break or the week after: all of West and South in the break week, and Central and Valley over two weeks (Central and Newton, and Devonshire, a week after the rest of their bureau). The dataset page documents only the adoption date of 7 March 2024 \cite{lapddata}; the bureau order is our inference from the data.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.92\textwidth]{../workflows/w1_when/figures/w1_10_rollout.png}
+\caption{V2. Each division's 2024 report count over the same month of 2023, grouped by bureau and ordered by the model's first break (triangles). Divisions fall bureau by bureau: Central in March, West in April, South and Valley in May.}
+\label{fig:w1-rollout}
+\end{figure*}
+
+\paragraph*{Selective by crime type} The report-clock model run per crime family gives the share of expected reports still in the file from June to November 2024: 0.02 for simple assault, 0.04 for burglary and for aggravated assault, robbery and homicide, 0.10 for sex offences, between 0.41 and 0.49 for other, vandalism and identity theft, and 0.70 for other theft, 0.75 for theft from vehicles and 0.83 for vehicle theft. Model-free ratios of June-November 2024 to the same months of 2023 agree in order and size (0.02 to 0.83; the largest difference is 0.05, for theft from vehicles).
+
+\subsection{K2}
+
+\textbf{What the transformation did.} About 1\% of records carry a default date on the 1st, the 15th or 1 January; identity theft and sex offences hold half of them. Part of the start-of-month spike is real: a stream of prompt identity-theft reports in 2022 and 2023 that a naive flattening would have deleted. Separating the two does not make the forecast more accurate on ordinary days. It moves the error off the 1st, leaves white residuals and gives a series that is right for every other view of the data. The gain is knowledge about the data, not a better forecast.
+
+\textbf{What the forecast says about 2024.} The legacy file is missing about 104,500 records of 2024 against a calibrated forecast. The gap is phased, bureau by bureau from 7 March to mid May, and selective: violent and burglary reports are almost absent after the switch while theft reports are mostly present. 2024 after March is therefore not a sample of 2023-style reporting, and no 2024 comparison of crime mix from this file is valid.
+
+\subsection{Limits}
+
+The 7-day cut is a judgement on bucket edges; other cut-offs were not run through the forecast. The factor $s$ uses whole years, so a 2023 forecast origin sees a factor estimated with later months; this touches 0.81\% of 2023 inputs and none of the raw targets of the fair comparison. Bands on the missing count hold parameters fixed. The rollout uses a 0.75 threshold and three weeks. The identity-theft link to benefit theft is context, not a finding. All counts are reports; the forecast measures missing coverage in a legacy file and is not a policing tool.
