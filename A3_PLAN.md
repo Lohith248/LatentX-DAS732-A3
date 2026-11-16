@@ -76,20 +76,26 @@ Numbers marked "pilot" were measured on 16 Nov with a read-only script on the 20
 | Step | Content |
 |---|---|
 | T1 | Daily counts by occurrence date, 2020 to 2023, in total and by crime family |
-| V1 | Daily series with STL panels (trend, weekly, yearly, remainder). Calendar heatmap |
-| M1 | Seasonal-naive baseline, then a seasonal model (statsmodels SARIMAX or ETS with weekly and yearly terms). Rolling-origin test on 2023 |
+| V1 | Daily series with robust STL panels (trend, weekly, remainder), the 1sts marked. No yearly panel: fitted to four years it would memorise single dates |
+| M1 | Seasonal-naive baseline, then a dynamic harmonic regression on log counts with ARIMA errors (day-of-week dummies, yearly Fourier terms, holiday dummy). Rolling-origin test on 2023, 13 folds of 28 days |
 | Diagnostic view | Remainder and forecast error grouped by day of month. Same series by report date |
-| K1 | The largest errors fall on the 1st of every month and on 1 Jan. They are default dates, not events |
-| **Feedback loop T2** | **De-heap the dates.** Per family and month, measure the excess on day 1 over the expected level from days 2 to 28, then redistribute it across the month. Same for 1 Jan across the year. Flag each record as exact or approximate date. Raw series is kept beside the adjusted one |
-| V2 | Before and after: STL remainder, day-of-month profile, forecast error. Then actual 2024 against the forecast with its interval |
-| M2 | Same model refitted on the adjusted series. Counterfactual forecast for 2024 |
-| K2 | How much error was the artefact. How many reports the legacy file is missing in 2024, with a range. When the break happened according to a changepoint test, against the known 7 Mar date |
+| K1 | The largest errors fall on the 1st of every month and on 1 Jan. Split by how late the report was filed, the spike is two different things. In records filed more than a week late the 1st stands far above the 2nd and 3rd: a default date. In records filed within a week, the 1st, 2nd and 3rd are raised together, almost all of it identity theft, visible from 2021 and strongest in 2022 and 2023: a real stream of reports |
+| **Feedback loop T2** | **De-heap the recalled dates, keep the corroborated ones.** Records filed within 7 days keep their date. For records filed later, per crime family and month, the 1st is compared with the 2nd and 3rd (where defaults do not fall). The excess is the default-date heap. It is spread back over the month, and the extra heap on 1 Jan over the year. The 15th gets the same treatment. Raw series is kept beside the adjusted one |
+| V2 | Before and after: day-of-month profile, forecast error by day, model comparison. Identity theft on days 1 to 3 by month. Actual 2024 against the counterfactual with its band, on both clocks (occurrence date and report date). Division by month heatmap of the 2024 gap. Coverage by crime family |
+| M2 | Same model specification refitted on the adjusted series. Counterfactual forecast for 2024, calibrated like for like on the weeks before 7 Mar, in total and per bureau and crime family on the report clock |
+| K2 | Where the error sat and what the transformation did and did not change. What a naive flattening would have deleted. How many reports the legacy file is missing in 2024, as a range. The gap is phased bureau by bureau and selective by crime type |
 
-Statistics: a Whipple-style heaping index per family, chi-square test of day-of-month uniformity before and after, Ljung-Box on residuals, CUSUM or PELT changepoint on the actual to expected ratio.
+Statistics: a Whipple-style heaping index with a bootstrap interval, chi-square test of day-of-month uniformity with its effect size (at this sample size everything is significant, so the effect size is what is reported), Ljung-Box on residuals, interval coverage, and a least-squares changepoint segmentation with the number of breaks chosen by BIC.
 
-Pilot evidence. Day 1 averages 859 reports against 589 for days 2 to 28 (1.46 times). By report date the ratio is 1.04, so the spike is in the dating, not the workload. 22.6% of day-1 records were reported more than 30 days late against 5.3% on other days. 14.3% of identity thefts are dated the 1st (3.3% expected). Occurrences peak on Friday, reports peak on Monday. In 2024, January is 18,926 and December is 4,697.
+Measured by the pipeline (`workflows/w1_when/outputs/results.json`; every number with its key is in the [W1 README](workflows/w1_when/README.md)). Day 1 averages 859 reports against 592 for days 2 to 28. Against the reference days (4 to 28 without the 15th) the 1st is 1.10 for same-day reports, 1.30 at 2 to 7 days, 1.85 at 8 to 30 days, 5.26 at 31 to 365 days, 8.97 beyond a year, and 55.7 on 1 Jan beyond a year. At 2 to 7 days the 1st, 2nd and 3rd are 1.30, 1.30 and 1.27, so there is no default signature and the cut goes at 7 days. Prompt identity theft is 4.72, 5.21 and 4.09 on days 1 to 3; every other family's prompt 1st is between 0.98 and 1.14.
 
-Check that makes the 2024 number believable: A1 Fig 2 found Jan and Feb 2024 at 103% and 101% of the usual level. The forecast must land close to actual in those two months before the gap estimate is trusted.
+What the transformation did. It moves 9,878 records, 1.13% of 2020 to 2023. A naive flattening of the 1st would also have removed 3,409 of the 4,326 prompt identity-theft reports dated on a 1st. De-heaping does not make the forecast more accurate on ordinary days (MAE 28.99 against 28.41 on reference days, against the raw series). It moves the error off the 1st (51% of squared error down to 20%) and leaves white residuals. What remains is a three-day bump on days 1 to 3, the real stream. The gain is knowledge about the data, not a better forecast, and the report says so.
+
+Outside context for the identity-theft stream, cited and not claimed as proven: California public-benefit (EBT) card theft rose sharply from mid 2021 to 2022, a police report was required for cash-aid reimbursement until late January 2023 (CalMatters, 30 Jan 2023), and Los Angeles County loads cash benefits over the first three days of the month (DPSS ePolicy 44-302.1).
+
+2024. Reliable records of 1 Jan to 28 Feb 2024 run at 1.006 of the model's expectation, and records filed by 6 Mar at 1.016, so early 2024 matches the model. Against the calibrated forecast the legacy file is missing about 104,500 records with 2024 occurrence dates (band 79,750 to 130,678, parameters held fixed). The gap is phased: first breaks on the report clock are 8 Mar for Central bureau, 2 Apr for West, 7 May for South and 14 May for Valley, and every division switches in its bureau's break week or the next. It is selective: from June to November 2024 the file holds 0.02 of expected simple assault reports and 0.83 of expected vehicle theft reports. The dataset page documents only the 7 Mar adoption date; the bureau order is our inference.
+
+Two traps the pipeline must respect. The report-date series is short at the start of 2020, because reports of 2019 crimes are not in the file, so report-date models train from 2021. And 2024 is a leap year, so comparisons use daily rates.
 
 ### W2 Where - Sri Charan
 
@@ -99,17 +105,19 @@ Check that makes the 2024 number believable: A1 Fig 2 found Jan and Feb 2024 at 
 |---|---|
 | T1 | Valid coordinates only (drop the 0,0 rows), projected to metres |
 | V1 | Density map of incidents |
-| M1 | DBSCAN hotspots, run on unique coordinates with their counts as weights |
-| Diagnostic view | Rows per unique coordinate, as a ranked curve. How many unique coordinates each "hotspot" contains |
-| K1 | Hotspots are stacks of records on single hundred-block points, and they repeat A1's volume map. Point density measures the geocoder and volume |
-| **Feedback loop T2** | **Change the unit and remove volume.** Aggregate to the 1,207 reporting districts. Build each district's profile: share by crime family, share by time of day, weekend share, premise mix. Drop districts below a minimum count. Apply the centred log-ratio transform so shares can be clustered properly |
-| V2 | Map of district types. PCA scatter. Heatmap of the type profiles. Silhouette and stability chart for the choice of k |
-| M2 | k-means and Ward clustering on the profiles. k chosen by silhouette and bootstrap stability, not by eye |
-| K2 | A small number of crime-mix regimes that cut across the 21 division borders used in A1 |
+| M1 | DBSCAN hotspots, run on unique coordinates with their counts as weights, at several radii |
+| Diagnostic view | Rows per unique coordinate, as a ranked curve. The clusters at 50, 100 and 200 m side by side. The largest stacks by name |
+| K1 | A hotspot is whatever the radius says: single addresses at 50 m, half the city at 200 m. Either way it ranks places by volume, as A1 already did. One coordinate stands for a whole hundred-block, mall or station, so distance measures address granularity |
+| **Feedback loop T2** | **Change the unit and remove volume.** Aggregate to reporting districts. Count by crime family, keep districts above a minimum count, turn counts into shares, apply the centred log-ratio transform so shares can be clustered properly |
+| V2 | Maps of the first two principal components. Map of district types. PCA biplot. Heatmap of the type profiles. Silhouette and stability chart for the choice of k |
+| M2 | PCA, then k-means with Ward as a cross-check. k chosen by silhouette and bootstrap stability, not by eye |
+| K2 | Crime mix varies along a few axes and is spatially coherent. The types do not follow volume and do not follow the 21 division borders used in A1 |
 
-Statistics: Moran's I with a permutation test on the cluster types. Coordinates are not given to the clustering, so if neighbours still share a type, that is a finding about space and not something we built in. Cross-tabulation of type against division.
+Statistics: a join-count permutation test on the types and Moran's I on the principal components. Coordinates are not given to the clustering, so if neighbours still share a type, that is a finding about space and not something we built in. NMI of type against volume and against division.
 
-Pilot evidence. 875,087 valid rows sit on only 76,404 unique coordinates (11.5 rows each). 5,467 points hold half of all rows. The largest single point has 1,443 records. District volume is very uneven: median 616, 5th percentile 2, so a minimum-count filter is needed.
+Pilot evidence. 875,087 valid rows sit on only 76,404 unique coordinates. At 50 m, 72% of DBSCAN clusters have three or fewer coordinates; at 200 m one cluster holds 51% of all records. The largest stacks are Union Station and six shopping centres. Hotspot records per division track division totals (Spearman 0.79). After the transformation, 938 districts with 300 or more records hold 96.3% of records. Clustering them on counts follows volume (NMI 0.52); on the log-ratio mix it does not (0.03). 57.0% of a district's six nearest districts share its type against 27.5% by chance. The silhouette is only 0.16 to 0.25, so the result is presented as a gradient cut into groups, not as sharp types.
+
+Full handoff: [workflows/w2_where/README.md](workflows/w2_where/README.md).
 
 ### W3 What - R Anish Reddy
 
@@ -121,17 +129,19 @@ Pilot evidence. 875,087 valid rows sit on only 76,404 unique coordinates (11.5 r
 | V1 | Confusion matrix heatmap. Permutation importance chart |
 | M1 | Classifier for crime family (multinomial logistic baseline, then gradient boosted trees), stratified split by time |
 | Diagnostic view | For each MO code, the share of its records in a single family (purity), against how common it is. Missing-field rates by family |
-| K1 | The score is high for the wrong reason. The model reads the paperwork: a blank MO field means vehicle theft, some codes restate the crime type, and a few generic codes are on a third of all records |
-| **Feedback loop T2** | **Remove the paperwork signal.** Drop codes whose purity is above a threshold (they define the family) and codes above a frequency threshold (they say nothing). Weight the rest by TF-IDF. Recode structural blanks as their own category and take vehicle theft out of the MO analysis instead of imputing it |
-| V2 | Network of MO codes that occur together, coloured by community. Heatmap of MO signatures against crime families. Rule scatter (support, confidence, lift) |
-| M2 | Association rules (FP-growth) on the cleaned baskets. Optional: the classifier again on honest features |
-| K2 | Which crime families are different behaviour, and which differ mainly on paper. MO signatures that span several families |
+| K1 | The score is high for the wrong reason. The model reads the paperwork: blank fields mean vehicle theft, the weapon field is filled for every assault, some codes restate the crime type, and a few generic codes are on a third of all records |
+| **Feedback loop T2** | **Remove the paperwork signal.** Drop codes whose purity is above a threshold (they name the family) and codes above a frequency threshold (they say nothing). Weight the rest by TF-IDF. Treat blank MO as structural and take vehicle theft out of the MO analysis instead of imputing it |
+| V2 | Lift heatmap of cleaned codes against crime families. Rule scatter (support, confidence, lift). Confusion matrices before and after |
+| M2 | Association rules (FP-growth) on the cleaned baskets. The classifier again on the cleaned codes, as a measuring instrument |
+| K2 | Which crime families are different behaviour, and which differ mainly on paper. MO patterns that span several families |
 
 Statistics: Cramer's V between missingness and family, lift with a minimum-support rule, a comparison of rule sets before and after cleaning.
 
-Pilot evidence. 86.1% of records have MO codes, but 99.5% of the 93,674 vehicle thefts have none. 731 distinct codes, 175 of them on 1,000 or more records. Code 1822 is on 39.7% of coded records and 0344 on 34.2%. Status is "investigation continued" for 78.7%.
+Pilot evidence (train 2020 to 2022, test 2023). Accuracy is 0.138 for the majority class, 0.302 from three blank-field flags alone, 0.599 from context, 0.871 from context and MO codes. 95.4% of vehicle thefts have no MO codes. The weapon field is filled for 99.9% of simple assaults and 0.3% of vehicle thefts. 46 of the 215 common codes have 90% or more of their records in one family. After cleaning, 167 codes remain and accuracy on coded records falls from 0.851 to 0.677; what the model then confuses (other theft with identity theft, aggravated with simple assault) is the finding.
 
 Not used as a predictor anywhere: victim descent. Case status is not predicted.
+
+Full handoff: [workflows/w3_what/README.md](workflows/w3_what/README.md).
 
 ## 5. Who does what
 
@@ -147,39 +157,48 @@ Not used as a predictor anywhere: victim descent. Case status is not predicted.
 
 Same split as A1 (When, Where, What), so each member builds on their own A1 figures.
 
+The split is not equal on purpose. Lohith's part goes first and carries everything the other two plug into: the prepared data, the plot style, the workflow-diagram function, the app shell, the verify script and the report skeleton. W1 is finished first as the reference implementation, so W2 and W3 start from a working example and a handoff file with their pilot numbers, not from a blank folder. Sri Charan and Anish then spend their time on analysis and understanding, not on setup.
+
 ### What each member does personally, for their own workflow
 
+The AI may implement and draft. A section is done only when its owner has done all of the following.
+
 1. Runs the pipeline and the app page on their own laptop.
-2. Makes the analytic choices by looking at the diagnostic views, and writes each one with its reason in `workflows/<w>/DECISIONS.md`. Examples: the de-heaping rule, k, the purity threshold.
-3. Writes the K1 and K2 inferences in their own words, from the figures, before any report text is drafted.
-4. Checks every number in their section against the pipeline output.
-5. Draws their unrolled workflow diagram.
+2. Reads every decision in their workflow `README.md` against the diagnostic views, changes the ones they disagree with, and can give the reason for each without notes. Examples: the 7-day rule, k, the purity threshold.
+3. Rewrites the K1 and K2 inferences in their own words and checks them against the figures.
+4. Checks every number in their report section against `outputs/results.json`.
+5. Supplies the wording for their unrolled workflow diagram.
 6. Records their video segment and runs their page in the live demo.
 7. Answers their viva question bank aloud, and explains one other member's feedback loop in two minutes.
 8. Commits from their own GitHub account on their own branch.
 
 ### AI
 
-- **Advisor, Fable 5.2 at high effort**: this plan, a review at each gate in section 9, and a final audit against the rubric. It challenges inferences. It does not write the deliverables.
-- **Implementer and writer, Opus 5.5 at medium effort**: pipeline and app code, figure code, report drafting from the members' decision logs and inference notes, slide drafts.
-- AI does not choose parameters without the member's recorded reason, does not write the inferences first, and does not sit the viva.
-- Each member fills in the course AI disclosure form truthfully. What the AI wrote is declared as written by AI.
+- **Advisor, Fable 5.2 at high effort**: this plan, the method for each workflow, pilots on the real data, code and result review, and a final audit against the rubric. It challenges inferences.
+- **Implementer and writer, Opus 5.5 at medium effort**: pipeline and app code, figure code, report and slide drafts.
+- The AI does not sit the viva. Anything it wrote that the owner cannot explain is a liability, so point 2 above is not optional.
+- Each member fills in the course AI disclosure form truthfully at the end. What the AI wrote is declared as written by AI.
 
 ## 6. Application, repo and git
 
 **Application.** One Streamlit app, one page per workflow plus an overview page with the workflow diagram. Each page shows iteration 1, the diagnostic, the transformation as a control the presenter changes live, and iteration 2. Heavy steps are precomputed to parquet so the demo runs offline and fast. Maps use the local polygon file, no web tiles. `python run_all.py` rebuilds every table and figure from the frozen CSV, which covers the brief's optional "one script for the whole workflow".
 
-**Layout** (created as the work starts, not before):
+**Layout.**
 
 ```
-shared/            prepare.py (CSV to incident parquet), paths, figure style
-workflows/w1_when/ w2_where/ w3_what/   build.py, DECISIONS.md, INFERENCES.md
+shared/            paths.py, prepare.py (CSV to incident parquet), style.py, workflow_diagram.py
+data/reference/    small lookup tables (crime family, bureau, premise family, polygons, MO codes)
+workflows/<w>/     README.md (method, decisions, inferences, viva questions)
+                   build.py and the modules it runs, figures.py
+                   outputs/ (small result tables and results.json), figures/ (PNG exports)
 app/               Home.py, pages/1_When.py, 2_Where.py, 3_What.py
-report/            LaTeX, sections/w1.tex w2.tex w3.tex, refs.bib
-images/            FigN.png, numbered as in the report
-tests/             verify.py
+report/            main.tex, sections/, refs.bib, collect_images.py
+images/            FigN.png in report order, written by report/collect_images.py at assembly
+tests/             unit tests, app smoke test, verify.py (checks against the real data)
 run_all.py
 ```
+
+Each workflow has one `README.md` instead of separate decision and inference files. Figures keep descriptive names inside their workflow; the report order alone decides the `FigN` numbers, in one place, at assembly.
 
 **Git.** This folder is its own repository with a private GitHub remote. It is nested inside the course folder, whose repository is the public A1 one, so nothing from A3 goes there.
 
@@ -211,10 +230,10 @@ run_all.py
 
 | Date | Work | Gate |
 |---|---|---|
-| Mon 16 Nov | Plan, repo | Plan pushed |
-| Tue 17 | Team reads plan, confirms split. Environment, `prepare.py`, `verify.py`. Supplementary data fetched | G0: everyone runs `prepare.py` and gets 1,004,894 and 877,327 rows |
-| Wed 18, Thu 19 | Iteration 1 in each workflow: V1, M1, diagnostic view | G1 Thu night: each member's K1 note written and reviewed by the advisor |
-| Fri 20, Sat 21 | Transformation and iteration 2 | G2 Sat night: before and after evidence holds, decisions logged |
+| Mon 16 Nov | Plan, repo. Shared platform and all of W1 built as the reference. Pilots and handoffs for W2 and W3 | W1 passes its tests and verify |
+| Tue 17 | Team reads plan and W1. Everyone sets up the environment. Lohith reviews W1 line by line | G0: everyone runs `run_all.py` and gets 1,004,894 and 877,327 rows |
+| Wed 18, Thu 19 | W2 and W3 iteration 1: V1, M1, diagnostic view. Supplementary data fetched | G1 Thu night: K1 for W2 and W3 reviewed by the advisor |
+| Fri 20, Sat 21 | W2 and W3 transformation and iteration 2 | G2 Sat night: before and after evidence holds, decisions recorded |
 | Sun 22 | App pages joined, workflow diagrams, figure candidates | G3: full demo run-through, offline |
 | Mon 23, Tue 24 | Figures frozen Monday. Report drafted and edited | G4: report complete, every number traced |
 | Wed 25 | Slides, video recorded. Advisor rubric audit | G5: audit issues listed |
