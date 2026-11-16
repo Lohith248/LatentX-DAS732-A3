@@ -16,7 +16,7 @@ Set by Lohith on 16 Nov 2026. This replaces the global "never use Fable" rule in
 - Sri Charan, BT2024143: W2 Where, supplementary data, images folder.
 - R Anish Reddy, BT2024228: W3 What, report assembly.
 
-The AI implements and drafts. The member chooses parameters, writes the inferences first, and checks the numbers. Do not write a K1 or K2 inference, or pick a threshold, that the member has not recorded in their `DECISIONS.md` or `INFERENCES.md`. Keep AI disclosures truthful.
+The AI implements and drafts, including decisions and inferences, in each workflow's `README.md`. A section counts as done only when its owner has checked every decision and number and can explain it without notes. Report what the data shows even when it goes against the plan; never tune toward an expected result. Keep AI disclosures truthful.
 
 ## Data rules
 
@@ -32,4 +32,9 @@ Single hyphens, never en or em dashes. Clickable figure and table references thr
 
 ## Verify
 
-No check exists yet. The first implementation task is `tests/verify.py`: assert the source hash, 1,004,894 total rows, 877,327 rows in 2020 to 2023, and then each workflow's headline numbers as they are fixed. Until it exists, say that nothing was verified.
+After `python run_all.py`:
+
+- `.venv/Scripts/python.exe -m unittest discover -s tests -v` (includes the app smoke test)
+- `.venv/Scripts/python.exe tests/verify.py`
+
+App: `.venv/Scripts/streamlit.exe run app/Home.py`.
