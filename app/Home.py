@@ -1,0 +1,70 @@
+"""LatentX A3 app, home page. Run: .venv/Scripts/streamlit.exe run app/Home.py
+
+Reads only small committed outputs, so it works offline and without data/processed/.
+"""
+import re
+import sys
+from pathlib import Path
+
+import pandas as pd
+import streamlit as st
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from shared.paths import CORE_END, CORE_START  # noqa: E402
+from shared.workflow_diagram import TEAM_LABELS, workflow_figure  # noqa: E402
+from workflows.w1_when import data  # noqa: E402
+
+st.set_page_config(page_title="LatentX A3", layout="wide")
+
+
+@st.cache_data
+def team_question() -> str:
+    """The question exactly as README.md states it."""
+    match = re.search(r"\*\*Question\.\*\*\s*(.+)", (ROOT / "README.md").read_text(encoding="utf-8"))
+    return match.group(1).strip() if match else ""
+
+
+@st.cache_data
+def prepare_stats() -> dict:
+    return data.prepare_stats()
+
+
+st.title("LatentX: what the model learns from the recording process")
+st.markdown(f"**Team question.** {team_question()}")
+
+st.subheader("The shared workflow")
+st.plotly_chart(workflow_figure(TEAM_LABELS), width="stretch")
+st.caption("Each workflow runs the same loop: a first model, a diagnostic that shows it learned an "
+           "artefact of how records are made, a transformation, and a second look.")
+
+st.subheader("Three workflows")
+st.dataframe(pd.DataFrame([
+    {"Workflow": "W1 When", "Owner": "Lohith P", "First model": "Daily forecast of reports",
+     "Inference": "Errors sit on the 1st: default dates in late reports",
+     "Transformation": "De-heap recalled dates, keep prompt reports",
+     "Second look": "Same model on adjusted data; 2024 counterfactual on two clocks"},
+    {"Workflow": "W2 Where", "Owner": "Sri Charan", "First model": "DBSCAN hotspots",
+     "Inference": "Hotspots are stacks of records on single geocoded points",
+     "Transformation": "District profiles of crime mix, volume removed",
+     "Second look": "Clusters of district types"},
+    {"Workflow": "W3 What", "Owner": "R Anish Reddy", "First model": "Crime-family classifier",
+     "Inference": "The classifier reads the paperwork, not the behaviour",
+     "Transformation": "Drop codes that restate the family or say nothing",
+     "Second look": "MO co-occurrence network and association rules"},
+]), hide_index=True, width="stretch")
+
+st.subheader("Data")
+stats = prepare_stats()
+years = stats["rows_by_occurrence_year"]
+cols = st.columns(3)
+cols[0].metric("Records in the frozen LAPD file", f"{stats['rows']:,}")
+cols[1].metric(f"Comparable window ({CORE_START[:4]}-{CORE_END[:4]})", f"{stats['rows_in_core']:,}")
+cols[2].metric("Records with no usable coordinates", f"{stats['null_counts']['lat']:,}")
+st.dataframe(pd.DataFrame({"Occurrence year": list(years), "Records": list(years.values())}),
+             hide_index=True)
+st.caption(f"The last year, {max(years)}, is incomplete: LAPD moved to a new records system in March, "
+           "and the legacy file stops filling up. Counts are reports, not crime.")
+
+st.info("Use the sidebar to open a workflow page. Each page runs top to bottom in workflow order.")
