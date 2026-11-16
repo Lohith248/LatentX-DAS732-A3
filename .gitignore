@@ -1,0 +1,30 @@
+# Secrets
+.env
+.env.*
+.streamlit/secrets.toml
+
+# Too large for GitHub, or rebuilt by the pipeline
+Crime_Data_from_2020_to_2024.csv
+data/raw/
+data/processed/
+*.parquet
+*.mp4
+*.mov
+*.zip
+
+# Local
+.venv/
+__pycache__/
+*.pyc
+tmp/
+.DS_Store
+Thumbs.db
+
+# LaTeX build
+*.aux
+*.log
+*.out
+*.toc
+*.bbl
+*.blg
+*.synctex.gz
