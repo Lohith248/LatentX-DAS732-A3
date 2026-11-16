@@ -1,0 +1,99 @@
+\documentclass[conference]{IEEEtran}
+
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage[table]{xcolor}
+\usepackage{cite}
+\usepackage{xurl}
+\usepackage{microtype}
+\usepackage{placeins}
+\usepackage{balance}
+\usepackage{dblfloatfix}
+\usepackage{amssymb}
+\newcommand{\cbYes}{\mbox{\ooalign{$\square$\cr\hidewidth\raisebox{0.4ex}{\scriptsize$\checkmark$}\hidewidth\cr}}}
+\newcommand{\cbNo}{\mbox{$\square$}}
+
+\definecolor{linknavy}{HTML}{294F6D}
+\usepackage[
+  colorlinks=true,
+  linkcolor=linknavy,
+  citecolor=linknavy,
+  urlcolor=linknavy
+]{hyperref}
+\hypersetup{
+  pdftitle={What the Model Learns: Recording Artefacts and Real Patterns in LAPD Crime Reports, 2020-2024},
+  pdfauthor={Team LatentX}
+}
+
+\urlstyle{same}
+\raggedbottom
+\emergencystretch=1em
+
+% Clickable references, as in the A1 report.
+\newcommand{\Figref}[1]{\hyperref[#1]{Fig.~\ref*{#1}}}
+\newcommand{\Figureref}[1]{\hyperref[#1]{Figure~\ref*{#1}}}
+\newcommand{\Figrange}[2]{\hyperref[#1]{Figs.~\ref*{#1}}-\hyperref[#2]{\ref*{#2}}}
+\newcommand{\Tableref}[1]{\hyperref[#1]{Table~\ref*{#1}}}
+
+\setcounter{topnumber}{2}
+\setcounter{dbltopnumber}{2}
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\dbltopfraction}{0.92}
+\renewcommand{\textfraction}{0.06}
+\renewcommand{\floatpagefraction}{0.75}
+\renewcommand{\dblfloatpagefraction}{0.75}
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\dbltextfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
+\setlength{\dblfloatsep}{8pt plus 2pt minus 2pt}
+\extrafloats{50}
+
+\title{What the Model Learns: Recording Artefacts and Real Patterns in LAPD Crime Reports, 2020-2024}
+
+\author{
+\IEEEauthorblockN{\Large Team LatentX}
+\IEEEauthorblockA{
+DAS732 Data Visualization, International Institute of Information Technology Bangalore\\
+Term 1 2026-27, Assignment 3\\[0.8ex]
+{\small
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{@{}lll@{}}
+\toprule
+\rowcolor{linknavy!14}Member & Roll & Workflow \\
+\midrule
+Lohith P & BT2024248 & W1 When \\
+Sri Charan & BT2024143 & W2 Where \\
+R Anish Reddy & BT2024228 & W3 What \\
+\bottomrule
+\end{tabular}}
+}
+}
+
+\begin{document}
+\maketitle
+
+% Order follows A3_PLAN.md section 8. collect_images.py reads these \input lines in order
+% to number the figures, so keep one \input per line.
+\input{sections/abstract}
+\input{sections/introduction}
+\input{sections/data}
+\input{sections/team_workflow}
+\input{sections/w1_when}
+\input{sections/w2_where}
+\input{sections/w3_what}
+\input{sections/synthesis}
+\input{sections/limits}
+\input{sections/contributions}
+\input{sections/ai_disclosure}
+
+\clearpage
+\appendices
+\input{sections/appendix_a1}
+
+\balance
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+\end{document}
