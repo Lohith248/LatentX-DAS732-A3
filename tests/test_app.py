@@ -1,6 +1,6 @@
-"""Smoke test: both app pages run without exceptions, also after each control changes once.
+"""Smoke test: every app page runs without exceptions, also after each control changes once.
 
-Needs the committed W1 outputs (run the W1 build first). Run: python -m unittest discover -s tests -v
+Needs the committed W1 and W2 outputs (run run_all.py first). Run: python -m unittest discover -s tests -v
 """
 import unittest
 from pathlib import Path
@@ -27,6 +27,14 @@ class AppTests(unittest.TestCase):
                    ("radio", "reliable_days", 30),
                    ("radio", "method", "drop"),
                    ("selectbox", "live_family", "Sex offences")]
+        for kind, key, value in changes:
+            getattr(at, kind)(key=key).set_value(value)
+            self.run_page(at)
+
+    def test_where_page_and_controls(self):
+        at = self.run_page(AppTest.from_file(str(APP / "pages" / "2_Where.py")))
+        changes = [("select_slider", "radius", 200), ("select_slider", "min_records", 50),
+                   ("select_slider", "min_district", 1000), ("slider", "k", 5)]
         for kind, key, value in changes:
             getattr(at, kind)(key=key).set_value(value)
             self.run_page(at)

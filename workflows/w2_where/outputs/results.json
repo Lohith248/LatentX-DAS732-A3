@@ -1,0 +1,651 @@
+{
+  "data": {
+    "core_records": 877327,
+    "located_records": 875087,
+    "unlocated_records": 2240,
+    "polygons": 1135,
+    "district_codes": 1207,
+    "codes_without_polygon": 72,
+    "records_without_polygon": 1994
+  },
+  "iteration1": {
+    "concentration": {
+      "coordinates": 76404,
+      "records": 875087,
+      "coords_with_100_plus": 1054,
+      "share_records_on_100_plus": 0.2302,
+      "share_records_top_1pct_coords": 0.1941,
+      "coords_holding_half_of_records": 5468,
+      "single_record_coords": 18085
+    },
+    "top_stacks": [
+      {
+        "top_location": "800 N ALAMEDA ST",
+        "place": "Union Station",
+        "area_name": "Central",
+        "records": 1443,
+        "addresses": 2,
+        "top_family": "Simple assault",
+        "top_family_share": 0.3375
+      },
+      {
+        "top_location": "700 S FIGUEROA ST",
+        "place": "FIGat7th mall",
+        "area_name": "Central",
+        "records": 1224,
+        "addresses": 27,
+        "top_family": "Other theft",
+        "top_family_share": 0.6985
+      },
+      {
+        "top_location": "9300 TAMPA AV",
+        "place": "Northridge Fashion Center",
+        "area_name": "Devonshire",
+        "records": 1111,
+        "addresses": 18,
+        "top_family": "Other theft",
+        "top_family_share": 0.5833
+      },
+      {
+        "top_location": "10200 SANTA MONICA BL",
+        "place": "Westfield Century City",
+        "area_name": "West LA",
+        "records": 1041,
+        "addresses": 2,
+        "top_family": "Other theft",
+        "top_family_share": 0.7426
+      },
+      {
+        "top_location": "6800 HOLLYWOOD BL",
+        "place": "Ovation Hollywood",
+        "area_name": "Hollywood",
+        "records": 974,
+        "addresses": 8,
+        "top_family": "Other theft",
+        "top_family_share": 0.231
+      },
+      {
+        "top_location": "100 THE GROVE DR",
+        "place": "The Grove",
+        "area_name": "Wilshire",
+        "records": 964,
+        "addresses": 1,
+        "top_family": "Other theft",
+        "top_family_share": 0.7884
+      },
+      {
+        "top_location": "700 W 7TH ST",
+        "place": "The Bloc",
+        "area_name": "Central",
+        "records": 946,
+        "addresses": 8,
+        "top_family": "Other theft",
+        "top_family_share": 0.5708
+      },
+      {
+        "top_location": "11800 SANTA MONICA BL",
+        "place": null,
+        "area_name": "West LA",
+        "records": 933,
+        "addresses": 3,
+        "top_family": "Other theft",
+        "top_family_share": 0.9582
+      },
+      {
+        "top_location": "6600 TOPANGA CANYON BL",
+        "place": "Westfield Topanga",
+        "area_name": "Topanga",
+        "records": 888,
+        "addresses": 2,
+        "top_family": "Other theft",
+        "top_family_share": 0.509
+      },
+      {
+        "top_location": "400 S LA BREA AV",
+        "place": null,
+        "area_name": "Wilshire",
+        "records": 780,
+        "addresses": 5,
+        "top_family": "Other theft",
+        "top_family_share": 0.9128
+      },
+      {
+        "top_location": "600 S ALVARADO ST",
+        "place": null,
+        "area_name": "Rampart",
+        "records": 736,
+        "addresses": 10,
+        "top_family": "Other",
+        "top_family_share": 0.3927
+      },
+      {
+        "top_location": "600 S SAN PEDRO ST",
+        "place": null,
+        "area_name": "Central",
+        "records": 732,
+        "addresses": 13,
+        "top_family": "Simple assault",
+        "top_family_share": 0.2828
+      }
+    ],
+    "dbscan_grid": [
+      {
+        "radius_m": 25,
+        "min_records": 50,
+        "clusters": 3584,
+        "share_small": 0.9375,
+        "largest_share": 0.0019,
+        "clustered_share": 0.4474,
+        "median_coordinates": 1.0,
+        "division_spearman": 0.8078
+      },
+      {
+        "radius_m": 25,
+        "min_records": 100,
+        "clusters": 1205,
+        "share_small": 0.9286,
+        "largest_share": 0.0019,
+        "clustered_share": 0.2624,
+        "median_coordinates": 1.0,
+        "division_spearman": 0.7221
+      },
+      {
+        "radius_m": 25,
+        "min_records": 200,
+        "clusters": 348,
+        "share_small": 0.9397,
+        "largest_share": 0.0019,
+        "clustered_share": 0.131,
+        "median_coordinates": 1.0,
+        "division_spearman": 0.6494
+      },
+      {
+        "radius_m": 50,
+        "min_records": 50,
+        "clusters": 3941,
+        "share_small": 0.7506,
+        "largest_share": 0.0019,
+        "clustered_share": 0.5145,
+        "median_coordinates": 2.0,
+        "division_spearman": 0.8844
+      },
+      {
+        "radius_m": 50,
+        "min_records": 100,
+        "clusters": 1400,
+        "share_small": 0.7221,
+        "largest_share": 0.0019,
+        "clustered_share": 0.3104,
+        "median_coordinates": 2.0,
+        "division_spearman": 0.7948
+      },
+      {
+        "radius_m": 50,
+        "min_records": 200,
+        "clusters": 415,
+        "share_small": 0.7084,
+        "largest_share": 0.0019,
+        "clustered_share": 0.1564,
+        "median_coordinates": 2.0,
+        "division_spearman": 0.6935
+      },
+      {
+        "radius_m": 100,
+        "min_records": 50,
+        "clusters": 3583,
+        "share_small": 0.3525,
+        "largest_share": 0.0329,
+        "clustered_share": 0.7081,
+        "median_coordinates": 5.0,
+        "division_spearman": 0.9208
+      },
+      {
+        "radius_m": 100,
+        "min_records": 100,
+        "clusters": 1746,
+        "share_small": 0.2635,
+        "largest_share": 0.0275,
+        "clustered_share": 0.4935,
+        "median_coordinates": 6.0,
+        "division_spearman": 0.8792
+      },
+      {
+        "radius_m": 100,
+        "min_records": 200,
+        "clusters": 556,
+        "share_small": 0.1924,
+        "largest_share": 0.0157,
+        "clustered_share": 0.2605,
+        "median_coordinates": 7.0,
+        "division_spearman": 0.8675
+      },
+      {
+        "radius_m": 150,
+        "min_records": 50,
+        "clusters": 1350,
+        "share_small": 0.1222,
+        "largest_share": 0.4514,
+        "clustered_share": 0.8912,
+        "median_coordinates": 10.0,
+        "division_spearman": 0.9714
+      },
+      {
+        "radius_m": 150,
+        "min_records": 100,
+        "clusters": 1078,
+        "share_small": 0.0918,
+        "largest_share": 0.2587,
+        "clustered_share": 0.7585,
+        "median_coordinates": 11.0,
+        "division_spearman": 0.9104
+      },
+      {
+        "radius_m": 150,
+        "min_records": 200,
+        "clusters": 673,
+        "share_small": 0.0401,
+        "largest_share": 0.1069,
+        "clustered_share": 0.5124,
+        "median_coordinates": 14.0,
+        "division_spearman": 0.8636
+      },
+      {
+        "radius_m": 200,
+        "min_records": 50,
+        "clusters": 466,
+        "share_small": 0.118,
+        "largest_share": 0.6074,
+        "clustered_share": 0.9532,
+        "median_coordinates": 13.0,
+        "division_spearman": 0.9818
+      },
+      {
+        "radius_m": 200,
+        "min_records": 100,
+        "clusters": 540,
+        "share_small": 0.0444,
+        "largest_share": 0.5112,
+        "clustered_share": 0.8719,
+        "median_coordinates": 20.0,
+        "division_spearman": 0.9494
+      },
+      {
+        "radius_m": 200,
+        "min_records": 200,
+        "clusters": 444,
+        "share_small": 0.0135,
+        "largest_share": 0.3251,
+        "clustered_share": 0.6947,
+        "median_coordinates": 22.0,
+        "division_spearman": 0.8909
+      },
+      {
+        "radius_m": 300,
+        "min_records": 50,
+        "clusters": 101,
+        "share_small": 0.1386,
+        "largest_share": 0.659,
+        "clustered_share": 0.989,
+        "median_coordinates": 15.0,
+        "division_spearman": 0.9987
+      },
+      {
+        "radius_m": 300,
+        "min_records": 100,
+        "clusters": 87,
+        "share_small": 0.046,
+        "largest_share": 0.6369,
+        "clustered_share": 0.9685,
+        "median_coordinates": 32.0,
+        "division_spearman": 0.9831
+      },
+      {
+        "radius_m": 300,
+        "min_records": 200,
+        "clusters": 136,
+        "share_small": 0.0074,
+        "largest_share": 0.5891,
+        "clustered_share": 0.9108,
+        "median_coordinates": 45.0,
+        "division_spearman": 0.9714
+      }
+    ],
+    "dbscan_figure": {
+      "50": {
+        "min_records": 100.0,
+        "clusters": 1400.0,
+        "share_small": 0.7221,
+        "largest_share": 0.0019,
+        "clustered_share": 0.3104,
+        "median_coordinates": 2.0,
+        "division_spearman": 0.7948
+      },
+      "100": {
+        "min_records": 100.0,
+        "clusters": 1746.0,
+        "share_small": 0.2635,
+        "largest_share": 0.0275,
+        "clustered_share": 0.4935,
+        "median_coordinates": 6.0,
+        "division_spearman": 0.8792
+      },
+      "200": {
+        "min_records": 100.0,
+        "clusters": 540.0,
+        "share_small": 0.0444,
+        "largest_share": 0.5112,
+        "clustered_share": 0.8719,
+        "median_coordinates": 20.0,
+        "division_spearman": 0.9494
+      }
+    }
+  },
+  "iteration2": {
+    "min_district_records": 300,
+    "pseudocount": 0.5,
+    "districts_kept": 938,
+    "districts_all": 1207,
+    "share_records_kept": 0.963,
+    "min_cell_kept": 1,
+    "kept_without_polygon": [
+      "0663"
+    ],
+    "pca_explained": {
+      "PC1": 0.4048,
+      "PC2": 0.1793,
+      "PC3": 0.1233,
+      "PC4": 0.0832,
+      "PC5": 0.0768
+    },
+    "pca_loadings": {
+      "Aggravated assault, robbery & homicide": {
+        "PC1": -0.4948,
+        "PC2": 0.0956,
+        "PC3": 0.2456
+      },
+      "Burglary": {
+        "PC1": 0.575,
+        "PC2": -0.0928,
+        "PC3": -0.168
+      },
+      "Identity theft & fraud": {
+        "PC1": 0.1307,
+        "PC2": -0.4439,
+        "PC3": -0.3938
+      },
+      "Other": {
+        "PC1": -0.0739,
+        "PC2": -0.1085,
+        "PC3": -0.2713
+      },
+      "Other theft": {
+        "PC1": 0.273,
+        "PC2": 0.7501,
+        "PC3": 0.1068
+      },
+      "Sex offences": {
+        "PC1": -0.27,
+        "PC2": 0.186,
+        "PC3": -0.4916
+      },
+      "Simple assault": {
+        "PC1": -0.3317,
+        "PC2": 0.0547,
+        "PC3": -0.0821
+      },
+      "Theft from vehicle": {
+        "PC1": 0.3608,
+        "PC2": -0.057,
+        "PC3": 0.3396
+      },
+      "Vandalism": {
+        "PC1": -0.0791,
+        "PC2": 0.0273,
+        "PC3": 0.1958
+      },
+      "Vehicle theft": {
+        "PC1": -0.0899,
+        "PC2": -0.4114,
+        "PC3": 0.519
+      }
+    },
+    "pc1_volume_spearman": -0.204,
+    "k_selection": [
+      {
+        "k": 2,
+        "silhouette": 0.2512,
+        "stability_ari": 0.9553,
+        "ward_ari": 0.3734
+      },
+      {
+        "k": 3,
+        "silhouette": 0.2387,
+        "stability_ari": 0.8271,
+        "ward_ari": 0.4799
+      },
+      {
+        "k": 4,
+        "silhouette": 0.1625,
+        "stability_ari": 0.7916,
+        "ward_ari": 0.5481
+      },
+      {
+        "k": 5,
+        "silhouette": 0.1505,
+        "stability_ari": 0.6538,
+        "ward_ari": 0.5347
+      },
+      {
+        "k": 6,
+        "silhouette": 0.1391,
+        "stability_ari": 0.6721,
+        "ward_ari": 0.3524
+      },
+      {
+        "k": 7,
+        "silhouette": 0.1444,
+        "stability_ari": 0.6971,
+        "ward_ari": 0.4005
+      },
+      {
+        "k": 8,
+        "silhouette": 0.1494,
+        "stability_ari": 0.6011,
+        "ward_ari": 0.4158
+      }
+    ],
+    "k": 3,
+    "stability_threshold": 0.8,
+    "silhouette": 0.2387,
+    "ward_ari": 0.4799,
+    "type_sizes": {
+      "1": 407,
+      "2": 157,
+      "3": 374
+    },
+    "type_records": {
+      "1": 356671,
+      "2": 207016,
+      "3": 281190
+    },
+    "type_profiles_log2": {
+      "1": {
+        "Aggravated assault, robbery & homicide": 0.3646,
+        "Burglary": -0.5553,
+        "Identity theft & fraud": 0.1112,
+        "Other": 0.1267,
+        "Other theft": -0.8369,
+        "Sex offences": 0.1865,
+        "Simple assault": 0.2529,
+        "Theft from vehicle": -0.3967,
+        "Vandalism": 0.0741,
+        "Vehicle theft": 0.2683
+      },
+      "2": {
+        "Aggravated assault, robbery & homicide": 0.0752,
+        "Burglary": -0.4517,
+        "Identity theft & fraud": -0.6655,
+        "Other": -0.1284,
+        "Other theft": 0.7328,
+        "Sex offences": 0.1404,
+        "Simple assault": 0.0486,
+        "Theft from vehicle": -0.1111,
+        "Vandalism": -0.05,
+        "Vehicle theft": -0.493
+      },
+      "3": {
+        "Aggravated assault, robbery & homicide": -0.7468,
+        "Burglary": 0.6809,
+        "Identity theft & fraud": 0.2271,
+        "Other": -0.0797,
+        "Other theft": 0.0989,
+        "Sex offences": -0.4156,
+        "Simple assault": -0.4506,
+        "Theft from vehicle": 0.4431,
+        "Vandalism": -0.0616,
+        "Vehicle theft": -0.0682
+      }
+    },
+    "type_premise_share": {
+      "1": {
+        "Business": 0.1059,
+        "Other/public": 0.0273,
+        "Residence": 0.3784,
+        "Street/sidewalk/parking": 0.4423,
+        "Vehicle/transit": 0.0461
+      },
+      "2": {
+        "Business": 0.2467,
+        "Other/public": 0.0476,
+        "Residence": 0.2283,
+        "Street/sidewalk/parking": 0.4013,
+        "Vehicle/transit": 0.0761
+      },
+      "3": {
+        "Business": 0.1735,
+        "Other/public": 0.0394,
+        "Residence": 0.3676,
+        "Street/sidewalk/parking": 0.3942,
+        "Vehicle/transit": 0.0253
+      }
+    },
+    "city_premise_share": {
+      "Business": 0.1629,
+      "Other/public": 0.0363,
+      "Residence": 0.338,
+      "Street/sidewalk/parking": 0.4162,
+      "Vehicle/transit": 0.0465
+    },
+    "nmi": {
+      "nmi_counts_volume": 0.6183,
+      "nmi_mix_volume": 0.0381,
+      "nmi_counts_division": 0.0538,
+      "nmi_mix_division": 0.1578
+    },
+    "join_count": {
+      "observed": 0.677,
+      "perm_mean": 0.3744,
+      "perm_max": 0.3985,
+      "p_value": 0.002,
+      "n_perm": 499
+    },
+    "moran": {
+      "PC1": {
+        "I": 0.7252,
+        "perm_mean": -0.001,
+        "perm_max": 0.0602,
+        "p_value": 0.002,
+        "n_perm": 499
+      },
+      "PC2": {
+        "I": 0.3376,
+        "perm_mean": -0.0019,
+        "perm_max": 0.0563,
+        "p_value": 0.002,
+        "n_perm": 499
+      }
+    },
+    "divisions_with_all_types": 18,
+    "divisions": 21
+  },
+  "sensitivity": {
+    "by_k": [
+      {
+        "k": 2,
+        "silhouette": 0.2512,
+        "nmi_counts_volume": 0.5174,
+        "nmi_mix_volume": 0.0131,
+        "nmi_mix_division": 0.1208,
+        "same_type_share": 0.7878,
+        "chance_share": 0.5017,
+        "max_shuffled_share": 0.5286
+      },
+      {
+        "k": 3,
+        "silhouette": 0.2387,
+        "nmi_counts_volume": 0.6183,
+        "nmi_mix_volume": 0.0381,
+        "nmi_mix_division": 0.1578,
+        "same_type_share": 0.677,
+        "chance_share": 0.3744,
+        "max_shuffled_share": 0.3985
+      },
+      {
+        "k": 4,
+        "silhouette": 0.1625,
+        "nmi_counts_volume": 0.5215,
+        "nmi_mix_volume": 0.031,
+        "nmi_mix_division": 0.167,
+        "same_type_share": 0.5665,
+        "chance_share": 0.2747,
+        "max_shuffled_share": 0.2998
+      },
+      {
+        "k": 5,
+        "silhouette": 0.1505,
+        "nmi_counts_volume": 0.4911,
+        "nmi_mix_volume": 0.0445,
+        "nmi_mix_division": 0.1806,
+        "same_type_share": 0.5037,
+        "chance_share": 0.2242,
+        "max_shuffled_share": 0.2507
+      },
+      {
+        "k": 6,
+        "silhouette": 0.1391,
+        "nmi_counts_volume": 0.4823,
+        "nmi_mix_volume": 0.0524,
+        "nmi_mix_division": 0.1795,
+        "same_type_share": 0.4444,
+        "chance_share": 0.1941,
+        "max_shuffled_share": 0.2191
+      }
+    ],
+    "by_min_records": [
+      {
+        "min_records": 100,
+        "districts": 1085,
+        "silhouette": 0.2293,
+        "nmi_mix_volume": 0.0355,
+        "same_type_share": 0.667,
+        "chance_share": 0.3733
+      },
+      {
+        "min_records": 300,
+        "districts": 938,
+        "silhouette": 0.2387,
+        "nmi_mix_volume": 0.0381,
+        "same_type_share": 0.677,
+        "chance_share": 0.3744
+      },
+      {
+        "min_records": 1000,
+        "districts": 281,
+        "silhouette": 0.2709,
+        "nmi_mix_volume": 0.0335,
+        "same_type_share": 0.6103,
+        "chance_share": 0.3646
+      }
+    ]
+  }
+}
