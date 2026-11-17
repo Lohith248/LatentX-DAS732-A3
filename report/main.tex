@@ -12,6 +12,7 @@
 \usepackage{balance}
 \usepackage{dblfloatfix}
 \usepackage{amssymb}
+\usepackage{pdfpages}
 \newcommand{\cbYes}{\mbox{\ooalign{$\square$\cr\hidewidth\raisebox{0.4ex}{\scriptsize$\checkmark$}\hidewidth\cr}}}
 \newcommand{\cbNo}{\mbox{$\square$}}
 
@@ -36,6 +37,7 @@
 \newcommand{\Figureref}[1]{\hyperref[#1]{Figure~\ref*{#1}}}
 \newcommand{\Figrange}[2]{\hyperref[#1]{Figs.~\ref*{#1}}-\hyperref[#2]{\ref*{#2}}}
 \newcommand{\Tableref}[1]{\hyperref[#1]{Table~\ref*{#1}}}
+\newcommand{\Sectionref}[1]{\hyperref[#1]{Section~\ref*{#1}}}
 
 \setcounter{topnumber}{2}
 \setcounter{dbltopnumber}{2}
@@ -88,12 +90,12 @@ R Anish Reddy & BT2024228 & W3 What \\
 \input{sections/contributions}
 \input{sections/ai_disclosure}
 
-\clearpage
-\appendices
-\input{sections/appendix_a1}
-
 \balance
 \bibliographystyle{IEEEtran}
 \bibliography{refs}
+
+\clearpage
+\appendices
+\input{sections/appendix_a1}
 
 \end{document}

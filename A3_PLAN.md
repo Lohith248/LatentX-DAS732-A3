@@ -130,7 +130,7 @@ Full handoff: [workflows/w2_where/README.md](workflows/w2_where/README.md).
 | M1 | Classifier for crime family (multinomial logistic baseline, then gradient boosted trees), stratified split by time |
 | Diagnostic view | For each MO code, the share of its records in a single family (purity), against how common it is. Missing-field rates by family |
 | K1 | The score is high for the wrong reason. The model reads the paperwork: blank fields mean vehicle theft, the weapon field is filled for every assault, some codes restate the crime type, and a few generic codes are on a third of all records |
-| **Feedback loop T2** | **Remove the paperwork signal.** Drop codes whose purity is above a threshold (they name the family) and codes above a frequency threshold (they say nothing). Weight the rest by TF-IDF. Treat blank MO as structural and take vehicle theft out of the MO analysis instead of imputing it |
+| **Feedback loop T2** | **Remove the paperwork signal.** Drop codes whose purity is above a threshold (they name the family) and codes above a frequency threshold (they say nothing). Keep the baskets binary (TF-IDF was planned and dropped: at most ten codes per record, and trees split on presence). Treat blank MO as structural and take vehicle theft out of the MO analysis instead of imputing it |
 | V2 | Lift heatmap of cleaned codes against crime families. Rule scatter (support, confidence, lift). Confusion matrices before and after |
 | M2 | Association rules (FP-growth) on the cleaned baskets. The classifier again on the cleaned codes, as a measuring instrument |
 | K2 | Which crime families are different behaviour, and which differ mainly on paper. MO patterns that span several families |
@@ -138,6 +138,8 @@ Full handoff: [workflows/w2_where/README.md](workflows/w2_where/README.md).
 Statistics: Cramer's V between missingness and family, lift with a minimum-support rule, a comparison of rule sets before and after cleaning.
 
 Pilot evidence (train 2020 to 2022, test 2023). Accuracy is 0.138 for the majority class, 0.302 from three blank-field flags alone, 0.599 from context, 0.871 from context and MO codes. 95.4% of vehicle thefts have no MO codes. The weapon field is filled for 99.9% of simple assaults and 0.3% of vehicle thefts. 46 of the 215 common codes have 90% or more of their records in one family. After cleaning, 167 codes remain and accuracy on coded records falls from 0.851 to 0.677; what the model then confuses (other theft with identity theft, aggravated with simple assault) is the finding.
+
+Built 17 Nov (AI-drafted, owner to verify). M1 (context and MO codes) scores accuracy 0.85 and macro F1 0.85 on 2023; the logistic baseline 0.86. Three blank flags reach 0.30 against 0.14. Cramer's V: MO blank 0.85, weapon filled 0.89. 46 definitional codes, 2 generic, 167 kept. On the same coded records, macro F1 is 0.86 with all codes and 0.67 with cleaned codes; 19.2% of records keep no code and are all read as identity theft (69% of identity-theft records), so identity theft's recall after cleaning is an artefact. Vandalism, simple assault and burglary keep their recall; other theft, sex offences and aggravated assault lose most. Confident rules to a family fall from 61 to 3. The W1 identity-theft stream has its own MO signature (0922 ATM theft with PIN on 43% of days 1-3 reports against 15%).
 
 Not used as a predictor anywhere: victim descent. Case status is not predicted.
 

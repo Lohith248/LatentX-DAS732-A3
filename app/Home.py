@@ -50,9 +50,9 @@ st.dataframe(pd.DataFrame([
      "Transformation": "District crime mix: shares, centred log-ratio, volume removed",
      "Second look": "PCA gradient and types: spatially coherent, not volume, not borders"},
     {"Workflow": "W3 What", "Owner": "R Anish Reddy", "First model": "Crime-family classifier",
-     "Inference": "The classifier reads the paperwork, not the behaviour",
-     "Transformation": "Drop codes that restate the family or say nothing",
-     "Second look": "MO co-occurrence network and association rules"},
+     "Inference": "The classifier reads the form: blanks, the weapon field, codes that name the crime",
+     "Transformation": "Drop codes that restate the family or say nothing; vehicle theft out",
+     "Second look": "Cleaned classifier as an instrument, lift heatmap, association rules"},
 ]), hide_index=True, width="stretch")
 
 st.subheader("Data")

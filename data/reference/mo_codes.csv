@@ -1,0 +1,825 @@
+code,description,section
+0100,Suspect Impersonate,General
+0101,Aid victim,General
+0102,Blind,General
+0103,Physically disabled,General
+0104,Customer,General
+0105,Delivery,General
+0106,Doctor,General
+0107,God,General
+0108,Infirm,General
+0109,Inspector,General
+0110,Involved in traffic/accident,General
+0112,Police,General
+0113,Renting,General
+0114,Repair Person,General
+0115,Returning stolen property,General
+0116,Satan,General
+0117,Salesman,General
+0118,Seeking someone,General
+0119,Sent by owner,General
+0120,Social Security/Medicare,General
+0121,DWP/Gas Company/Utility worker,General
+0122,Contractor,General
+0123,Gardener/Tree Trimmer,General
+0200,Suspect wore disguise,General
+0201,Bag,General
+0202,Cap/hat,General
+0203,Cloth (with eyeholes),General
+0204,Clothes of opposite sex,General
+0205,Earring,General
+0206,Gloves,General
+0207,Handkerchief,General
+0208,Halloween mask,General
+0209,Mask,General
+0210,Make up (males only),General
+0211,Shoes,General
+0212,Nude/partly nude,General
+0213,Ski mask,General
+0214,Stocking,General
+0215,Unusual clothes,General
+0216,Suspect wore hood/hoodie,General
+0217,Uniform,General
+0218,Wig,General
+0219,Mustache-Fake,General
+0220,Suspect wore motorcycle helmet,General
+0301,Escaped on (used) transit train,General
+0302,Aimed gun,General
+0303,Ambushed,General
+0304,Ate/drank on premises,General
+0305,Attacks from rear,General
+0306,Crime on upper floor,General
+0307,Defecated/urinated,General
+0308,Demands jewelry,General
+0309,Drive-by shooting,General
+0310,Got victim to withdraw savings,General
+0311,Graffiti,General
+0312,Gun in waistband,General
+0313,Hid in building,General
+0314,Hot Prowl,General
+0315,Jumped counter/goes behind counter,General
+0316,Makes victim give money,General
+0317,Pillowcase/suitcase,General
+0318,Prepared exit,General
+0319,Profanity Used,General
+0320,Quiet polite,General
+0321,Ransacked,General
+0322,Smashed display case,General
+0323,Smoked on premises,General
+0324,Takes money from register,General
+0325,Took merchandise,General
+0326,Used driver,General
+0327,Used lookout,General
+0328,Used toilet,General
+0329,Vandalized,General
+0330,Victims vehicle taken,General
+0331,Mailbox Bombing,General
+0332,Mailbox Vandalism,General
+0333,Used hand held radios,General
+0334,Brandishes weapon,General
+0335,Cases location,General
+0336,Chain snatch,General
+0337,Demands money,General
+0338,Disables Telephone,General
+0339,Disables video camera,General
+0340,Suspect follows victim/follows victim home,General
+0341,Makes vict lie down,General
+0342,Multi-susps overwhelm,General
+0343,Orders vict to rear room,General
+0344,Removes vict property,General
+0345,Riding bike,General
+0346,Snatch property and runs,General
+0347,Stalks vict,General
+0348,Takeover other,General
+0349,Takes mail,General
+0350,Concealed victim's body,General
+0351,Disabled Security,General
+0352,Took Victim's clothing or jewelry,General
+0353,Weapon Concealed,General
+0354,Suspect takes car keys,General
+0355,Demanded property other than money,General
+0356,Suspect spits on victim,General
+0357,Cuts or breaks purse strap,General
+0358,Forces Entry,General
+0359,Made unusual statement,General
+0360,Suspect is Other Family Member,General
+0361,Suspect is neighbor,General
+0362,Suspect attempts to carry victim away,General
+0363,Home invasion,General
+0364,Suspect is babysitter,General
+0365,Takeover robbery,General
+0366,Ordered vict to open safe,General
+0367,Was Transit Patrol,General
+0368,Suspect speaks foreign language,General
+0369,Suspect speaks spanish,General
+0370,Frisks victim/pats down victim/searches victim,General
+0371,Gang affiliation questions asked/made gang statement,General
+0372,Photographed victim/took pictures of victim,General
+0373,Physicall disabled/in wheelchair,General
+0374,Gang signs/threw gang signs using hands,General
+0375,Removes cash register,General
+0376,Makes victim kneel,General
+0377,Takes vict's identification/driver license,General
+0378,Brings own bag,General
+0379,Turns off lights/electricity,General
+0380,Distracts Victim,General
+0381,Suspect apologizes,General
+0382,Removed money/property from safe,General
+0383,Suspect entered during open house/party/estate/yard sale,General
+0384,Suspect removed drugs from location,General
+0385,Suspect removed parts from vehicle,General
+0386,Suspect removed property from trunk of vehicle,General
+0387,Weapon (other than gun) in waistband,General
+0388,Suspect points laser at plane/helicopter,General
+0389,Knock-knock,General
+0390,Purse snatch,General
+0391,Used demand note,General
+0392,False Emergency Reporting,General
+0393,911 Abuse,General
+0394,"Susp takes UPS, Fedex, USPS packages",General
+0395,Murder/Suicide,General
+0396,Used paper plates to disguise license number,General
+0397,"Cut lock (to bicycle, gate, etc.",General
+0398,"Roof access (remove A/C, equip, etc.)",General
+0399,Vehicle to Vehicle shooting,General
+0400,Force used,General
+0401,Bit,General
+0402,Blindfolded,General
+0403,"Bomb Threat, Bomb found",General
+0404,"Bomb Threat, no bomb",General
+0405,Bound,General
+0406,Brutal Assault,General
+0407,Burned Victim,General
+0408,Choked/uses choke hold/Strangulation,General
+0409,Cover mouth w/hands,General
+0410,Covered victim's face,General
+0411,Cut/stabbed,General
+0412,Disfigured,General
+0413,Drugged,General
+0414,Gagged,General
+0415,Handcuffed/Metal,General
+0416,Hit-Hit w/ weapon,General
+0417,Kicked,General
+0418,Kidnapped,General
+0419,Pulled victims hair,General
+0420,Searched,General
+0421,Threaten to kill,General
+0422,Threaten Victims family,General
+0423,Tied victim to object,General
+0424,Tore clothes off victim,General
+0425,Tortured,General
+0426,Twisted arm,General
+0427,Whipped,General
+0428,Dismembered,General
+0429,Vict knocked to ground,General
+0430,Vict shot,General
+0431,Sprayed with chemical,General
+0432,Intimidation,General
+0433,Makes victim kneel,General
+0434,Bed Sheets/Linens,General
+0435,Chain,General
+0436,Clothing,General
+0437,Flexcuffs/Plastic Tie,General
+0438,Rope/Cordage,General
+0439,Tape/Electrical etc...,General
+0440,Telephone/Electric Cord,General
+0441,Wire,General
+0442,Active Shooter/Armed person who has used deadly physical force on other persons & aggressively continues while having access to more victim's,General
+0443,Threaten to harm victim (other than kill),General
+0444,Pushed,General
+0445,Suspect swung weapon,General
+0446,Suspect swung fist,General
+0447,Suspect threw object at victim,General
+0448,Grabbed,General
+0449,Put a weapon to body,General
+0450,Suspect shot at victim (no hits),General
+0451,Suffocation,General
+0500,Sex related acts,General
+0501,Susp ejaculated outside victim,General
+0502,Fecal Fetish,General
+0503,Fondle victim,General
+0504,Forced to disrobe,General
+0505,Forced to fondle suspect,General
+0506,Forced to masturbate suspect,General
+0507,Forced to orally copulate suspect,General
+0508,"Hit victim prior, during, after act",General
+0509,Hugged,General
+0510,Kissed victims body/face,General
+0511,Masochism/bondage,General
+0512,Orally copulated victim,General
+0513,Photographed victim,General
+0514,Pornography,General
+0515,"Put hand, finger or object into vagina",General
+0516,Reached climax/ejaculated,General
+0517,Sadism/Sexual gratification obtained by infliction of physical or mental pain on others,General
+0518,Simulated intercourse,General
+0519,Sodomy,General
+0520,Solicited/offered immoral act,General
+0521,Tongue or mouth to anus,General
+0522,Touched,General
+0523,Unable to get erection,General
+0524,Underwear Fetish,General
+0525,Urinated,General
+0526,Utilized Condom,General
+0527,Actual Intercourse,General
+0528,Masturbate,General
+0529,Indecent Exposure,General
+0530,Used lubricant,General
+0531,Suspect made sexually suggestive remarks,General
+0532,Suspect undressed victim,General
+0533,Consentual Sex,General
+0534,Suspect in vehicle nude/partially nude,General
+0535,Suspect asks minor's name,General
+0536,Suspect removes own clothing,General
+0537,Suspect removes victim's clothing,General
+0538,Suspect fondles self,General
+0539,Suspect puts hand in victim's rectum,General
+0540,Suspect puts finger(s) in victim's rectum,General
+0541,Suspect puts object(s) in victim's rectum,General
+0542,Orders victim to undress,General
+0543,Orders victim to fondle suspect,General
+0544,Orders victim to fondle self,General
+0545,Male Victim of sexual assault,General
+0546,Susp instructs vict to make certain statements,General
+0547,Suspect force vict to bathe/clean/wipe,General
+0548,Suspect gives victim douche/enema,General
+0549,Suspect ejaculates in victims mouth,General
+0550,Suspect licks victim,General
+0551,Suspect touches victim genitalia/genitals over clothing,General
+0552,Suspect is Victim's Father,General
+0553,Suspect is Victim's Mother,General
+0554,Suspect is Victim's Brother,General
+0555,Suspect is Victim's Sister,General
+0556,Suspect is Victim's Step-Father,General
+0557,Suspect is Victim's Step-Mother,General
+0558,Suspect is Victim's Uncle,General
+0559,Suspect is Victim's Aunt,General
+0560,Suspect is Victim's Guardian,General
+0561,Suspect is Victim's Son,General
+0562,Suspect is Victim's Daughter,General
+0563,"Fetish, Other",General
+0601,Business,General
+0602,Family,General
+0603,Landlord/Tenant/Neighbor,General
+0604,Reproductive Health Services/Facilities,General
+0605,Traffic Accident/Traffic related incident,General
+0701,THEFT: Trick or Device,General
+0800,BUNCO,General
+0901,Organized Crime,General
+0902,Political Activity,General
+0903,Hatred/Prejudice,General
+0904,Strike/Labor Troubles,General
+0905,Terrorist Group,General
+0906,Gangs,General
+0907,Narcotics (Buy-Sell-Rip),General
+0908,Prostitution,General
+0909,Ritual/Occult,General
+0910,"Public Transit (Metrolink/Train Station,Metro Rail Red,Line Subway Station, Metro Rail Blue Line Station,adjacent transit parking lots, tracks or tunnels MTA(RTD), and other municipal lines.",General
+0911,Revenge,General
+0912,Insurance,General
+0913,Victim knew Suspect,General
+0914,Other Felony,General
+0915,Parolee,General
+0916,Forced theft of vehicle (Car-Jacking),General
+0917,Victim's Employment,General
+0918,Career Criminal,General
+0919,Road Rage,General
+0920,Homeland Security,General
+0921,Hate Incident,General
+0922,ATM Theft with PIN number,General
+0923,Stolen/Forged Checks (Personal Checks),General
+0924,Stolen/Forged Checks (Business Checks),General
+0925,Stolen/Forged Checks (Cashier's Checks),General
+0926,Forged or Telephonic Prescription,General
+0927,Fraudulent or forged school loan,General
+0928,Forged or Fraudulent credit applications,General
+0929,Unauthorized use of victim's bank account information,General
+0930,Unauthorized use of victim's credit/debit card or number,General
+0931,Counterfeit or forged real estate documents,General
+0932,Suspect uses victim's identity in reporting a traffic collision,General
+0933,Suspect uses victim's identity when arrested,General
+0934,Suspect uses victim's identity when receiving a citation,General
+0935,Misc. Stolen/Forged documents,General
+0936,Dog Fighting,General
+0937,Cock Fighting,General
+0938,Animal Neglect,General
+0939,Animal Hoarding,General
+0940,Met online/Chat Room/on Party Line,General
+0941,Non-Revocable Parole (NRP),General
+0942,Party/Flier party/Rave Party,General
+0943,Human Trafficking,General
+0944,Bait Operation,General
+0945,Estes Robbery,General
+0946,Gang Feud,General
+0947,"Motorized Rental Scooter/Bike (Bird, Lime, etc).",General
+1000,Suspects offers/solicits,General
+1001,Aid for vehicle,General
+1002,Amusement,General
+1003,appraise,General
+1004,Assistant,General
+1005,Audition,General
+1006,Bless,General
+1007,Candy,General
+1008,Cigarette,General
+1009,Directions,General
+1010,Drink (not liquor),General
+1011,Employment,General
+1012,Find a job,General
+1013,Food,General
+1014,Game,General
+1015,Gift,General
+1016,Hold for safekeeping,General
+1017,Information,General
+1018,Liquor,General
+1019,Money,General
+1020,Narcotics,General
+1021,Repair,General
+1022,Ride,General
+1023,Subscriptions,General
+1024,Teach,General
+1025,Train,General
+1026,Use the phone or toilet,General
+1027,Change,General
+1028,Suspect solicits time of day,General
+1100,Shots Fired,General
+1101,Shots Fired (Animal) - Animal Services,General
+1201,Absent-advertised in paper,General
+1202,Victim was aged (60 & over) or blind/physically disabled/unable to care for self,General
+1203,Victim of crime past 12 months,General
+1204,Moving,General
+1205,On Vacation/Tourist,General
+1206,Under influence drugs/liquor,General
+1207,Hitchhiker,General
+1208,Victim was undocumented alien,General
+1209,"Salesman, Jewelry",General
+1210,"Professional (doctor, Lawyer, etc.)",General
+1211,Public Official,General
+1212,LA Police Officer,General
+1213,LA Fireman,General
+1214,"Banking, ATM",General
+1215,Prostitute,General
+1216,Sales,General
+1217,Teenager(Use if victim's age is unknown),General
+1218,Victim was Homeless/Transient,General
+1219,Nude,General
+1220,Partially Nude,General
+1221,Missing Clothing/Jewelry,General
+1222,Victim was gay,General
+1223,Riding bike,General
+1224,Drive-through (not merchant),General
+1225,Stop sign/light,General
+1226,Catering Truck Operator,General
+1227,Delivery person,General
+1228,Leaving Business Area,General
+1229,Making bank drop,General
+1230,Postal employee,General
+1231,Taxi Driver,General
+1232,"Bank, Arriving at",General
+1233,"Bank, Leaving",General
+1234,Bar Customer,General
+1235,Bisexual/sexually oriented towards both sexes,General
+1236,Clerk/Employer/Owner,General
+1237,Victim was customer,General
+1238,Victim was physically disabled,General
+1239,Transgender,General
+1240,Vehicle occupant/Passenger,General
+1241,Spouse,General
+1242,Parent,General
+1243,Co-habitants,General
+1244,Victim was forced into business,General
+1245,Victim was forced into residence,General
+1247,Opening business,General
+1248,Closing business,General
+1251,Victim was a student,General
+1252,Victim was a street vendor,General
+1253,Bus Driver,General
+1254,Train Operator,General
+1255,Followed Transit System,General
+1256,Patron,General
+1257,Victim is Newborn-5 years old,General
+1258,Victim is 6 years old thru 13 years old,General
+1259,Victim is 14 years old thru 17 years old,General
+1260,Deaf/Hearing Impaired,General
+1261,Victim was mentally challenged/mentally disabled,General
+1262,Raped while unconscious,General
+1263,Agricultural Target,General
+1264,Pipeline,General
+1265,Mailbox,General
+1266,Victim was security guard,General
+1267,Home under construction,General
+1268,Victim was 5150/Mental Illness,General
+1269,Victim was armored car driver,General
+1270,Victim was gang member,General
+1271,Victim was Law Enforcement (not LAPD),General
+1272,Victim was at/leaving medical/retail/non-retail cannabis location,General
+1273,Home was being fumigated,General
+1274,Victim was Inmate/Incarcerated,General
+1275,Vacant Residence/Building,General
+1276,Pregnant,General
+1277,Gardner,General
+1278,Victim was Uber/Lyft driver,General
+1279,Victim was Foster child,General
+1280,Victim was Foster parent,General
+1281,Victim was Pistol-whipped,General
+1300,Vehicle involved,General
+1301,Forced victim vehicle to curb,General
+1302,Suspect forced way into victim's vehicle,General
+1303,Hid in rear seat,General
+1304,"Stopped victim vehicle by flagging down, forcing T/A, etc.",General
+1305,Victim forced into vehicle,General
+1306,"Victim parking, garaging vehicle",General
+1307,Breaks window,General
+1308,Drives by and snatches property,General
+1309,Susp uses vehicle,General
+1310,Victim in vehicle,General
+1311,Victim removed from vehicle,General
+1312,Suspect follows victim in vehicle,General
+1313,Suspect exits vehicle and attacks pedestrian,General
+1314,Victim loading vehicle,General
+1315,Victim unloading vehicle,General
+1316,Victim entering their vehicle,General
+1317,Victim exiting their vehicle,General
+1318,Suspect follows victim home,General
+1401,Blood Stains,General
+1402,Evidence Booked (any crime),General
+1403,Fingerprints,General
+1404,Footprints,General
+1405,Left Note,General
+1406,Tool Marks,General
+1407,Bullets/Casings,General
+1408,Bite Marks,General
+1409,Clothes,General
+1410,Gun Shot Residue,General
+1411,Hair,General
+1412,Jewelry,General
+1413,Paint,General
+1414,Photographs,General
+1415,Rape Kit,General
+1416,Saliva,General
+1417,Semen,General
+1418,Skeleton/Bones,General
+1419,Firearm booked as evidence,General
+1420,Video surveillance booked/available,General
+1501,Other MO (see rpt),General
+1505,Bias: Mental Disability,General
+1506,Bias: Physical disability,General
+1507,Bias : Anti-female,General
+1508,Bias: Anti-male,General
+1509,Bias: Anti-Gender non-conforming,General
+1510,Bias: Anti-Transgender,General
+1511,Bias: Anti-American/Alaskan Native,General
+1512,Bias: Anti-Arab,General
+1513,Bias: Anti-Asian,General
+1514,Bias: AntI-Black or African American,General
+1515,Bias: Anti-Citizenship Status,General
+1516,Bias: Anti-Hispanic or Latino,General
+1517,Bias: Anti-Multiple Races (Group),General
+1518,Bias: Anti-Native Hawaiian or Other Pacific Islander,General
+1519,Bias: Anti-Other Race/Ethnicity/Ancestry,General
+1520,Bias: Anti-White,General
+1521,Bias: Anti-Atheism/Agnosticism,General
+1522,Bias: Anti-Buddhist,General
+1523,Bias: Anti-Catholic,General
+1524,Bias: Anti-Eastern Orthodox (Russian/Greek/Other),General
+1525,Bias: Anti-Hindu,General
+1526,Bias: Anti-Islamic (Muslim),General
+1527,Bias: Anti-Jehovah's Witness,General
+1528,Bias: Anti-Jewish,General
+1529,Bias: Anti-Mormon,General
+1530,Bias: Anti-Multiple Religions Group,General
+1531,Bias: Anti-Other Christian,General
+1532,Bias: Anti-Other Religion,General
+1533,Bias: Anti-Protestant,General
+1534,Bias: Anti-Sikh,General
+1535,Bias: Anti-Bisexual,General
+1536,Bias: Anti-Gay (Male),General
+1537,Bias: Anti-Heterosexual,General
+1538,Bias: Anti-Lesbian,General
+1539,Bias: Anti-Lesbian/Gay/Bisexual or Transgender (Mixed Group),General
+1601,Bodily Force,General
+1602,Cutting Tool,General
+1603,Knob Twist,General
+1604,Lock Box,General
+1605,Lock slip/key/pick,General
+1606,Open/unlocked,General
+1607,Pried,General
+1608,Removed,General
+1609,Smashed,General
+1610,Tunneled,General
+1611,Shaved Key,General
+1612,Punched/Pulled Door Lock,General
+1701,Elder Abuse/Physical,General
+1702,Elder Abuse/Financial,General
+1801,Susp is/was mother's boyfriend,General
+1802,Susp is/was victim's co-worker,General
+1803,Susp is/was victim's employee,General
+1804,Susp is/was victim's employer,General
+1805,Susp is/was fellow gang member,General
+1806,Susp is/was father's girlfriend,General
+1807,Susp is/was priest/pastor,General
+1808,Susp is/was other religious confidant,General
+1809,Susp is/was rival gang member,General
+1810,Susp is/was roommate,General
+1811,Susp is/was victim's teacher/coach,General
+1812,Susp is/was foster parent/sibling,General
+1813,Susp is/was current/former spouse/co-habitant,General
+1814,Susp is/was current/former boyfriend/girlfriend,General
+1815,Susp was student,General
+1816,Suspect is/was known gang member,General
+1817,Acquaintance,General
+1818,Caretaker/care-giver/nanny,General
+1819,Common-law Spouse,General
+1820,Friend,General
+1821,Spouse,General
+1822,Stranger,General
+1823,Brief encounter/Date,General
+1824,Classmate,General
+1900,"Auction Fraud/eBay/cragslist,etc. (Internet based theft)",General
+1901,Child Pornography/In possession of/Via computer,General
+1902,Credit Card Fraud/Theft of services via internet,General
+1903,Cyberstalking (Stalking using internet to commit the crime),General
+1904,Denial of computer services,General
+1905,Destruction of computer data,General
+1906,Harrassing E-Mail/Text Message/Other Electronic Communications,General
+1907,Hate Crime materials/printouts/e-mails,General
+1908,Identity Theft via computer,General
+1909,Introduction of virus or contaminants into computer system/program,General
+1910,Minor solicited for sex via internet/Known minor,General
+1911,Theft of computer data,General
+1912,Threatening E-mail/Text Messages,General
+1913,Suspect meets victim on internet/chatroom,General
+1914,Unauthorized access to computer system,General
+1915,Internet Extortion,General
+1916,Victim paid by wire transfer,General
+2000,Domestic violence,General
+2001,Suspect on drugs,General
+2002,Suspect intoxicated/drunk,General
+2003,Suspect was 5150/mentally disabled,General
+2004,Suspect is homeless/transient,General
+2005,Suspect uses wheelchair,General
+2006,Suspect was transgender,General
+2007,Suspect was gay,General
+2008,In possession of a Ballistic vest,General
+2009,Suspect was Inmate/Incarcerated,General
+2010,Suspect was Jailer/Police Officer,General
+2011,Vendor (street or sidewalk),General
+2012,"Suspect was costumed character (e.g., Barney, Darth Vader, Spiderman, etc.)",General
+2013,Tour Bus/Van Operator,General
+2014,Suspect was Uber/Lyft driver,General
+2015,Suspect was Foster child,General
+2016,Suspect was Train Operator,General
+2017,Suspect was MTA Bus Driver,General
+2018,Cannabis related,General
+2019,Theft of animal (non-livestock),General
+2020,Mistreatment of animal,General
+2021,Suspect was Aged (60+over),General
+2022,Suspect was Hitchhiker,General
+2023,Suspect was Prostitute,General
+2024,Suspect was Juvenile,General
+2025,Suspect was Bisexual,General
+2026,Suspect was Deaf/hearing impaired,General
+2027,Suspect was Pregnant,General
+2028,Suspect was Repeat/known shoplifter,General
+2029,Victim used profanity,General
+2030,Victim used racial slurs,General
+2031,Victim used hate-related language,General
+2032,Victim left property unattended,General
+2033,Victim refused to cooperate w/investigation,General
+2034,Victim was asleep/unconscious,General
+2035,Racial slurs,General
+2036,Hate-related language,General
+2037,"Temporary/Vacation rental (AirBnB, etc)",General
+2038,Restraining order in place between suspect and victim,General
+2039,"Victim was costumed character (e.g., Barney, Darth Vader, Spiderman, etc.)",General
+2040,Threats via Social Media,General
+2041,Harassment via Social Media,General
+2042,Victim staying at short-term vacation rental,General
+2043,Victim is owner of short-term vacation rental,General
+2044,Suspect staying at short-term vacation rental,General
+2045,Suspect is owner of short-term vacation rental,General
+2046,"Suspect damaged property equal to or exceeding $25,000",General
+2047,Victim was injured requiring transportation away from scene for medical reasons,General
+2048,Victim was on transit platform,General
+2049,Victim was passenger on bus,General
+2050,Victim was passenger on train,General
+2051,Suspect was passenger on bus,General
+2052,Suspect was passenger on train,General
+2053,Victim targeted based on religion,General
+2054,Victim targeted based on sexual orientation,General
+2055,Victim targeted based on Race/Ethnicity/Ancestry,General
+2056,Victim targeted based on gender,General
+2057,Victim targeted based on disability,General
+2058,Victim targeted based on Gender Non-conforming,General
+2059,Vict rptd sexual assault at time of arst for unrelated incident,General
+2060,Victim inside tent,General
+9999,Indistinctive MO,General
+2100,Observation/Surveillance,Suspicious activity
+2101,Counter Surveillance efforts,Suspicious activity
+2102,Questions about-security procedures,Suspicious activity
+2103,Appears to take measurements,Suspicious activity
+2104,Photography (pics or video footage),Suspicious activity
+2105,Draws diagrams or takes notes,Suspicious activity
+2106,Abandons suspicious package/item,Suspicious activity
+2107,Abandons vehicle restricted area,Suspicious activity
+2108,Enters restricted area w/o authorization,Suspicious activity
+2109,Testing or Probing of Security,Suspicious activity
+2110,Contraband at security check point,Suspicious activity
+2111,Susp purchase of legal materials,Suspicious activity
+2112,Acquires restricted items/information,Suspicious activity
+2113,Acquires illegal explosive/precur agents,Suspicious activity
+2114,Acquires illegal chemical agent,Suspicious activity
+2115,Acquires illegal biological agents,Suspicious activity
+2116,Acquires illegal rediological material,Suspicious activity
+2117,Uses explosives for illegal purposes,Suspicious activity
+2118,Uses chemical agent illegally,Suspicious activity
+2119,Uses biological agent illegally,Suspicious activity
+2120,Uses radiological material illegally,Suspicious activity
+2121,Acquires uniforms without legit reason,Suspicious activity
+2122,Acquires official vehicle without legit reason,Suspicious activity
+2123,Pursues training/education with suspect motives,Suspicious activity
+2124,Large unexplained sum of currency,Suspicious activity
+2125,Multiple passports/ID's/travel documents,Suspicious activity
+2126,Expressed or Implied threats,Suspicious activity
+2127,Brags about affiliation with extremist organization,Suspicious activity
+2128,Coded conversation or transmission,Suspicious activity
+2129,Overt support of terrorist network,Suspicious activity
+2130,Uses Facsimile/Hoax explosive device (susp offer/solicts),Suspicious activity
+2131,Uses Facsimile/Hoax dispersal device (susp offer/solicts),Suspicious activity
+2135,Sensitive event schedules(susp offer/solicts),Suspicious activity
+2136,VIP appearance or travel schedules (susp offer/solicts),Suspicious activity
+2137,Security schedules (susp offer/solicts),Suspicious activity
+2138,Blueprints/building plans (susp offer/solicts),Suspicious activity
+2139,Evacuation or emergency plans (susp offer/solicts),Suspicious activity
+2140,Security plans (susp offer/solicts),Suspicious activity
+2141,Weapons or ammunition (susp offer/solicts),Suspicious activity
+2142,Explosive materials(susp offer/solicts),Suspicious activity
+2143,Illicit chemical agents (susp offer/solicts),Suspicious activity
+2144,Illicit biological agents (susp offer/solicts),Suspicious activity
+2145,Illicit radiological material (susp offer/solicts),Suspicious activity
+2146,Other sensitive materials (susp offer/solicts),Suspicious activity
+2150,Coded/ciphered literature/correspondence,Suspicious activity
+2151,Sensitive event schedules (susp in possession),Suspicious activity
+2152,VIP appearance or travel schedules (susp in possession),Suspicious activity
+2153,Security schedules (susp in possession),Suspicious activity
+2154,Blueprints/building plans (susp in possession),Suspicious activity
+2155,Evacuation or emergency plans (susp in possession),Suspicious activity
+2156,Security plans (susp in possession),Suspicious activity
+2157,Weapons or ammunition (susp in possession),Suspicious activity
+2158,Explosive materials (susp in possession),Suspicious activity
+2159,Illicit chemical agents (susp in possession),Suspicious activity
+2160,Illicit biological agents (susp in possession),Suspicious activity
+2161,Illicit radiological material (susp in possession),Suspicious activity
+2162,Other sensitive materials (susp in possession),Suspicious activity
+2163,Facsimile/Hoax explosive device (susp in possession),Suspicious activity
+2164,Facsimile/Hoax dispersal device (susp in possession),Suspicious activity
+2170,Associates with known/susp terrorist,Suspicious activity
+2171,Corresponds w/suspected terrorist,Suspicious activity
+2172,In photos w/suspected terrorists,Suspicious activity
+2173,Organization supports overthrow/violent acts,Suspicious activity
+2180,Bomb/explosive device,Suspicious activity
+2181,Biological agent,Suspicious activity
+2182,Chemical agent,Suspicious activity
+2183,Radiological matter,Suspicious activity
+2184,Military ordinance,Suspicious activity
+2185,Incendiary device,Suspicious activity
+2186,Pyrotechnics,Suspicious activity
+2187,Facsimile/Hoax device,Suspicious activity
+2190,Financing terrorism,Suspicious activity
+2191,Victim's religion,Suspicious activity
+2192,Victim's national origin,Suspicious activity
+2193,Influencing societal action,Suspicious activity
+2194,Furthering objectives by force,Suspicious activity
+2197,SSI - Food/Agriculture,Suspicious activity
+2198,Pipeline,Suspicious activity
+2199,SSI - Postal/Shipping/Mailbox,Suspicious activity
+2200,SSI - Government Facilities/Bldg.,Suspicious activity
+2201,Church,Suspicious activity
+2202,Synagogue,Suspicious activity
+2203,University,Suspicious activity
+2204,School,Suspicious activity
+2205,Sports Venue,Suspicious activity
+2206,Theater,Suspicious activity
+2207,Amusement Park,Suspicious activity
+2208,Shopping Mall,Suspicious activity
+2209,Convention Center,Suspicious activity
+2210,Mass Gathering Location,Suspicious activity
+2211,Bridge,Suspicious activity
+2212,High-Rise Building,Suspicious activity
+2213,Airport,Suspicious activity
+2214,Freight Train,Suspicious activity
+2215,Train Tracks,Suspicious activity
+2216,SSI - Chemical storage/Manufacturing plant,Suspicious activity
+2217,SSI - Telecommunication Facility/Location,Suspicious activity
+2218,SSI - Energy Plant/Facility,Suspicious activity
+2219,SSI - Water Facility,Suspicious activity
+2220,Sewage Facility/Pipe,Suspicious activity
+2221,"SSI - Nuclear Facility, Reactors, Materials & Waste",Suspicious activity
+2222,SSI - Dam/Reservoir,Suspicious activity
+2223,SSI - National Monuments/Icon/Cultural significance,Suspicious activity
+2224,Tactical significance,Suspicious activity
+2225,SSI - Healthcare & Public Health/Hospital/Medical Clinic,Suspicious activity
+2226,Abortion clinic,Suspicious activity
+2227,SSI - Defense Industrial Base/Facility,Suspicious activity
+2228,SSI - Transportation System,Suspicious activity
+2229,SSI - Commercial Facilities,Suspicious activity
+2230,SSI - Information Technology,Suspicious activity
+2231,SSI - Banking and Finance,Suspicious activity
+2232,SSI - Critical Manufacturing,Suspicious activity
+2233,SSI - Emergency Services,Suspicious activity
+2234,SSI - Waste,Suspicious activity
+2301,Breach/Attempted Intrusion,Suspicious activity
+2302,Misrepresentation,Suspicious activity
+2303,Theft/Loss/Diversion,Suspicious activity
+2304,Sabotage/Tampering/Vandalism,Suspicious activity
+2305,Cyber Attack,Suspicious activity
+2306,Espouses violent extremist views,Suspicious activity
+2307,Aviation activity,Suspicious activity
+2308,Eliciting information,Suspicious activity
+2309,Recruiting,Suspicious activity
+2310,Materials,Suspicious activity
+2311,Acquisition of expertise,Suspicious activity
+2312,Weapons discovery,Suspicious activity
+2313,Finance,Suspicious activity
+2314,TSC hit,Suspicious activity
+2315,Sector-Specific Incident (SSI),Suspicious activity
+3001,T/C - Veh vs Non-collision,Traffic collision
+3002,T/C - Officer Involved T/C,Traffic collision
+3003,T/C - Veh vs Ped,Traffic collision
+3004,T/C - Veh vs Veh,Traffic collision
+3005,T/C - Veh vs Veh on other roadway,Traffic collision
+3006,T/C - Veh vs Parked Veh,Traffic collision
+3007,T/C - Veh vs Train,Traffic collision
+3008,T/C - Veh vs Bike,Traffic collision
+3009,T/C - Veh vs M/C,Traffic collision
+3010,T/C - Veh vs Animal,Traffic collision
+3011,T/C - Veh vs Fixed Object,Traffic collision
+3012,T/C - Veh vs Other Object,Traffic collision
+3013,T/C - M/C vs Veh,Traffic collision
+3014,T/C - M/C vs Fixed Object,Traffic collision
+3015,T/C - M/C vs Other,Traffic collision
+3016,T/C - Bike vs Veh,Traffic collision
+3017,T/C - Bike vs Train,Traffic collision
+3018,T/C - Bike vs Other,Traffic collision
+3019,T/C - Train vs Veh,Traffic collision
+3020,T/C - Train vs Train,Traffic collision
+3021,T/C - Train vs Bike,Traffic collision
+3022,T/C - Train vs Ped,Traffic collision
+3023,T/C - Train vs Fixed Object,Traffic collision
+3024,T/C - (A) Severe Injury,Traffic collision
+3025,T/C - (B) Visible Injury,Traffic collision
+3026,T/C - (C) Complaint of Injury,Traffic collision
+3027,T/C - (K) Fatal Injury,Traffic collision
+3028,T/C - (N) Non Injury,Traffic collision
+3029,T/C - Hit and Run Fel,Traffic collision
+3030,T/C - Hit and Run Misd,Traffic collision
+3032,T/C - Private Property - Yes,Traffic collision
+3033,T/C - Private Property - No,Traffic collision
+3034,T/C - City Property Involved - Yes,Traffic collision
+3035,T/C - City Property Involved - No,Traffic collision
+3036,T/C - At Intersection - Yes,Traffic collision
+3037,T/C - At Intersection - No,Traffic collision
+3038,T/C - DUI Felony,Traffic collision
+3039,T/C - DUI Misdemeanor,Traffic collision
+3040,T/C - Resulting from Street Racing/Speed Exhibition,Traffic collision
+3062,T/C - Bicyclist in Bicycle Lane,Traffic collision
+3063,T/C - E-Bike,Traffic collision
+3064,T/C - Motorized Scooter,Traffic collision
+3101,T/C - PCF (A) In the Narrative,Traffic collision
+3102,T/C - PCF (B) Other Improper Driving,Traffic collision
+3103,T/C - PCF (C) Other Than Driver,Traffic collision
+3104,T/C - PCF (D) Unk,Traffic collision
+3201,T/C - Weather/Lighting/Roadway,Traffic collision
+3301,T/C - Traffic Control Devices,Traffic collision
+3401,T/C - Type of Collision,Traffic collision
+3501,T/C - Ped Actions,Traffic collision
+3601,T/C - Special Information and Other,Traffic collision
+3602,T/C - Unlicensed motorist,Traffic collision
+3603,T/C - Bicyclists colliding into opened vehicle door,Traffic collision
+3701,T/C - Movement Preceding Collision,Traffic collision
+3801,T/C - Sobriety,Traffic collision
+3901,T/C - Safety Equipment,Traffic collision
+4001,T/C - Central,Traffic collision
+4002,T/C - Rampart,Traffic collision
+4003,T/C - Southwest,Traffic collision
+4004,T/C - Hollenbeck,Traffic collision
+4005,T/C - Harbor,Traffic collision
+4006,T/C- Hollywood,Traffic collision
+4007,T/C - Wilshire,Traffic collision
+4008,T/C - West Los Angeles,Traffic collision
+4009,T/C - Van Nuys,Traffic collision
+4010,T/C - West Valley,Traffic collision
+4011,T/C - Northeast,Traffic collision
+4012,T/C - 77th,Traffic collision
+4013,T/C - Newton,Traffic collision
+4014,T/C - Pacific,Traffic collision
+4015,T/C - North Hollywood,Traffic collision
+4016,T/C - Foothill,Traffic collision
+4017,T/C - Devonshire,Traffic collision
+4018,T/C - Southeast,Traffic collision
+4019,T/C - Mission,Traffic collision
+4020,T/C - Olympic,Traffic collision
+4021,T/C - Topanga,Traffic collision
+4024,T/C - Central Traffic (CTD),Traffic collision
+4025,T/C - South Traffic (STD),Traffic collision
+4026,T/C - Valley Traffic (VTD),Traffic collision
+4027,T/C - West Traffic (WTD),Traffic collision

@@ -1,4 +1,4 @@
-% Owner: Lohith P (core data, as far as W1 needs it). Sri Charan adds the supplementary data (reporting-district polygons, MO code lookup) and its choice.
+% Owners: Lohith P (core data), Sri Charan (supplementary data), R Anish Reddy (W3 fields).
 \section{Data}
 \label{sec:data}
 
@@ -6,4 +6,6 @@ The core data is the frozen legacy extract ``Crime Data from 2020 to 2024'' from
 
 W1 uses three derived fields: the occurrence and report dates, the reporting delay in days between them, and a crime family that groups the offence descriptions into ten families, the same map as in A1. Records keep their bureau and division (21 divisions in four bureaus).
 
-% Stub: supplementary data and its rationale (Sri Charan); W3 data fields (R Anish Reddy).
+W2 uses the latitude and longitude of each record (2,240 records at 0,0 are treated as missing), the reporting district and the crime family. W3 uses the MO codes (up to ten four-digit codes per record, blank on 151,598 records), the victim age and sex, whether the weapon field is filled, the premise type, the area, the hour and the reporting delay. Victim descent is never used as a predictor, and case status is never predicted.
+
+\paragraph*{Supplementary data} Two official LAPD sources are added, both chosen because they let the models be read in the data's own terms. The reporting-district polygons (1,135 districts, GeoHub feature service \cite{lapdrd}, \texttt{PD\_ReportingDistrictsS}, downloaded 17 November 2026) give W2 its unit of analysis and its maps; 72 district codes in the 2020-2023 records (1,994 records) have no polygon and are drawn as points. The MO code lookup attached to the dataset page (824 codes, revision 07/19) \cite{lapdmocodes} gives W3's codes their names; without it, removing codes that predict the family would be circular, while with it the removed codes can be shown to name the crime itself. Ten codes in the data (0850-0859, 0.06\% of code uses) are not in this revision.

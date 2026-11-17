@@ -1,12 +1,13 @@
 """End-to-end checks against the real data. Run after run_all.py: python tests/verify.py
 
 Headline numbers are recomputed here with plain pandas straight from the incident parquet,
-not through the W1 or W2 functions, and compared with each workflow's outputs/results.json.
+not through the workflow functions, and compared with each workflow's outputs/results.json.
 Exits non-zero if any check fails.
 """
 import hashlib
 import json
 import sys
+from collections import Counter
 from pathlib import Path
 
 import pandas as pd
@@ -19,6 +20,10 @@ from shared import paths  # noqa: E402
 RESULTS = paths.ROOT / "workflows" / "w1_when" / "outputs" / "results.json"
 W2_RESULTS = paths.ROOT / "workflows" / "w2_where" / "outputs" / "results.json"
 POLYGONS = paths.REFERENCE_DIR / "reporting_districts.geojson"
+W3_RESULTS = paths.ROOT / "workflows" / "w3_what" / "outputs" / "results.json"
+# Rows read by eye from MO_CODES_Numerical_20191119.pdf (rev. 07/19).
+MO_SPOT_CHECK = {"0100": "Suspect Impersonate", "0344": "Removes vict property", "0922": "ATM Theft with PIN number",
+                 "1822": "Stranger", "2004": "Suspect is homeless/transient"}
 # W2 pilot (16 Nov), DBSCAN with 100 records per core point: radius, clusters, share of clusters
 # with 1-3 coordinates, largest cluster's share of all records.
 PILOT_DBSCAN = [(50, 1_400, 0.72, 0.002), (100, 1_746, 0.263, 0.028), (200, 540, 0.044, 0.511)]
@@ -102,6 +107,7 @@ def main() -> int:
     premise = pd.read_parquet(paths.INCIDENTS_PARQUET, columns=["premise_family"])["premise_family"].value_counts()
     check("premise family totals match A1", premise.to_dict() == PREMISE_TOTALS, str(premise.to_dict()))
     check_w2()
+    check_w3()
 
     print(f"\n{len(failures)} check(s) failed" if failures else "\nall checks passed")
     return 1 if failures else 0
@@ -206,6 +212,56 @@ def check_w2() -> None:
     nmi = w2["iteration2"]["nmi"]
     check("W2: volume removed (NMI with volume: counts > 0.4, mix < 0.1)",
           nmi["nmi_counts_volume"] > 0.4 and nmi["nmi_mix_volume"] < 0.1, str(nmi))
+
+
+def check_w3() -> None:
+    """W3: blank rates and code statistics recounted with plain Python, compared with W3's results."""
+    w3 = json.loads(W3_RESULTS.read_text())
+    df = pd.read_parquet(paths.INCIDENTS_PARQUET, columns=["mocodes", "crime_family", "weapon_cd", "in_core", "date_occ"])
+    core = df[df["in_core"]]
+    fam = core["crime_family"].astype(str)
+    blank = core["mocodes"].isna()
+    vt = fam == "Vehicle theft"
+    check("W3: 95.4% of vehicle thefts have no MO codes; 77.7% of no-MO records are vehicle theft",
+          close(blank[vt].mean(), 0.954, 0.0005) and close(vt[blank].mean(), 0.777, 0.0005),
+          f"{blank[vt].mean():.4f}, {vt[blank].mean():.4f}")
+    weapon = core["weapon_cd"].notna().groupby(fam).mean()
+    check("W3: weapon field filled for 99.9% of simple assaults and of aggravated, 0.3% of vehicle thefts",
+          close(weapon["Simple assault"], 0.999, 0.0005) and weapon["Aggravated assault, robbery & homicide"] >= 0.999
+          and close(weapon["Vehicle theft"], 0.003, 0.0005), str(weapon.round(4).to_dict()))
+
+    per_code, per_pair = Counter(), Counter()
+    for codes, family in zip(core["mocodes"].dropna(), fam[~blank]):
+        for code in set(codes.split()):
+            per_code[code] += 1
+            per_pair[code, family] += 1
+    coded = int((~blank).sum())
+    studied = {c for c, n in per_code.items() if n >= 500}
+    purity = {c: max(per_pair[c, f] for f in set(fam)) / per_code[c] for c in studied}
+    definitional = {c for c in studied if purity[c] >= 0.9}
+    generic = {c for c in studied if per_code[c] / coded > 0.2}
+    cl = w3["cleaning"]
+    check("W3: 215 studied codes, 46 definitional, 2 generic, 167 kept",
+          (len(studied), len(definitional), len(generic), len(studied - definitional - generic)) == (215, 46, 2, 167))
+    check("W3: removed and kept codes match results.json", definitional == set(cl["definitional"])
+          and generic == set(cl["generic"]) and studied - definitional - generic == set(cl["kept"]))
+    lookup = pd.read_csv(paths.REFERENCE_DIR / "mo_codes.csv", dtype=str).set_index("code")["description"]
+    check("W3: MO lookup has 824 codes; spot rows match the PDF", len(lookup) == 824 and all(
+          lookup[c] == d for c, d in MO_SPOT_CHECK.items()), f"{len(lookup)} codes")
+    share = {c: per_pair[c, "Identity theft & fraud"] / per_code[c] for c in ("0922", "0928")}
+    check("W3: 0922 and 0928 are over 99.5% identity theft", all(v > 0.995 for v in share.values()),
+          str({c: round(v, 4) for c, v in share.items()}))
+
+    # Records with no cleaned code left: all 2023 coded records outside vehicle theft (M2 used a sample of them).
+    kept = set(cl["kept"])
+    m2 = core[~blank & ~vt & (core["date_occ"].dt.year == 2023)]
+    empty = m2["mocodes"].map(lambda s: not (set(s.split()) & kept))
+    fam23 = fam.loc[empty.index]
+    e = w3["m2"]["empty_after_cleaning"]
+    check("W3: about 19% of 2023 M2 records keep no code; 69% of identity theft",
+          close(empty.mean(), e["share"], 0.01)
+          and close(empty[fam23 == "Identity theft & fraud"].mean(), e["by_family"]["Identity theft & fraud"], 0.02),
+          f"{empty.mean():.4f} against sample {e['share']}")
 
 
 if __name__ == "__main__":

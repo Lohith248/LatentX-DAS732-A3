@@ -37,6 +37,15 @@ FAMILY_COLOURS = {
     "Other": "#898781",
 }
 
+# Short names for axis labels; full names stay in legends and text.
+SHORT_FAMILY = {"Aggravated assault, robbery & homicide": "Assault, robbery, homicide",
+                "Identity theft & fraud": "Identity theft, fraud"}
+
+# Diverging (blue = less, orange = more, light grey in the middle) and sequential (light to dark blue).
+DIVERGING = ["#1d4f91", "#4a86d4", "#a9c8ee", "#f2f1ec", "#f6b98f", "#eb6834", "#a8401a"]
+DIVERGING_SCALE = [[i / (len(DIVERGING) - 1), c] for i, c in enumerate(DIVERGING)]
+SEQUENTIAL = [[0, "#e6eef9"], [0.5, "#4a86d4"], [1, "#0d2a52"]]
+
 SINGLE = {"width": 700, "height": 430}
 WIDE = {"width": 1400, "height": 520}
 EXPORT_SCALE = 2

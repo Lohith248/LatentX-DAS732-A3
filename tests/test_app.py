@@ -39,6 +39,15 @@ class AppTests(unittest.TestCase):
             getattr(at, kind)(key=key).set_value(value)
             self.run_page(at)
 
+    def test_what_page_and_controls(self):
+        at = self.run_page(AppTest.from_file(str(APP / "pages" / "3_What.py")))
+        changes = [("select_slider", "purity", 0.8), ("select_slider", "frequency", 0.3),
+                   ("select_slider", "support", 0.005), ("select_slider", "lift", 3.0),
+                   ("selectbox", "rule_family", "Burglary")]
+        for kind, key, value in changes:
+            getattr(at, kind)(key=key).set_value(value)
+            self.run_page(at)
+
 
 if __name__ == "__main__":
     unittest.main()

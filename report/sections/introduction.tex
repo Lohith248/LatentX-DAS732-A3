@@ -1,4 +1,4 @@
-% Owner: Lohith P (team question and the W1 link to A1); W2 and W3 owners add one paragraph each on their link to A1.
+% Owners: Lohith P (team question, W1 paragraph), Sri Charan (W2 paragraph), R Anish Reddy (W3 paragraph).
 \section{Introduction}
 \label{sec:intro}
 
@@ -6,4 +6,6 @@ In A1 we asked when, where and what kind of crime was reported to the Los Angele
 
 Each workflow follows the visual analytics process of Keim et al. \cite{keim2008}. A first view and a first model look convincing. A diagnostic view shows that the model has learned how the form is filled in. That inference sends us back to transform the data, and the second iteration shows something A1 could not. W1 (When) asks whether daily reports can be forecast and what the forecast says about the 2024 gap. It builds on A1's first-of-month stripe, its filing-delay view and its 2024 coverage break.
 
-% Stub: W2 (Sri Charan) and W3 (R Anish Reddy) add their question and link to A1 here.
+W2 (Where) asks whether there are kinds of places beyond busy and quiet. A1 mapped report volume by division; W2 shows that a hotspot model finds that volume again, then compares the crime mix of reporting districts with volume removed. W3 (What) asks whether the modus operandi (MO) field says anything the crime code does not already say. A1 described what was reported and who was recorded; W3 trains a classifier for the crime family, shows that it scores well by reading how the form was filled in, removes that signal and mines what is left.
+
+All three workflows use the same frozen file as A1, are built in Python, and run in one offline Streamlit application with one page per workflow, in which each feedback loop is a control that the presenter changes live.
