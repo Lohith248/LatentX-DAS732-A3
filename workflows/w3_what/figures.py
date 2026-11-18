@@ -18,7 +18,7 @@ W3_LABELS = {
     "D0": "D0 Frozen LAPD CSV, 1.0M records",
     "T1": "T1 MO codes split into baskets, blank flags, time split",
     "D1": "D1 Records with context and 731 MO codes",
-    "V1": "V1 Confusion matrix, importance",
+    "V1": "V1 Confusion matrix, importance; diagnostic: ladder, blanks, purity",
     "M1": "M1 Gradient-boosted trees for crime family",
     "K1": "K1 The classifier reads the form: blanks, the weapon field, codes that name the crime",
     "T2": "T2 Drop definitional and generic codes; vehicle theft out",
@@ -84,8 +84,10 @@ def fig_confusion_pair(left: dict, right: dict, families: list[str], titles: lis
     fig.add_trace(_confusion_trace(left["confusion"], families, showscale=False), row=1, col=1)
     fig.add_trace(_confusion_trace(right["confusion"], families), row=1, col=2)
     for col in (1, 2):
-        fig.update_xaxes(title_text="Predicted family", tickangle=-40, tickfont={"size": 12}, row=1, col=col)
+        fig.update_xaxes(title_text="Predicted family", title_font={"size": 15}, tickangle=-40, tickfont={"size": 12},
+                         row=1, col=col)
         fig.update_yaxes(autorange="reversed", showgrid=False, tickfont={"size": 12}, row=1, col=col)
+    fig.update_yaxes(title_text="True family", title_font={"size": 15}, row=1, col=1)
     for ann in fig.layout.annotations:
         ann.font = {"size": 16, "color": INK_SECONDARY}
     fig.update_layout(height=600, hovermode="closest", margin={"t": 80})

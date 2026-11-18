@@ -10,6 +10,7 @@ import sys
 from collections import Counter
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 from scipy.spatial import cKDTree
 
@@ -194,6 +195,13 @@ def check_w2() -> None:
     share = kept.sum() / by_rd.sum()
     check("W2: 938 districts with 300+ records hold 96.3%", len(kept) == 938 and close(share, 0.963, 0.0005),
           f"{len(kept)}, {share:.4f}")
+    counts = pd.crosstab(core["rd"], core["crime_family"].astype(str)).loc[kept.index].to_numpy() + 0.5
+    logs = np.log(counts)
+    clr = logs - logs.mean(axis=1, keepdims=True)
+    sv = np.linalg.svd(clr - clr.mean(axis=0), compute_uv=False)
+    pc1 = sv[0] ** 2 / (sv ** 2).sum()
+    check("W2: PC1 of the district clr explains 40.5% (numpy SVD)",
+          close(pc1, w2["iteration2"]["pca_explained"]["PC1"], 0.001) and close(pc1, 0.405, 0.001), f"{pc1:.4f}")
     grid = {(g["radius_m"], g["min_records"]): g for g in w2["iteration1"]["dbscan_grid"]}
     for radius, n, small, largest in PILOT_DBSCAN:
         g = grid[(radius, 100)]
@@ -262,6 +270,20 @@ def check_w3() -> None:
           close(empty.mean(), e["share"], 0.01)
           and close(empty[fam23 == "Identity theft & fraud"].mean(), e["by_family"]["Identity theft & fraud"], 0.02),
           f"{empty.mean():.4f} against sample {e['share']}")
+
+    # Link to W1: identity theft filed within a day, inside W1's peak window, days 1-3 against days 4-28.
+    idt = w3["idtheft"]
+    delay = pd.read_parquet(paths.INCIDENTS_PARQUET, columns=["delay_days"])["delay_days"].loc[core.index]
+    day = core["date_occ"].dt.day
+    base = (fam == "Identity theft & fraud") & (delay <= 1) & core["date_occ"].between(*idt["window"])
+    g13, g428 = base & day.between(1, 3), base & day.between(4, 28)
+    check("W3: link to W1 has 5,918 records dated days 1-3 and 4,962 dated days 4-28",
+          (int(g13.sum()), int(g428.sum())) == (5918, 4962) == (idt["days_1_3"]["records"], idt["days_4_28"]["records"]),
+          f"{int(g13.sum())}, {int(g428.sum())}")
+    share = {c: tuple(round(core.loc[g & ~blank, "mocodes"].str.split().map(lambda s: c in s).mean(), 4)
+                      for g in (g13, g428)) for c in ("0922", "0100")}
+    check("W3: link codes 0922 (0.4345 / 0.1503) and 0100 (0.5059 / 0.2917)",
+          share == {"0922": (0.4345, 0.1503), "0100": (0.5059, 0.2917)}, str(share))
 
 
 if __name__ == "__main__":

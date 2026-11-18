@@ -10,3 +10,22 @@
 \caption{Team workflow, unrolled. Each workflow section gives its own version with its own words in every box. The diagram is unrolled so that the feedback loop is a labelled edge rather than a cycle.}
 \label{fig:team}
 \end{figure*}
+
+\Tableref{tab:methods} maps the methods of each workflow to the three kinds of analysis the brief asks for.
+
+\begin{table}[!t]
+\caption{Methods by kind of analysis}
+\label{tab:methods}
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\columnwidth}{@{}>{\raggedright\arraybackslash}p{0.22\columnwidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\rowcolor{linknavy!14}Kind & Methods \\
+\midrule
+Statistical analysis & W1: STL, heaping index with bootstrap intervals, KPSS, Ljung-Box, changepoints. W2: Moran's I and join-count permutation tests, NMI. W3: Cramér's V, lift. \\
+Unsupervised mining & W2: DBSCAN, PCA on log-ratios, $k$-means with bootstrap stability, Ward. W3: FP-growth association rules. \\
+Supervised learning & W1: harmonic regression forecast with ARIMA errors. W3: gradient-boosted trees and a logistic baseline, with permutation importance. \\
+\bottomrule
+\end{tabularx}
+\end{table}

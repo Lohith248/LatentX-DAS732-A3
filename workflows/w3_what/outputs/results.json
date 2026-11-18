@@ -1197,6 +1197,17 @@
       },
       "predicted_as": {
         "Identity theft & fraud": 1.0
+      },
+      "recall_coded": {
+        "Aggravated assault, robbery & homicide": 0.6191,
+        "Burglary": 0.7247,
+        "Identity theft & fraud": 0.6261,
+        "Other": 0.7597,
+        "Other theft": 0.7948,
+        "Sex offences": 0.5022,
+        "Simple assault": 0.8828,
+        "Theft from vehicle": 0.7576,
+        "Vandalism": 0.9173
       }
     }
   },
@@ -1432,15 +1443,16 @@
     ],
     "window_label": "Feb 2022-Mar 2023",
     "w1_segment_mean": 0.4945,
+    "months": 14,
     "days_1_3": {
       "records": 5918,
       "mo_blank_share": 0.0534,
-      "per_day": 1972.6667
+      "per_day": 140.9048
     },
     "days_4_28": {
       "records": 4962,
       "mo_blank_share": 0.0292,
-      "per_day": 198.48
+      "per_day": 14.1771
     },
     "top": [
       {

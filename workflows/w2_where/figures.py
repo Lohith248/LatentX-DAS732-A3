@@ -283,8 +283,8 @@ def describe_type(profile: pd.Series, n: int = 2) -> str:
     """Name a type by its mix only: the families most over- and under-represented against the city."""
     p = profile.sort_values()
     name = lambda f: SHORT_FAMILY.get(f, f).lower().replace(", ", "/")
-    more = " and ".join(name(f) for f in p.index[::-1][:n] if p[f] > 0)
-    less = " and ".join(name(f) for f in p.index[:n] if p[f] < 0)
+    more = " and ".join(name(f) for i, f in enumerate(p.index[::-1][:n]) if p[f] > 0 and (i == 0 or p[f] >= 0.25))
+    less = " and ".join(name(f) for i, f in enumerate(p.index[:n]) if p[f] < 0 and (i == 0 or p[f] <= -0.25))
     return f"more {more}; less {less}"
 
 

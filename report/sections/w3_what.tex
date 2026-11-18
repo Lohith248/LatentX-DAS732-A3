@@ -55,7 +55,7 @@ A score of 0.85 for predicting a label that an officer wrote on the same form is
 \label{fig:w3-importance}
 \end{figure}
 
-Within the codes, \Figref{fig:w3-purity} plots each code's purity, the share of its records in its most common family, against how common it is. \emph{Why this chart:} the two thresholds of the cleaning step become two lines, so the reader sees which codes each one removes. 46 of the 215 codes have purity 0.9 or more, and the MO code list shows why: their descriptions name the crime (\Tableref{tab:w3-definitional}). ``ATM theft with PIN number'' is identity theft, ``Vict shot'' is aggravated assault. Two codes are the opposite: 1822 ``Stranger'' is on 39.7\% of coded records and 0344 ``Removes vict property'' on 34.2\%, in every family. Finally, the logistic baseline scores as well as the trees (macro F1 0.86 against 0.85), which is what a lookup from codes to labels would do.
+Within the codes, \Figref{fig:w3-purity} plots each code's purity, the share of its records in its most common family, against how common it is. \emph{Why this chart:} the two thresholds of the cleaning step become two lines, so the reader sees which codes each one removes. 46 of the 215 codes have purity 0.9 or more, and the MO code list shows why (\Tableref{tab:w3-definitional}). Most descriptions name the crime: ``ATM theft with PIN number'' is identity theft, ``Vict shot'' is aggravated assault. Some describe an act so specific to one offence that recording it amounts to the same thing, such as ``Susp takes UPS, Fedex, USPS packages'' or ``Shots fired''; removing those also removes some real behaviour, which is why the threshold is a slider and its effect is reported below. Two codes are the opposite: 1822 ``Stranger'' is on 39.7\% of coded records and 0344 ``Removes vict property'' on 34.2\%, in every family. Finally, the logistic baseline scores as well as the trees (macro F1 0.86 against 0.85), which is what a lookup from codes to labels would do.
 
 \begin{figure*}[!t]
 \centering
@@ -101,7 +101,7 @@ Within the codes, \Figref{fig:w3-purity} plots each code's purity, the share of 
 \parbox{\columnwidth}{\scriptsize Descriptions shortened from the LAPD MO code list \cite{lapdmocodes}. Aggr.\ assault: aggravated assault, robbery and homicide. Records: coded records 2020-2023 with the code.}
 \end{table}
 
-\textbf{K1.} \emph{The classifier scores 0.85 by reading how the form was filled in, not what happened.} Blank fields identify vehicle theft, the weapon field separates assaults from thefts, and 46 codes restate the crime. The model is right, but it has learnt the paperwork, and its score says nothing about whether the MO field records behaviour that differs between families.
+\textbf{K1.} \emph{The classifier scores 0.85 by reading how the form was filled in, not what happened.} Blank fields identify vehicle theft, the weapon field separates assaults from thefts, and 46 codes restate, or nearly restate, the crime. The model is right, but it has learnt the paperwork, and its score says nothing about whether the MO field records behaviour that differs between families.
 
 \subsection{Feedback loop and T2: remove the paperwork signal}
 
@@ -118,7 +118,33 @@ In iteration 2 the classifier is a measuring instrument: its remaining errors sh
 \label{fig:w3-beforeafter}
 \end{figure*}
 
-Vandalism, simple assault and burglary keep most of their recall (0.91, 0.88 and 0.66, against 0.94, 0.91 and 0.69 with all codes). Other theft falls from 0.94 to 0.48, sex offences from 0.83 to 0.45, and aggravated assault, robbery and homicide from 0.80 to 0.60; 19\% of the last are read as simple assault. One column needs care: 19.2\% of the test records keep none of the 167 codes, the cleaned model gives all of them the same answer, identity theft, and 69\% of identity-theft records are among them, against 40\% of other theft and 25\% of theft from vehicle. Identity theft's recall of 0.88 is therefore the empty bucket, not behaviour, and most of the other theft and theft from vehicle read as identity theft are records with nothing left.
+One column needs care first. 19.2\% of the test records keep none of the 167 codes; the cleaned model gives all of them the same answer, identity theft. 69\% of identity-theft records are among them, against 40\% of other theft, 25\% of theft from vehicle and under 1\% of vandalism and simple assault. Identity theft's recall of 0.88 is therefore the empty bucket, and recall must be read on the records that keep a code (\Tableref{tab:w3-recall}). There, vandalism (0.92) and simple assault (0.88) are still told apart almost as well as with all codes, and other theft, the other family, theft from vehicle and burglary at 0.73 to 0.80. Aggravated assault, robbery and homicide (0.62), identity theft (0.63) and sex offences (0.50) are not: 19\% of aggravated assaults are read as simple assault, and sex offences spread over other, simple assault and aggravated assault.
+
+\begin{table}[!t]
+\caption{Recall per family before and after cleaning}
+\label{tab:w3-recall}
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+\rowcolor{linknavy!14}Family & All codes & Cleaned & Cleaned, coded \\
+\midrule
+Vandalism & 0.94 & 0.91 & 0.92 \\
+Simple assault & 0.91 & 0.88 & 0.88 \\
+Other theft & 0.94 & 0.48 & 0.80 \\
+Other & 0.88 & 0.67 & 0.76 \\
+Theft from vehicle & 0.75 & 0.57 & 0.76 \\
+Burglary & 0.69 & 0.66 & 0.73 \\
+Identity theft & 0.90 & 0.88 & 0.63 \\
+Aggr.\ assault, robbery, homicide & 0.80 & 0.60 & 0.62 \\
+Sex offences & 0.83 & 0.45 & 0.50 \\
+\bottomrule
+\end{tabular}
+
+\vspace{2pt}
+\parbox{\columnwidth}{\scriptsize Same 2023 test records. All codes: the 215 studied codes. Cleaned: the 167 kept codes. Cleaned, coded: only records that keep at least one of the 167 codes; for identity theft, its records with a code left that are still read as identity theft.}
+\end{table}
 
 \Figureref{fig:w3-lift} shows why. \emph{Why this chart:} lift, a family's share among a code's records divided by its share of all records, compares codes of very different frequency on one scale, and ordering the codes by clustering their lift profiles puts codes recorded on the same families next to each other. Distinct blocks appear: forced entry (1607 pried, 0321 ransacked, 0358 forces entry) for burglary; smashed or open vehicles (1307 breaks window, 1609 smashed, 1606 open/unlocked) for theft from vehicle; 0329 vandalized for vandalism; physical contact (0444 pushed, 0446 swung fist, 0416 hit with weapon) for simple assault. The assault block is shared: the same contact codes have lift above one for both kinds of assault, and what separates them is a severity grading in the crime code, not a different recorded act.
 
@@ -140,11 +166,11 @@ M2 also mines association rules \cite{agrawal1994} with FP-growth \cite{han2000}
 
 \subsection{K2}
 
-\emph{After removing the codes that name the crime, the MO field still records distinct behaviour for some families and not for others.} Burglary, theft from vehicle, vandalism and simple assault have their own recorded acts (forced entry, a smashed window, damage, physical contact). Identity theft, other theft, sex offences and the line between aggravated and simple assault are separated almost only by the crime code: once the codes that restate it are gone, the remaining codes cannot tell them apart, and most identity-theft records have no code left at all. For these families the MO field adds little that the crime code does not already say.
+\emph{After removing the codes that name the crime, the MO field still records distinct behaviour for most property families, and not for the assault grading, sex offences or fraud.} Where a record keeps a code, vandalism, simple assault, other theft, burglary and theft from vehicle are recognised from recorded acts alone (damage, physical contact, property left unattended, forced entry, a smashed window). Aggravated against simple assault and sex offences are separated mainly by the crime code: the same contact and relationship codes are recorded on all of them. Identity theft is a special case: its codes were almost all definitional, and 69\% of its records keep none. For these families the MO field adds little that the crime code does not already say.
 
 \subsection{A link to W1}
 
-W1 found a stream of identity-theft reports filed within a day and dated on the 1st to 3rd of the month, at its highest from February 2022 to March 2023. Inside that window there are 5,918 such reports dated days 1-3 (1,973 a day) against 4,962 dated days 4-28 (198 a day). \Figureref{fig:w3-idtheft} compares their codes. \emph{Why this chart:} paired bars of the codes that differ most show the signature directly. ATM theft with a PIN (0922) is on 43\% of the day 1-3 reports against 15\%, and impersonation (0100) on 51\% against 29\%, while other fraud codes, trick or device (0701) and fraudulent credit applications (0928), are rarer. A different column agrees with W1: the start-of-month reports are one kind of fraud, filed in batches, not a general rise.
+W1 found a stream of promptly filed identity-theft reports (within 7 days) dated on the 1st to 3rd of the month, at its highest from February 2022 to March 2023. Inside that window W3 takes the most prompt ones, filed within a day: 5,918 dated days 1-3 (141 a day) against 4,962 dated days 4-28 (14 a day). \Figureref{fig:w3-idtheft} compares their codes. \emph{Why this chart:} paired bars of the codes that differ most show the signature directly. ATM theft with a PIN (0922) is on 43\% of the day 1-3 reports against 15\%, and impersonation (0100) on 51\% against 29\%, while other fraud codes, trick or device (0701) and fraudulent credit applications (0928), are rarer. A different column agrees with W1: the start-of-month reports are dominated by ATM-with-PIN and impersonation codes, so they are a distinct stream, not a general rise in fraud.
 
 \begin{figure}[!t]
 \centering
@@ -155,4 +181,4 @@ W1 found a stream of identity-theft reports filed within a day and dated on the 
 
 \subsection{Limits}
 
-Codes are what the officer chose from a list: a missing code is not absent behaviour, and officers may code the same event differently, so the analysis is of the recording. Purity alone would make the cleaning circular; the LAPD descriptions are what justify it, and the threshold still decides borderline codes (macro F1 of the cleaned model is 0.62 to 0.73 between purity 0.8 and 0.95). Models use fixed samples, not every record. The 2019 code list lacks codes 0850-0859 (0.06\% of code uses). Codes about domestic violence, homelessness or gangs are reported only as what was recorded, and nothing here is about groups of people.
+Codes are what the officer chose from a list: a missing code is not absent behaviour, and officers may code the same event differently, so the analysis is of the recording. Purity alone would make the cleaning circular; the LAPD descriptions are what justify it, and the threshold still decides borderline codes (macro F1 of the cleaned model is 0.62 to 0.73 between purity 0.8 and 0.95). Code purity is computed on 2020-2023, so the test year helps choose the removed codes; on 2020-2022 alone 41 instead of 46 codes are definitional, and the five extra removals most likely lower, not raise, the cleaned model's score. Models use fixed samples, not every record. The 2019 code list lacks codes 0850-0859 (0.06\% of code uses). Codes about domestic violence, homelessness or gangs are reported only as what was recorded, and nothing here is about groups of people.

@@ -100,7 +100,7 @@ m = st.columns(4)
 m[0].metric("Codes kept", f"{len(kept)}")
 m[1].metric("Removed as definitional", f"{len(removed['definitional'])}")
 m[2].metric("Removed as generic", f"{len(removed['generic'])}")
-m[3].metric("Cleaned-MO model, macro F1", f"{g['macro_f1']:.3f}")
+m[3].metric("Cleaned-MO model, macro F1 (grid sample)", f"{g['macro_f1']:.3f}")
 with st.expander("Removed codes, with the LAPD description"):
     rem = stats[stats["code"].isin(removed["definitional"] | removed["generic"])]
     st.dataframe(rem[["code", "description", "records", "frequency", "purity", "top_family"]], hide_index=True)
@@ -111,15 +111,17 @@ st.caption("A definitional code is not just a good predictor: its LAPD descripti
 # ---------- iteration 2 ----------
 st.header("Iteration 2: what the cleaned codes still say")
 st.markdown(f"Same records for every model: coded records without vehicle theft, test on 2023 "
-            f"({m2['test']:,} records).")
+            f"({m2['test']:,} records). Models, tables and rules below use the default thresholds "
+            f"(purity {c['purity']}, frequency {c['frequency']}); the rule table drops rules with codes removed "
+            f"at the thresholds chosen above (rules for codes kept only at looser thresholds are not shown).")
 m = st.columns(3)
 for col, (key, label) in zip(m, [("context_mo", "Context and all codes"), ("mo_all", "All codes only"),
                                  ("cleaned_mo", "Cleaned codes only (M2)")]):
     col.metric(label, f"accuracy {m2[key]['accuracy']:.2f}", f"macro F1 {m2[key]['macro_f1']:.2f}", delta_color="off")
 st.plotly_chart(figures.fig_confusion_pair(m2["context_mo"], m2["cleaned_mo"], m2["families"],
                                            ["Context and all MO codes", "Cleaned MO codes only"]), width="stretch")
-rec = pd.DataFrame({"Before (context and all codes)": m2["context_mo"]["recall"],
-                    "After (cleaned codes)": m2["cleaned_mo"]["recall"]})
+rec = pd.DataFrame({"All codes": m2["mo_all"]["recall"], "Cleaned codes": m2["cleaned_mo"]["recall"],
+                    "Cleaned codes, records with a code left": m2["empty_after_cleaning"]["recall_coded"]})
 st.dataframe(rec.style.format("{:.2f}"), width="stretch")
 empty = m2["empty_after_cleaning"]
 st.caption(f"Lower accuracy is the goal here, not a failure: the cleaned model is a measuring instrument. "
@@ -139,6 +141,9 @@ min_support = c1.select_slider("Minimum support", [0.005, 0.01, 0.02, 0.05], val
 min_lift = c2.select_slider("Minimum lift", [1.5, 2.0, 3.0, 5.0], value=2.0, key="lift")
 family = c3.selectbox("Rules ending in", ["Any"] + m2["families"], key="rule_family")
 rules = t["rules"].query("support >= @min_support and lift >= @min_lift")
+items = (rules["antecedents"] + " + " + rules["consequents"]).str.split(" + ", regex=False)
+kept_set = set(kept)
+rules = rules[items.map(lambda xs: all(x.startswith("family=") or x in kept_set for x in xs))]
 if family != "Any":
     rules = rules[rules["consequents"] == f"family={family}"]
 st.dataframe(rules.head(200), hide_index=True, width="stretch")
@@ -147,12 +152,13 @@ st.plotly_chart(figures.fig_rules(t["rules_before"], t["rules"], r["rules"]), wi
 st.subheader("A link to W1")
 idt = r["idtheft"]
 st.plotly_chart(figures.fig_idtheft(t["idtheft"], names, idt["window_label"]), width="stretch")
-st.caption(f"Identity-theft reports filed within a day, {idt['window_label']} (W1's peak segment): "
+st.caption(f"Identity-theft reports filed within a day, {idt['window_label']} (W1's peak segment, found on reports "
+           f"filed within 7 days): "
            f"{idt['days_1_3']['records']:,} dated on days 1-3, {idt['days_4_28']['records']:,} on days 4-28.")
 
 st.header("Knowledge")
 rb, ra = r["rules"]["before"], r["rules"]["after"]
-cm, mo = m2["cleaned_mo"]["recall"], m2["mo_all"]["recall"]
+rc = m2["empty_after_cleaning"]["recall_coded"]
 st.markdown(f"""
 **K1. The classifier reads the form, not the event.** Blank flags alone reach accuracy
 {ladder['flags']['accuracy']:.2f} against {ladder['majority']['accuracy']:.2f}; the weapon field is filled for
@@ -161,16 +167,16 @@ put {c['purity']:.0%} or more of their records in one family, and their LAPD des
 baseline does as well as the trees (macro F1 {m1['logistic']['macro_f1']:.2f} against
 {m1['trees']['macro_f1']:.2f}): the score is a lookup.
 
-**K2. Without the codes that name the crime, recorded behaviour separates some families and not others.**
-Vandalism ({mo['Vandalism']:.2f} to {cm['Vandalism']:.2f}), simple assault ({mo['Simple assault']:.2f} to
-{cm['Simple assault']:.2f}) and burglary ({mo['Burglary']:.2f} to {cm['Burglary']:.2f}) keep their recall:
-their codes describe what was done. Other theft ({mo['Other theft']:.2f} to {cm['Other theft']:.2f}), sex
-offences ({mo['Sex offences']:.2f} to {cm['Sex offences']:.2f}) and the line between aggravated and simple assault
-are separated mainly by the crime code. Identity theft is kept only as the empty bucket. Confident rules
-(confidence 0.9 or more) that name a family fall from {rb['family_rules_conf_90']} to {ra['family_rules_conf_90']}.
+**K2. Without the codes that name the crime, the MO field still separates most property families.** On records
+that keep a code, recall from the cleaned codes is {rc['Vandalism']:.2f} for vandalism, {rc['Simple assault']:.2f}
+for simple assault, {rc['Other theft']:.2f} for other theft, {rc['Theft from vehicle']:.2f} for theft from vehicle and
+{rc['Burglary']:.2f} for burglary: their codes describe what was done. Aggravated assault
+({rc['Aggravated assault, robbery & homicide']:.2f}) and sex offences ({rc['Sex offences']:.2f}) are separated
+mainly by the crime code, and identity theft's codes were almost all definitional. Confident rules (confidence 0.9
+or more) that name a family fall from {rb['family_rules_conf_90']} to {ra['family_rules_conf_90']}.
 
 **Link to W1.** The start-of-month identity-theft stream has its own codes: ATM theft with a PIN and
-impersonation. A different column agrees with W1 that it is one kind of report, filed in batches.
+impersonation. A different column agrees with W1 that it is a distinct stream of reports.
 """)
 st.caption("MO codes record what the officer wrote on the form. Rules are co-occurrence, never a cause, and "
            "say nothing about groups of people.")

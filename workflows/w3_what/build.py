@@ -108,7 +108,10 @@ def m2_section(df, X, codes, studied, kept) -> dict:
     out["empty_after_cleaning"] = {
         "share": float(empty.mean()),
         "by_family": pd.Series(empty).groupby(y[te]).mean().reindex(fams).round(4).to_dict(),
-        "predicted_as": pd.Series(pred[empty]).value_counts(normalize=True).round(4).to_dict()}
+        "predicted_as": pd.Series(pred[empty]).value_counts(normalize=True).round(4).to_dict(),
+        # Recall among records that keep at least one cleaned code: what the remaining codes separate.
+        "recall_coded": pd.Series(pred[~empty] == y[te][~empty]).groupby(y[te][~empty]).mean()
+                          .reindex(fams).round(4).to_dict()}
     return out
 
 
@@ -153,13 +156,14 @@ def idtheft_section(df, X, codes, names) -> tuple[dict, pd.DataFrame]:
     base = ((df["crime_family"] == "Identity theft & fraud") & (df["delay_days"] <= 1)
             & df["date_occ"].between(start, end)).to_numpy()
     groups = {"days_1_3": base & day.between(1, 3).to_numpy(), "days_4_28": base & day.between(4, 28).to_numpy()}
+    months = (end.year - start.year) * 12 + end.month - start.month + 1
     out = {"window": [start.strftime("%Y-%m-%d"), end.strftime("%Y-%m-%d")],
-           "window_label": f"{start:%b %Y}-{end:%b %Y}", "w1_segment_mean": peak["mean"]}
+           "window_label": f"{start:%b %Y}-{end:%b %Y}", "w1_segment_mean": peak["mean"], "months": months}
     shares = {}
     for name, mask in groups.items():
         coded = mask & ~df["mo_blank"].to_numpy()
         out[name] = {"records": int(mask.sum()), "mo_blank_share": float(df.loc[mask, "mo_blank"].mean()),
-                     "per_day": float(mask.sum() / (3 if name == "days_1_3" else 25))}
+                     "per_day": float(mask.sum() / ((3 if name == "days_1_3" else 25) * months))}
         shares[name] = np.asarray(X[coded].mean(axis=0)).ravel()
     sig = pd.DataFrame({"code": codes, "share_days_1_3": shares["days_1_3"], "share_days_4_28": shares["days_4_28"]})
     sig["difference"] = sig["share_days_1_3"] - sig["share_days_4_28"]
