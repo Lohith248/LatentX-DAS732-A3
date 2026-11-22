@@ -37,11 +37,6 @@ def short(family: str) -> str:
     return SHORT_FAMILY.get(family, family)
 
 
-def _wrap(text: str, width: int = 42) -> str:
-    import textwrap
-    return "<br>".join(textwrap.wrap(text, width)) or text
-
-
 # ---------- iteration 1 ----------
 
 def fig_ladder(ladder: list[dict]) -> go.Figure:

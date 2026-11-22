@@ -109,10 +109,10 @@ st.plotly_chart(figures.fig_stacks(stacks(), i1["top_stacks"]), width="stretch")
 f50, f200 = i1["dbscan_figure"]["50"], i1["dbscan_figure"]["200"]
 st.caption(f"The largest stacks are a station and shopping centres: one coordinate stands for the whole place. "
            f"At 50 m, {f50['share_small']:.0%} of clusters are one to three coordinates, so DBSCAN finds addresses. "
-           f"At 200 m, one cluster holds {f200['largest_share']:.0%} of all records, so it finds half the city. "
+           f"At 200 m, one cluster holds {f200['largest_share']:.0%} of all records: the dense centre chains into one cluster. "
            f"At every setting, hotspot records per division rank like division totals (Spearman "
            f"{grid['division_spearman'].min():.2f} to {grid['division_spearman'].max():.2f}).")
-st.info("**K1.** A hotspot is whatever the radius says: single addresses at 50 m, half the city at 200 m. Either "
+st.info("**K1.** A hotspot is whatever the radius says: single addresses at 50 m, one cluster with half of all records at 200 m. Either "
         "way it ranks places by how many reports they produce, which A1 already showed. Distance here measures "
         "address rounding, not neighbourhoods.")
 

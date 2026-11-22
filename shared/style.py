@@ -15,7 +15,6 @@ RAW = "#7d7c77"          # untouched data: neutral grey
 ADJUSTED = "#2a78d6"     # de-heaped / transformed data: blue
 NAIVE = "#eb6834"        # the naive strawman: orange
 MODEL = "#1a9e70"        # model output and forecasts: aqua
-FORECAST = MODEL
 HIGHLIGHT = "#c2185b"    # the heap day, the 7 March line, the finding: deep magenta
 INK = "#0b0b0b"
 INK_SECONDARY = "#52514e"

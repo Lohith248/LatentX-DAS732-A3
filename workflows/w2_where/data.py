@@ -26,10 +26,6 @@ def dbscan_labels(radius_m: int, min_records: int) -> pd.Series:
     return pd.read_parquet(OUT / "dbscan_labels.parquet", columns=[f"r{radius_m}_m{min_records}"]).iloc[:, 0]
 
 
-def dbscan_grid() -> pd.DataFrame:
-    return pd.read_csv(OUT / "dbscan_grid.csv")
-
-
 def district_table() -> pd.DataFrame:
     """Every district code: family counts, total, division, bureau, centre (metres), polygon flag."""
     return pd.read_csv(OUT / "district_table.csv", dtype={"rd": str})

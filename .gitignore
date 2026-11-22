@@ -16,6 +16,7 @@ data/processed/
 __pycache__/
 *.pyc
 tmp/
+.claude/settings.local.json
 .DS_Store
 Thumbs.db
 
@@ -30,6 +31,4 @@ Thumbs.db
 *.fdb_latexmk
 *.fls
 
-# Built from the report draft; commit both at assembly (G4)
-report/main.pdf
-images/
+# report/main.pdf and images/ are deliverables: rebuild them, then commit them with the final report.

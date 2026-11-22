@@ -7,7 +7,6 @@ recomputed live from small committed tables. No model is fitted here.
 import sys
 from pathlib import Path
 
-import numpy as np
 import pandas as pd
 import streamlit as st
 
@@ -146,6 +145,7 @@ kept_set = set(kept)
 rules = rules[items.map(lambda xs: all(x.startswith("family=") or x in kept_set for x in xs))]
 if family != "Any":
     rules = rules[rules["consequents"] == f"family={family}"]
+rules = rules.sort_values(["confidence", "lift"], ascending=False)  # FP-growth output order is not fixed
 st.dataframe(rules.head(200), hide_index=True, width="stretch")
 st.plotly_chart(figures.fig_rules(t["rules_before"], t["rules"], r["rules"]), width="stretch")
 

@@ -155,7 +155,7 @@ Strongest remaining rule per family (confidence, lift): burglary 1607 Pried (0.7
 - **Purity is circular on its own.** A code is removed because its description names the crime (read from the LAPD list), not only because it predicts well. The threshold decides the borderline cases; the grid in the app shows how much it matters.
 - **Rules are co-occurrence**, never a cause, and say nothing about groups of people. Sensitive codes (domestic violence, homelessness, gangs) are reported only as what was recorded.
 - **Samples.** Models use fixed samples, not every record; the grid uses smaller ones, so its macro F1 at 0.9 / 0.2 (0.66) differs slightly from M2 (0.67).
-- **Code statistics use all four years.** Purity, frequency and the 500-record cut are computed on 2020-2023, so the 2023 test labels help decide which codes are removed. On 2020-2022 alone, 41 codes are definitional instead of 46 (0347, 0512, 0516, 1281 and 1915 fall just under 0.9). The leak most likely works against us: the five extra removals weaken the cleaned model rather than help it, so K2 is conservative. The clean fix is to compute `code_stats` on the training years.
+- **Code statistics use all four years.** Purity, frequency and the 500-record cut are computed on 2020-2023, so the 2023 test labels help decide which codes are removed. Recomputed on 2020-2022 alone, the same 46 of the 215 codes have purity 0.9 or more, so the test labels do not change which codes are removed at this threshold. What changes is the 500-record cut: three years hold fewer records, so 195 codes are studied, and 0347, 0512, 0516, 1281 and 1915 (411 to 452 records in 2020-2022) drop out of the study set rather than below the purity line. `tests/verify.py` checks both counts. The clean fix is still to compute `code_stats` on the training years.
 - **Lookup revision.** The 2019 list lacks 0850-0859 (0.06% of code uses); they appear as numbers.
 - **No victim descent anywhere.** Victim sex and age are used only as recorded fields whose blankness is part of K1.
 - Fit on 2020-2023 only; 2024 is incomplete (W1).
@@ -177,7 +177,7 @@ Strongest remaining rule per family (confidence, lift): burglary 1607 Pried (0.7
 13. **Is "Suspect is homeless/transient" a finding about homeless people?** No. It is a box the officer ticked; the lift says only which reports it is recorded on.
 14. **Why is the cleaned model a measuring instrument?** Its errors show which families have the same recorded behaviour. Lower accuracy is the intended result.
 15. **Identity theft keeps a recall of 0.88 after cleaning. Is its behaviour distinct?** No. 69% of its records have no code left, and every empty record is predicted as identity theft. The recall is the empty bucket.
-16. **Did the 2023 test labels influence the cleaning?** Yes, slightly: purity is computed on 2020-2023. On 2020-2022 alone, 41 of the 46 codes would be removed. The five extra removals most likely lower the cleaned model's score, so the leak makes K2 more conservative, not less.
+16. **Did the 2023 test labels influence the cleaning?** In principle, yes: purity is computed on 2020-2023. In practice no: on 2020-2022 alone the same 46 of the 215 codes reach purity 0.9. Only the 500-record cut differs, because three years have fewer records (195 codes studied, 41 of the 46 among them).
 
 ## 10. Sources
 

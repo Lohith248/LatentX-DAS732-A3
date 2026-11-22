@@ -38,7 +38,7 @@ M1 is a dynamic harmonic regression \cite{hyndman2021fpp3}: log daily count on s
 \label{fig:w1-error}
 \end{figure}
 
-To ask why, the day ratios are split by how late the report was filed (\Figref{fig:w1-delay}). Each ratio is a day's mean count over the mean of the reference days 4 to 28 without the 15th, a Whipple-style heaping index \cite{shryock1976}. \emph{Why this chart:} if the 1st were a real peak in reported events, it would not depend on how late the report came; if it is a default date written when the day is forgotten, it should grow with delay. It grows: the 1st is 1.10 for same-day reports, 1.30 at 2-7 days, 1.85 at 8-30 days, 5.26 at 31-365 days and 8.97 beyond a year, and 1 January beyond a year is 55.7. In reports filed more than a week late, days 2 and 3 stay between 1.1 and 1.4.
+To ask why, the day ratios are split by how late the report was filed (\Figref{fig:w1-delay}). Each ratio is a day's mean count over the mean of the reference days 4 to 28 without the 15th, a Whipple-style heaping index \cite{shryock1976}. \emph{Why this chart:} if the 1st were a real peak in reported events, it would not depend on how late the report came; if it is a default date written when the day is forgotten, it should grow with delay. It grows: the 1st (outside January) is 1.10 for same-day reports, 1.30 at 2-7 days, 1.85 at 8-30 days, 5.26 at 31-365 days and 8.97 beyond a year, and 1 January beyond a year is 55.7. In reports filed more than a week late, days 2 and 3 stay between 1.1 and 1.4.
 
 \begin{figure}[!t]
 \centering
@@ -123,7 +123,7 @@ The first break is on 8 March on the occurrence clock and on 7 March on the repo
 \label{fig:w1-rollout}
 \end{figure*}
 
-\paragraph*{Selective by crime type} The report-clock model run per crime family gives the share of expected reports still in the file from June to November 2024: 0.02 for simple assault, 0.04 for burglary and for aggravated assault, robbery and homicide, 0.10 for sex offences, between 0.41 and 0.49 for other, vandalism and identity theft, and 0.70 for other theft, 0.75 for theft from vehicles and 0.83 for vehicle theft. Model-free ratios of June-November 2024 to the same months of 2023 agree in order and size (0.02 to 0.83; the largest difference is 0.05, for theft from vehicles).
+\paragraph*{Selective by crime type} The report-clock model run per crime family gives the share of expected reports still in the file from June to November 2024: 0.02 for simple assault, 0.04 for burglary and for aggravated assault, robbery and homicide, 0.10 for sex offences, between 0.41 and 0.49 for other, vandalism and identity theft, and 0.70 for other theft, 0.75 for theft from vehicle and 0.83 for vehicle theft. Model-free ratios of June-November 2024 to the same months of 2023 agree in order and size (0.02 to 0.83; the largest difference is 0.05, for theft from vehicle).
 
 \subsection{K2}
 

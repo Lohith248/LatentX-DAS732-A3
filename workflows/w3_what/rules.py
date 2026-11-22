@@ -59,8 +59,3 @@ def rule_summary(rules: pd.DataFrame) -> dict:
     return {"rules": int(len(rules)), "family_rules": int(len(fr)),
             "family_rules_conf_90": int((fr["confidence"] >= STRONG_CONFIDENCE).sum()),
             "median_lift": float(rules["lift"].median()) if len(rules) else 0.0}
-
-
-def spread(lift: pd.DataFrame, min_lift: float = 1.0) -> pd.Series:
-    """How many families each code is over-represented in (lift above `min_lift`)."""
-    return (lift > min_lift).sum(axis=1)

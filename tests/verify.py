@@ -253,6 +253,20 @@ def check_w3() -> None:
           (len(studied), len(definitional), len(generic), len(studied - definitional - generic)) == (215, 46, 2, 167))
     check("W3: removed and kept codes match results.json", definitional == set(cl["definitional"])
           and generic == set(cl["generic"]) and studied - definitional - generic == set(cl["kept"]))
+    # The leak stated as a limit: purity uses the 2023 test labels too. On 2020-2022 alone the same 46
+    # of the 215 codes reach 0.9; only the 500-record cut shrinks with three years (195 studied, 41 of the 46).
+    train = core["date_occ"].dt.year <= 2022
+    tr_code, tr_pair = Counter(), Counter()
+    for codes, family in zip(core.loc[train, "mocodes"].dropna(), fam[train & ~blank]):
+        for code in set(codes.split()):
+            tr_code[code] += 1
+            tr_pair[code, family] += 1
+    tr_purity = {c: max(tr_pair[c, f] for f in set(fam)) / tr_code[c] for c in studied}
+    tr_studied = {c for c, n in tr_code.items() if n >= 500}
+    check("W3: purity on 2020-2022 picks the same 46 codes; the 500-record cut on 2020-2022 keeps 195 (41 of the 46)",
+          {c for c in studied if tr_purity[c] >= 0.9} == definitional
+          and (len(tr_studied), len(tr_studied & definitional)) == (195, 41),
+          f"{len(tr_studied)} studied, {len(tr_studied & definitional)} definitional")
     lookup = pd.read_csv(paths.REFERENCE_DIR / "mo_codes.csv", dtype=str).set_index("code")["description"]
     check("W3: MO lookup has 824 codes; spot rows match the PDF", len(lookup) == 824 and all(
           lookup[c] == d for c, d in MO_SPOT_CHECK.items()), f"{len(lookup)} codes")

@@ -101,7 +101,7 @@ Within the codes, \Figref{fig:w3-purity} plots each code's purity, the share of 
 \parbox{\columnwidth}{\scriptsize Descriptions shortened from the LAPD MO code list \cite{lapdmocodes}. Aggr.\ assault: aggravated assault, robbery and homicide. Records: coded records 2020-2023 with the code.}
 \end{table}
 
-\textbf{K1.} \emph{The classifier scores 0.85 by reading how the form was filled in, not what happened.} Blank fields identify vehicle theft, the weapon field separates assaults from thefts, and 46 codes restate, or nearly restate, the crime. The model is right, but it has learnt the paperwork, and its score says nothing about whether the MO field records behaviour that differs between families.
+\textbf{K1.} \emph{The classifier scores 0.85 by reading how the form was filled in, not what happened.} Blank fields identify vehicle theft, the weapon field separates assaults from thefts, and 46 codes restate, or nearly restate, the crime. The model is right, but it has learned the paperwork, and its score says nothing about whether the MO field records behaviour that differs between families.
 
 \subsection{Feedback loop and T2: remove the paperwork signal}
 
@@ -143,7 +143,7 @@ Sex offences & 0.83 & 0.45 & 0.50 \\
 \end{tabular}
 
 \vspace{2pt}
-\parbox{\columnwidth}{\scriptsize Same 2023 test records. All codes: the 215 studied codes. Cleaned: the 167 kept codes. Cleaned, coded: only records that keep at least one of the 167 codes; for identity theft, its records with a code left that are still read as identity theft.}
+\parbox{\columnwidth}{\scriptsize Same 2023 test records. All codes: the 215 studied codes, without context. Cleaned: the 167 kept codes. Cleaned, coded: only records that keep at least one of the 167 codes; for identity theft, its records with a code left that are still read as identity theft.}
 \end{table}
 
 \Figureref{fig:w3-lift} shows why. \emph{Why this chart:} lift, a family's share among a code's records divided by its share of all records, compares codes of very different frequency on one scale, and ordering the codes by clustering their lift profiles puts codes recorded on the same families next to each other. Distinct blocks appear: forced entry (1607 pried, 0321 ransacked, 0358 forces entry) for burglary; smashed or open vehicles (1307 breaks window, 1609 smashed, 1606 open/unlocked) for theft from vehicle; 0329 vandalized for vandalism; physical contact (0444 pushed, 0446 swung fist, 0416 hit with weapon) for simple assault. The assault block is shared: the same contact codes have lift above one for both kinds of assault, and what separates them is a severity grading in the crime code, not a different recorded act.
@@ -181,4 +181,4 @@ W1 found a stream of promptly filed identity-theft reports (within 7 days) dated
 
 \subsection{Limits}
 
-Codes are what the officer chose from a list: a missing code is not absent behaviour, and officers may code the same event differently, so the analysis is of the recording. Purity alone would make the cleaning circular; the LAPD descriptions are what justify it, and the threshold still decides borderline codes (macro F1 of the cleaned model is 0.62 to 0.73 between purity 0.8 and 0.95). Code purity is computed on 2020-2023, so the test year helps choose the removed codes; on 2020-2022 alone 41 instead of 46 codes are definitional, and the five extra removals most likely lower, not raise, the cleaned model's score. Models use fixed samples, not every record. The 2019 code list lacks codes 0850-0859 (0.06\% of code uses). Codes about domestic violence, homelessness or gangs are reported only as what was recorded, and nothing here is about groups of people.
+Codes are what the officer chose from a list: a missing code is not absent behaviour, and officers may code the same event differently, so the analysis is of the recording. Purity alone would make the cleaning circular; the LAPD descriptions are what justify it, and the threshold still decides borderline codes (macro F1 of the cleaned model is 0.62 to 0.73 between purity 0.8 and 0.95). Code statistics are computed on 2020-2023, so the test year takes part in choosing the removed codes. Recomputed on 2020-2022 alone, the same 46 of the 215 codes have purity 0.9 or more; only the 500-record cut changes, because three years hold fewer records (195 codes studied, 41 of the 46 among them). Models use fixed samples, not every record. The 2019 code list lacks codes 0850-0859 (0.06\% of code uses). Codes about domestic violence, homelessness or gangs are reported only as what was recorded, and nothing here is about groups of people.
