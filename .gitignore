@@ -32,3 +32,9 @@ Thumbs.db
 *.fls
 
 # report/main.pdf and images/ are deliverables: rebuild them, then commit them with the final report.
+
+# Team working notes and the brief: kept locally, not in the repo
+A3_PLAN.md
+CLAUDE.md
+HANDOFF.md
+DAS732_T1-26-27_A3 (1).pdf

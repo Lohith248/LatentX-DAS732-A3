@@ -30,7 +30,6 @@ Each workflow runs the unrolled diamond loop of Keim et al.: a first view and mo
 | `data/reference/` | Small lookups: crime and premise family maps (from A1), area to bureau, reporting-district polygons, MO code list. See its README for provenance |
 | `data/processed/` | `incidents.parquet`, rebuilt by `run_all.py` (gitignored) |
 | `tests/` | Unit tests, an app smoke test, and `verify.py`, which recomputes headline numbers from the data |
-| `A3_PLAN.md`, `HANDOFF.md` | The plan and the current state |
 
 ## Data
 

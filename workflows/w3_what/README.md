@@ -7,7 +7,7 @@ Owner: R Anish Reddy (BT2024228). Built to the same standard as [W1](../w1_when/
 - Pipeline: `.venv/Scripts/python.exe run_all.py` (prepare, W1, W2, then `python -m workflows.w3_what.build`, about 14 minutes for W3; most of it is the 18 tree models). Writes `outputs/` and the 10 PNGs in `figures/`. W3 reads W1's `results.json` for the identity-theft window, so W1 must be built first.
 - Tests: `.venv/Scripts/python.exe -m unittest discover -s tests -v` (8 W3 unit tests on made-up data in `tests/test_w3.py`, plus the app smoke test, which moves every W3 control once) and `.venv/Scripts/python.exe tests/verify.py` (W3 checks recomputed with plain pandas from the parquet and the MO lookup).
 - App page: `.venv/Scripts/streamlit.exe run app/Home.py`, then "What". No model is fitted live: the thresholds pick a precomputed classifier from the grid; code lists, the lift heatmap and the rule table are recomputed from small committed tables.
-- Code, figures and this file were drafted by AI (Opus 5.5) at Lohith's request, from the pilot handoff that stood in this file on 16 Nov. **The owner has to verify every decision and number before this section counts as done** ([CLAUDE.md](../../CLAUDE.md), Ownership). Section 9 is the checklist for that.
+- Code, figures and this file were drafted by AI (Opus 5.5) at Lohith's request, from the pilot handoff that stood in this file on 16 Nov. **The owner has to verify every decision and number before this section counts as done**. Section 9 is the checklist for that.
 
 Every number below is read from `outputs/results.json` (written as `r[...]`) or an output CSV. Numbers are rounded here.
 
