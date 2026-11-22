@@ -1,6 +1,6 @@
 # W3 What - plan and handoff
 
-Owner: R Anish Reddy (BT2024228). Read [the team plan](../../A3_PLAN.md) first, then [W1](../w1_when/README.md) as the worked example. W1 is finished and shows the standard: same folder layout, same style, same kind of evidence.
+Owner: R Anish Reddy (BT2024228). Read [W1](../w1_when/README.md) first as the worked example. W1 is finished and shows the standard: same folder layout, same style, same kind of evidence.
 
 ## The question
 

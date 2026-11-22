@@ -1,6 +1,6 @@
 # W2 Where - plan and handoff
 
-Owner: Sri Charan (BT2024143). Read [the team plan](../../A3_PLAN.md) first, then [W1](../w1_when/README.md) as the worked example. W1 is finished and shows the standard: same folder layout, same style, same kind of evidence.
+Owner: Sri Charan (BT2024143). Read [W1](../w1_when/README.md) first as the worked example. W1 is finished and shows the standard: same folder layout, same style, same kind of evidence.
 
 ## The question
 
