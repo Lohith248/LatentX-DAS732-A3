@@ -7,7 +7,7 @@ Owner: Lohith P (BT2024248). This is the worked example for W2 and W3.
 - Pipeline: `.venv/Scripts/python.exe run_all.py` (prepare, then `python -m workflows.w1_when.build`, about 3.5 minutes for W1). Writes `outputs/` and the 12 PNGs in `figures/`.
 - Tests: `.venv/Scripts/python.exe -m unittest discover -s tests -v` (8 W1 unit tests on synthetic data plus the app smoke test) and `.venv/Scripts/python.exe tests/verify.py` (40 checks recomputed with plain pandas from the parquet). Both pass on 16 Nov 2026.
 - App page: `.venv/Scripts/streamlit.exe run app/Home.py`, then "When". It reads the saved outputs and never refits a model. The live controls rerun only the de-heaping.
-- Code, figures and this file were drafted by AI (Opus 5.5 implementing, Fable 5.2 advising). The owner has to verify every decision and number before this section counts as done ([CLAUDE.md](../../CLAUDE.md), Ownership).
+- Code, figures and this file were drafted by AI (Opus 5.5 implementing, Fable 5.2 advising). The owner has to verify every decision and number before this section counts as done.
 
 Every number below is read from `outputs/results.json` (written as `r[...]`) or an output CSV. Numbers are rounded here; the files hold more digits.
 

@@ -7,7 +7,7 @@ Owner: Sri Charan (BT2024143). Built to the same standard as [W1](../w1_when/REA
 - Pipeline: `.venv/Scripts/python.exe run_all.py` (prepare, W1, then `python -m workflows.w2_where.build`, about one minute for W2). Writes `outputs/` and the 9 PNGs in `figures/`.
 - Tests: `.venv/Scripts/python.exe -m unittest discover -s tests -v` (9 W2 unit tests on synthetic data in `tests/test_w2.py`, plus the app smoke test, which moves every W2 control once) and `.venv/Scripts/python.exe tests/verify.py` (11 W2 checks recomputed with plain pandas and scipy). All pass on 17 Nov 2026.
 - App page: `.venv/Scripts/streamlit.exe run app/Home.py`, then "Where". DBSCAN labels are precomputed for every grid setting; the district threshold and k are re-run live on the small district table.
-- Code, figures and this file were drafted by AI (Opus 5.5) at Lohith's request, from the pilot handoff that stood in this file on 16 Nov. **The owner has to verify every decision and number before this section counts as done** ([CLAUDE.md](../../CLAUDE.md), Ownership). Section 9 is the checklist for that.
+- Code, figures and this file were drafted by AI (Opus 5.5) at Lohith's request, from the pilot handoff that stood in this file on 16 Nov. **The owner has to verify every decision and number before this section counts as done**. Section 9 is the checklist for that.
 
 Every number below is read from `outputs/results.json` (written as `r[...]`) or an output CSV. Numbers are rounded here.
 
