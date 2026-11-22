@@ -10,8 +10,6 @@ Visual analytics workflow on official LAPD crime reports, 2020 to 2024. Team Lat
 | Sri Charan | BT2024143 | W2 Where: from hotspots to district types |
 | R Anish Reddy | BT2024228 | W3 What: classification leakage and MO signatures |
 
-Start with [A3_PLAN.md](A3_PLAN.md). The brief is `DAS732_T1-26-27_A3 (1).pdf`.
-
 ## Data
 
 The source is the A1 freeze, `Crime_Data_from_2020_to_2024.csv` (1,004,894 rows, CC0, from https://data.lacity.org/Public-Safety/Crime-Data-from-2020-to-Present/2nrs-mtv8). It is 255 MB and is not in this repository. Keep your A1 copy at `../A1/` beside this folder.
