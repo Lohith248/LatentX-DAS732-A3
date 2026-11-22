@@ -1,0 +1,1304 @@
+{
+  "pilot_check": {
+    "mean_day1": 859.0625,
+    "mean_days_2_28": 592.1744,
+    "day1_not_jan_ratio_by_bucket": {
+      "0": 1.0962,
+      "1": 1.1343,
+      "2-7": 1.2729,
+      "8-30": 1.8025,
+      "31-365": 5.0187,
+      ">365": 8.6192
+    }
+  },
+  "annual_totals": {
+    "raw": {
+      "2020": 199847.0,
+      "2021": 209876.0,
+      "2022": 235259.0,
+      "2023": 232345.0,
+      "2024": 127567.0
+    },
+    "adjusted": {
+      "2020": 199847.0,
+      "2021": 209876.0,
+      "2022": 235259.0,
+      "2023": 232345.0,
+      "2024": 127567.0
+    }
+  },
+  "heaping": {
+    "heaping_index": {
+      "raw": {
+        "day1": {
+          "day": 1,
+          "index": 1.47,
+          "lo95": 1.4148,
+          "hi95": 1.5308
+        },
+        "day15": {
+          "day": 15,
+          "index": 1.0533,
+          "lo95": 1.0364,
+          "hi95": 1.0721
+        }
+      },
+      "adjusted": {
+        "day1": {
+          "day": 1,
+          "index": 1.1707,
+          "lo95": 1.122,
+          "hi95": 1.2201
+        },
+        "day15": {
+          "day": 15,
+          "index": 1.001,
+          "lo95": 0.9846,
+          "hi95": 1.0187
+        }
+      },
+      "naive": {
+        "day1": {
+          "day": 1,
+          "index": 0.9845,
+          "lo95": 0.9826,
+          "hi95": 0.9863
+        },
+        "day15": {
+          "day": 15,
+          "index": 1.0534,
+          "lo95": 1.0365,
+          "hi95": 1.0722
+        }
+      },
+      "uniform": {
+        "day1": {
+          "day": 1,
+          "index": 1.1675,
+          "lo95": 1.1197,
+          "hi95": 1.2162
+        },
+        "day15": {
+          "day": 15,
+          "index": 1.0016,
+          "lo95": 0.9853,
+          "hi95": 1.0192
+        }
+      }
+    },
+    "uniformity": {
+      "raw": {
+        "chi2": 6887.6961,
+        "dof": 30,
+        "p_value": 0.0,
+        "n": 877327.0,
+        "effect_size": 0.0162
+      },
+      "adjusted": {
+        "chi2": 2076.6928,
+        "dof": 30,
+        "p_value": 0.0,
+        "n": 877327.0,
+        "effect_size": 0.0089
+      },
+      "naive": {
+        "chi2": 1439.9753,
+        "dof": 30,
+        "p_value": 0.0,
+        "n": 877327.0,
+        "effect_size": 0.0074
+      },
+      "uniform": {
+        "chi2": 1982.4987,
+        "dof": 30,
+        "p_value": 0.0,
+        "n": 877327.0,
+        "effect_size": 0.0087
+      }
+    },
+    "delay_bucket_ratios": [
+      {
+        "delay_bucket": "0",
+        "day1_not_jan": 1.1042,
+        "jan1": 1.1109,
+        "day2": 1.1105,
+        "day3": 1.0851,
+        "day15": 1.0014
+      },
+      {
+        "delay_bucket": "1",
+        "day1_not_jan": 1.1423,
+        "jan1": 0.9174,
+        "day2": 1.099,
+        "day3": 1.0785,
+        "day15": 1.011
+      },
+      {
+        "delay_bucket": "2-7",
+        "day1_not_jan": 1.3016,
+        "jan1": 1.5348,
+        "day2": 1.2996,
+        "day3": 1.2686,
+        "day15": 1.0425
+      },
+      {
+        "delay_bucket": "8-30",
+        "day1_not_jan": 1.8549,
+        "jan1": 1.7871,
+        "day2": 1.3958,
+        "day3": 1.2612,
+        "day15": 1.1282
+      },
+      {
+        "delay_bucket": "31-365",
+        "day1_not_jan": 5.2605,
+        "jan1": 8.1584,
+        "day2": 1.3597,
+        "day3": 1.2921,
+        "day15": 1.6491
+      },
+      {
+        "delay_bucket": ">365",
+        "day1_not_jan": 8.9714,
+        "jan1": 55.7131,
+        "day2": 1.2453,
+        "day3": 1.1076,
+        "day15": 1.7504
+      },
+      {
+        "delay_bucket": "all",
+        "day1_not_jan": 1.4358,
+        "jan1": 1.8459,
+        "day2": 1.1705,
+        "day3": 1.1351,
+        "day15": 1.0533
+      }
+    ],
+    "idtheft_delay_le1_by_year": [
+      {
+        "year": 2020,
+        "day1": 0.8956,
+        "day2": 0.8956,
+        "day3": 1.0671
+      },
+      {
+        "year": 2021,
+        "day1": 1.831,
+        "day2": 1.6515,
+        "day3": 1.6156
+      },
+      {
+        "year": 2022,
+        "day1": 9.4755,
+        "day2": 10.6904,
+        "day3": 7.7721
+      },
+      {
+        "year": 2023,
+        "day1": 5.4306,
+        "day2": 7.1063,
+        "day3": 5.3759
+      }
+    ],
+    "heap_moved_core": {
+      "month_heap_day1": 7504.9042,
+      "year_heap_jan1": 925.4517,
+      "month_heap_day15": 1448.1299,
+      "total": 9878.4858,
+      "share_of_core_records": 0.0113
+    },
+    "year_heap_capped_cases": 0,
+    "start_of_month_factor_s_day1": {
+      "min": 0.7547,
+      "median": 1.0555,
+      "max": 3.3692,
+      "by_family_year": {
+        "Aggravated assault, robbery & homicide": {
+          "2020": 1.1775,
+          "2021": 0.8402,
+          "2022": 1.061,
+          "2023": 0.8746,
+          "2024": 0.7547
+        },
+        "Burglary": {
+          "2020": 0.9753,
+          "2021": 1.1072,
+          "2022": 1.118,
+          "2023": 1.0307,
+          "2024": 1.2987
+        },
+        "Identity theft & fraud": {
+          "2020": 1.2047,
+          "2021": 1.4718,
+          "2022": 3.3692,
+          "2023": 1.552,
+          "2024": 1.3576
+        },
+        "Other": {
+          "2020": 1.1338,
+          "2021": 0.973,
+          "2022": 1.0428,
+          "2023": 1.2171,
+          "2024": 1.6287
+        },
+        "Other theft": {
+          "2020": 1.0623,
+          "2021": 1.024,
+          "2022": 1.1642,
+          "2023": 1.0033,
+          "2024": 0.9843
+        },
+        "Sex offences": {
+          "2020": 1.0197,
+          "2021": 1.1555,
+          "2022": 1.151,
+          "2023": 0.8777,
+          "2024": 1.4222
+        },
+        "Simple assault": {
+          "2020": 0.9004,
+          "2021": 1.0264,
+          "2022": 1.1381,
+          "2023": 1.251,
+          "2024": 1.086
+        },
+        "Theft from vehicle": {
+          "2020": 0.9584,
+          "2021": 1.1522,
+          "2022": 0.8663,
+          "2023": 0.9521,
+          "2024": 1.1419
+        },
+        "Vandalism": {
+          "2020": 1.3079,
+          "2021": 1.0812,
+          "2022": 0.9897,
+          "2023": 0.9245,
+          "2024": 0.9886
+        },
+        "Vehicle theft": {
+          "2020": 1.0368,
+          "2021": 1.0501,
+          "2022": 0.9093,
+          "2023": 0.9751,
+          "2024": 1.0355
+        }
+      }
+    },
+    "naive_vs_ours": {
+      "naive_net_moved_from_day1_total_core": 13183.4167,
+      "idtheft_reliable_day1_excess_naive_would_move": 3408.7917,
+      "idtheft_reliable_day1_moved_by_ours": 0.0,
+      "idtheft_reliable_day1_records": 4326.0
+    },
+    "records_moved_share_2023": 0.0081
+  },
+  "forecast": {
+    "spec": {
+      "k": 1,
+      "order": "(1,1,1)"
+    },
+    "spec_grid": [
+      {
+        "k": 1,
+        "order": "(1,1,1)",
+        "aic": -1863.2208
+      },
+      {
+        "k": 3,
+        "order": "(1,1,1)",
+        "aic": -1861.8972
+      },
+      {
+        "k": 2,
+        "order": "(1,1,1)",
+        "aic": -1859.7316
+      },
+      {
+        "k": 1,
+        "order": "(0,1,1)",
+        "aic": -1734.7246
+      },
+      {
+        "k": 2,
+        "order": "(0,1,1)",
+        "aic": -1730.7856
+      },
+      {
+        "k": 3,
+        "order": "(0,1,1)",
+        "aic": -1727.0222
+      }
+    ],
+    "kpss_log_raw_2020_2022": {
+      "statistic": 4.0737,
+      "p_value": 0.01,
+      "lags": 16,
+      "null": "log series is level stationary"
+    },
+    "metrics": [
+      {
+        "variant": "a_snaive_raw",
+        "mae": 56.4231,
+        "rmse": 89.8772,
+        "mape": 8.3868,
+        "mae_ref_days_vs_raw": 43.0486,
+        "sq_error_share_day1": 0.3841,
+        "coverage80": 0.9588,
+        "coverage95": 0.978,
+        "width80": 435.4522,
+        "width95": 665.9666,
+        "ljung_box_p_lag14": 0.0
+      },
+      {
+        "variant": "b_dhr_raw",
+        "mae": 39.1052,
+        "rmse": 71.3066,
+        "mape": 5.7252,
+        "mae_ref_days_vs_raw": 28.4071,
+        "sq_error_share_day1": 0.5057,
+        "coverage80": 0.9368,
+        "coverage95": 0.9643,
+        "width80": 186.3184,
+        "width95": 286.332,
+        "ljung_box_p_lag14": 0.0004
+      },
+      {
+        "variant": "c_dhr_raw_day1_dummies",
+        "mae": 33.1598,
+        "rmse": 53.2529,
+        "mape": 5.0308,
+        "mae_ref_days_vs_raw": 27.9233,
+        "sq_error_share_day1": 0.0972,
+        "coverage80": 0.9176,
+        "coverage95": 0.9835,
+        "width80": 146.6034,
+        "width95": 224.8836,
+        "ljung_box_p_lag14": 0.6296
+      },
+      {
+        "variant": "d_dhr_adjusted",
+        "mae": 34.637,
+        "rmse": 56.7777,
+        "mape": 5.2366,
+        "mae_ref_days_vs_raw": 28.9856,
+        "sq_error_share_day1": 0.1957,
+        "coverage80": 0.9203,
+        "coverage95": 0.9808,
+        "width80": 154.1752,
+        "width95": 236.5742,
+        "ljung_box_p_lag14": 0.5228
+      },
+      {
+        "variant": "e_dhr_adjusted_drop",
+        "mae": 34.3567,
+        "rmse": 56.1631,
+        "mape": 5.2428,
+        "mae_ref_days_vs_raw": 28.0748,
+        "sq_error_share_day1": 0.1969,
+        "coverage80": 0.9203,
+        "coverage95": 0.9808,
+        "width80": 152.3861,
+        "width95": 233.825,
+        "ljung_box_p_lag14": 0.4648
+      },
+      {
+        "variant": "f_dhr_naive",
+        "mae": 32.3426,
+        "rmse": 52.104,
+        "mape": 4.93,
+        "mae_ref_days_vs_raw": 29.104,
+        "sq_error_share_day1": 0.0118,
+        "coverage80": 0.9203,
+        "coverage95": 0.9863,
+        "width80": 142.9658,
+        "width95": 219.2703,
+        "ljung_box_p_lag14": 0.0149
+      }
+    ],
+    "fair_comparison": {
+      "metric": "MAE of the median forecast against the RAW series on reference days (4-28 without 15)",
+      "m1_raw_vs_drop": {
+        "b_dhr_raw": 28.4071,
+        "e_dhr_adjusted_drop": 28.0748,
+        "note": "the drop variant's own target equals raw on these days, so this pair shares training targets there as well as test targets"
+      },
+      "all_variants": {
+        "a_snaive_raw": 43.0486,
+        "b_dhr_raw": 28.4071,
+        "c_dhr_raw_day1_dummies": 27.9233,
+        "d_dhr_adjusted": 28.9856,
+        "e_dhr_adjusted_drop": 28.0748,
+        "f_dhr_naive": 29.104
+      }
+    }
+  },
+  "counterfactual_2024": {
+    "occurrence_clock": {
+      "calibration": {
+        "phi_reliable": {
+          "window": [
+            "2024-01-01",
+            "2024-02-28"
+          ],
+          "observed": 31694.0,
+          "expected": 31502.2034,
+          "phi": 1.0061
+        },
+        "phi_maturity": {
+          "window": [
+            "2024-01-01",
+            "2024-03-05"
+          ],
+          "reported_by": "2024-03-06",
+          "observed": 37455.0,
+          "expected": 36882.4627,
+          "phi": 1.0155
+        }
+      },
+      "actual_total": 127567.0,
+      "scenario_names": {
+        "a": "model forecast",
+        "b": "forecast calibrated on the weeks before the transition"
+      },
+      "scenarios": {
+        "a": {
+          "expected": 230688.0162,
+          "expected_lo95": 206062.3874,
+          "expected_hi95": 256682.0953,
+          "missing": 103121.0162,
+          "missing_lo95": 78495.3874,
+          "missing_hi95": 129115.0953
+        },
+        "b": {
+          "expected": 232092.5269,
+          "expected_lo95": 207316.9684,
+          "expected_hi95": 258244.8671,
+          "missing": 104525.5269,
+          "missing_lo95": 79749.9684,
+          "missing_hi95": 130677.8671
+        }
+      },
+      "simulated_annual_mean_a": 230663.8131,
+      "expected_values": "lognormal means exp(mu + se^2 / 2), summed",
+      "band_method": "2,000 simulated paths of the fitted model (seeded), parameters fixed",
+      "monthly": [
+        {
+          "month": "2024-01-01",
+          "expected_a": 19119.2328,
+          "expected_b": 19235.6375,
+          "actual": 18901.8273,
+          "days": 31,
+          "lo95_a": 17701.5703,
+          "hi95_a": 20562.1575,
+          "lo95_b": 17809.3437,
+          "hi95_b": 20687.3473,
+          "coverage_a": 0.9886,
+          "coverage_b": 0.9826
+        },
+        {
+          "month": "2024-02-01",
+          "expected_a": 17922.5234,
+          "expected_b": 18031.6421,
+          "actual": 17398.3683,
+          "days": 29,
+          "lo95_a": 16362.3251,
+          "hi95_a": 19609.9668,
+          "lo95_b": 16461.9448,
+          "hi95_b": 19729.3592,
+          "coverage_a": 0.9708,
+          "coverage_b": 0.9649
+        },
+        {
+          "month": "2024-03-01",
+          "expected_a": 19259.9712,
+          "expected_b": 19377.2328,
+          "actual": 16296.882,
+          "days": 31,
+          "lo95_a": 17311.0915,
+          "hi95_a": 21339.6688,
+          "lo95_b": 17416.4876,
+          "hi95_b": 21469.5923,
+          "coverage_a": 0.8462,
+          "coverage_b": 0.841
+        },
+        {
+          "month": "2024-04-01",
+          "expected_a": 18694.5296,
+          "expected_b": 18808.3485,
+          "actual": 12948.6293,
+          "days": 30,
+          "lo95_a": 16737.3249,
+          "hi95_a": 20941.1006,
+          "lo95_b": 16839.2277,
+          "hi95_b": 21068.5974,
+          "coverage_a": 0.6926,
+          "coverage_b": 0.6885
+        },
+        {
+          "month": "2024-05-01",
+          "expected_a": 19526.9029,
+          "expected_b": 19645.7896,
+          "actual": 9387.9978,
+          "days": 31,
+          "lo95_a": 17274.3754,
+          "hi95_a": 21995.5395,
+          "lo95_b": 17379.548,
+          "hi95_b": 22129.4562,
+          "coverage_a": 0.4808,
+          "coverage_b": 0.4779
+        },
+        {
+          "month": "2024-06-01",
+          "expected_a": 19049.4456,
+          "expected_b": 19165.4254,
+          "actual": 8127.9254,
+          "days": 30,
+          "lo95_a": 16659.9997,
+          "hi95_a": 21623.7604,
+          "lo95_b": 16761.4317,
+          "hi95_b": 21755.4135,
+          "coverage_a": 0.4267,
+          "coverage_b": 0.4241
+        },
+        {
+          "month": "2024-07-01",
+          "expected_a": 19804.5631,
+          "expected_b": 19925.1403,
+          "actual": 8171.8441,
+          "days": 31,
+          "lo95_a": 17187.8283,
+          "hi95_a": 22744.1568,
+          "lo95_b": 17292.4739,
+          "hi95_b": 22882.6313,
+          "coverage_a": 0.4126,
+          "coverage_b": 0.4101
+        },
+        {
+          "month": "2024-08-01",
+          "expected_a": 19971.3166,
+          "expected_b": 20092.9091,
+          "actual": 8326.0284,
+          "days": 31,
+          "lo95_a": 17154.8026,
+          "hi95_a": 23091.966,
+          "lo95_b": 17259.2471,
+          "hi95_b": 23232.5581,
+          "coverage_a": 0.4169,
+          "coverage_b": 0.4144
+        },
+        {
+          "month": "2024-09-01",
+          "expected_a": 19219.8702,
+          "expected_b": 19336.8876,
+          "actual": 8310.8626,
+          "days": 30,
+          "lo95_a": 16279.9532,
+          "hi95_a": 22681.5979,
+          "lo95_b": 16379.0714,
+          "hi95_b": 22819.6915,
+          "coverage_a": 0.4324,
+          "coverage_b": 0.4298
+        },
+        {
+          "month": "2024-10-01",
+          "expected_a": 19727.1096,
+          "expected_b": 19847.2153,
+          "actual": 7818.5795,
+          "days": 31,
+          "lo95_a": 16728.5908,
+          "hi95_a": 23113.8135,
+          "lo95_b": 16830.4404,
+          "hi95_b": 23254.5386,
+          "coverage_a": 0.3963,
+          "coverage_b": 0.3939
+        },
+        {
+          "month": "2024-11-01",
+          "expected_a": 19006.0247,
+          "expected_b": 19121.7402,
+          "actual": 7180.4029,
+          "days": 30,
+          "lo95_a": 15980.1679,
+          "hi95_a": 22523.2086,
+          "lo95_b": 16077.4608,
+          "hi95_b": 22660.3379,
+          "coverage_a": 0.3778,
+          "coverage_b": 0.3755
+        },
+        {
+          "month": "2024-12-01",
+          "expected_a": 19386.5265,
+          "expected_b": 19504.5585,
+          "actual": 4697.6525,
+          "days": 31,
+          "lo95_a": 16342.5652,
+          "hi95_a": 23061.2217,
+          "lo95_b": 16442.0645,
+          "hi95_b": 23201.6266,
+          "coverage_a": 0.2423,
+          "coverage_b": 0.2408
+        }
+      ]
+    },
+    "report_clock": {
+      "expected_total": 232297.427,
+      "actual_total": 134104.0,
+      "stable_window": [
+        "2024-06-01",
+        "2024-11-30"
+      ],
+      "stable_coverage_total": {
+        "actual": 49740.0,
+        "expected": 117471.2993,
+        "coverage": 0.4234,
+        "lo95": 0.3641,
+        "hi95": 0.4998
+      }
+    }
+  },
+  "changepoints": {
+    "window_end": "2024-12-30",
+    "occurrence_clock": {
+      "break_dates": [
+        "2024-03-08",
+        "2024-03-30",
+        "2024-05-12",
+        "2024-10-13",
+        "2024-12-16"
+      ],
+      "segments": [
+        {
+          "start": "2024-01-01",
+          "end": "2024-03-07",
+          "level": 0.9735
+        },
+        {
+          "start": "2024-03-08",
+          "end": "2024-03-29",
+          "level": 0.8043
+        },
+        {
+          "start": "2024-03-30",
+          "end": "2024-05-11",
+          "level": 0.6682
+        },
+        {
+          "start": "2024-05-12",
+          "end": "2024-10-12",
+          "level": 0.4153
+        },
+        {
+          "start": "2024-10-13",
+          "end": "2024-12-15",
+          "level": 0.3677
+        },
+        {
+          "start": "2024-12-16",
+          "end": "2024-12-30",
+          "level": 0.1304
+        }
+      ],
+      "bic": [
+        {
+          "breaks": 0,
+          "sse": 86.2171,
+          "bic": -520.8058
+        },
+        {
+          "breaks": 1,
+          "sse": 31.4006,
+          "bic": -877.6709
+        },
+        {
+          "breaks": 2,
+          "sse": 13.4769,
+          "bic": -1174.6061
+        },
+        {
+          "breaks": 3,
+          "sse": 10.6308,
+          "bic": -1249.3909
+        },
+        {
+          "breaks": 4,
+          "sse": 9.9455,
+          "bic": -1261.9163
+        },
+        {
+          "breaks": 5,
+          "sse": 9.4642,
+          "bic": -1268.222
+        }
+      ]
+    },
+    "report_clock": {
+      "break_dates": [
+        "2024-03-07",
+        "2024-04-02",
+        "2024-05-14",
+        "2024-12-17"
+      ],
+      "segments": [
+        {
+          "start": "2024-01-01",
+          "end": "2024-03-06",
+          "level": 1.0157
+        },
+        {
+          "start": "2024-03-07",
+          "end": "2024-04-01",
+          "level": 0.8459
+        },
+        {
+          "start": "2024-04-02",
+          "end": "2024-05-13",
+          "level": 0.6863
+        },
+        {
+          "start": "2024-05-14",
+          "end": "2024-12-16",
+          "level": 0.4177
+        },
+        {
+          "start": "2024-12-17",
+          "end": "2024-12-30",
+          "level": 0.1872
+        }
+      ],
+      "bic": [
+        {
+          "breaks": 0,
+          "sse": 70.2264,
+          "bic": -595.6835
+        },
+        {
+          "breaks": 1,
+          "sse": 18.4586,
+          "bic": -1071.5941
+        },
+        {
+          "breaks": 2,
+          "sse": 9.7609,
+          "bic": -1292.3522
+        },
+        {
+          "breaks": 3,
+          "sse": 6.9193,
+          "bic": -1406.1394
+        },
+        {
+          "breaks": 4,
+          "sse": 6.3514,
+          "bic": -1425.5947
+        },
+        {
+          "breaks": 5,
+          "sse": 6.169,
+          "bic": -1424.432
+        }
+      ]
+    },
+    "idtheft_days_1_3_share": {
+      "break_dates": [
+        "2021-11-01",
+        "2022-02-01",
+        "2023-04-01",
+        "2024-01-01",
+        "2024-09-01"
+      ],
+      "segments": [
+        {
+          "start": "2020-01-01",
+          "end": "2021-10-01",
+          "mean": 0.1064
+        },
+        {
+          "start": "2021-11-01",
+          "end": "2022-01-01",
+          "mean": 0.3052
+        },
+        {
+          "start": "2022-02-01",
+          "end": "2023-03-01",
+          "mean": 0.4945
+        },
+        {
+          "start": "2023-04-01",
+          "end": "2023-12-01",
+          "mean": 0.2708
+        },
+        {
+          "start": "2024-01-01",
+          "end": "2024-08-01",
+          "mean": 0.2067
+        },
+        {
+          "start": "2024-09-01",
+          "end": "2024-12-01",
+          "mean": 0.2736
+        }
+      ],
+      "bic": [
+        {
+          "breaks": 0,
+          "sse": 1.3798,
+          "bic": -222.2498
+        },
+        {
+          "breaks": 1,
+          "sse": 0.6016,
+          "bic": -263.8673
+        },
+        {
+          "breaks": 2,
+          "sse": 0.1709,
+          "bic": -331.1957
+        },
+        {
+          "breaks": 3,
+          "sse": 0.0824,
+          "bic": -366.8
+        },
+        {
+          "breaks": 4,
+          "sse": 0.0733,
+          "bic": -365.5629
+        },
+        {
+          "breaks": 5,
+          "sse": 0.0614,
+          "bic": -368.0331
+        }
+      ]
+    }
+  },
+  "rollout_by_bureau": {
+    "Central": {
+      "first_break": "2024-03-08",
+      "level_before": 0.998,
+      "level_after": 0.4526,
+      "break_dates": [
+        "2024-03-08",
+        "2024-10-19",
+        "2024-12-17"
+      ],
+      "segments": [
+        {
+          "start": "2024-01-01",
+          "end": "2024-03-07",
+          "level": 0.998
+        },
+        {
+          "start": "2024-03-08",
+          "end": "2024-10-18",
+          "level": 0.4526
+        },
+        {
+          "start": "2024-10-19",
+          "end": "2024-12-16",
+          "level": 0.3986
+        },
+        {
+          "start": "2024-12-17",
+          "end": "2024-12-30",
+          "level": 0.1776
+        }
+      ],
+      "bic": [
+        {
+          "breaks": 0,
+          "sse": 68.8172,
+          "bic": -603.0822
+        },
+        {
+          "breaks": 1,
+          "sse": 28.3719,
+          "bic": -914.6924
+        },
+        {
+          "breaks": 2,
+          "sse": 17.3402,
+          "bic": -1082.6074
+        },
+        {
+          "breaks": 3,
+          "sse": 16.5853,
+          "bic": -1087.0551
+        },
+        {
+          "breaks": 4,
+          "sse": 16.2321,
+          "bic": -1083.1119
+        },
+        {
+          "breaks": 5,
+          "sse": 15.9224,
+          "bic": -1078.3428
+        }
+      ]
+    },
+    "South": {
+      "first_break": "2024-05-07",
+      "level_before": 0.9725,
+      "level_after": 0.3619,
+      "break_dates": [
+        "2024-05-07",
+        "2024-12-17"
+      ],
+      "segments": [
+        {
+          "start": "2024-01-01",
+          "end": "2024-05-06",
+          "level": 0.9725
+        },
+        {
+          "start": "2024-05-07",
+          "end": "2024-12-16",
+          "level": 0.3619
+        },
+        {
+          "start": "2024-12-17",
+          "end": "2024-12-30",
+          "level": 0.1667
+        }
+      ],
+      "bic": [
+        {
+          "breaks": 0,
+          "sse": 112.2384,
+          "bic": -424.5345
+        },
+        {
+          "breaks": 1,
+          "sse": 23.6681,
+          "bic": -980.8556
+        },
+        {
+          "breaks": 2,
+          "sse": 15.7499,
+          "bic": -1117.7188
+        },
+        {
+          "breaks": 3,
+          "sse": 15.3695,
+          "bic": -1114.8433
+        },
+        {
+          "breaks": 4,
+          "sse": 14.9165,
+          "bic": -1113.9635
+        },
+        {
+          "breaks": 5,
+          "sse": 14.686,
+          "bic": -1107.8465
+        }
+      ]
+    },
+    "Valley": {
+      "first_break": "2024-05-14",
+      "level_before": 0.9711,
+      "level_after": 0.4041,
+      "break_dates": [
+        "2024-05-14",
+        "2024-12-16"
+      ],
+      "segments": [
+        {
+          "start": "2024-01-01",
+          "end": "2024-05-13",
+          "level": 0.9711
+        },
+        {
+          "start": "2024-05-14",
+          "end": "2024-12-15",
+          "level": 0.4041
+        },
+        {
+          "start": "2024-12-16",
+          "end": "2024-12-30",
+          "level": 0.175
+        }
+      ],
+      "bic": [
+        {
+          "breaks": 0,
+          "sse": 94.2543,
+          "bic": -488.2741
+        },
+        {
+          "breaks": 1,
+          "sse": 20.7116,
+          "bic": -1029.5598
+        },
+        {
+          "breaks": 2,
+          "sse": 10.8855,
+          "bic": -1252.5521
+        },
+        {
+          "breaks": 3,
+          "sse": 10.6552,
+          "bic": -1248.5552
+        },
+        {
+          "breaks": 4,
+          "sse": 10.5787,
+          "bic": -1239.3846
+        },
+        {
+          "breaks": 5,
+          "sse": 10.4805,
+          "bic": -1230.9904
+        }
+      ]
+    },
+    "West": {
+      "first_break": "2024-04-02",
+      "level_before": 0.9995,
+      "level_after": 0.4889,
+      "break_dates": [
+        "2024-04-02",
+        "2024-04-30",
+        "2024-12-17"
+      ],
+      "segments": [
+        {
+          "start": "2024-01-01",
+          "end": "2024-04-01",
+          "level": 0.9995
+        },
+        {
+          "start": "2024-04-02",
+          "end": "2024-04-29",
+          "level": 0.4889
+        },
+        {
+          "start": "2024-04-30",
+          "end": "2024-12-16",
+          "level": 0.4309
+        },
+        {
+          "start": "2024-12-17",
+          "end": "2024-12-30",
+          "level": 0.2082
+        }
+      ],
+      "bic": [
+        {
+          "breaks": 0,
+          "sse": 69.6723,
+          "bic": -598.5747
+        },
+        {
+          "breaks": 1,
+          "sse": 18.0886,
+          "bic": -1078.9856
+        },
+        {
+          "breaks": 2,
+          "sse": 10.7973,
+          "bic": -1255.5194
+        },
+        {
+          "breaks": 3,
+          "sse": 10.398,
+          "bic": -1257.4737
+        },
+        {
+          "breaks": 4,
+          "sse": 10.2705,
+          "bic": -1250.1761
+        },
+        {
+          "breaks": 5,
+          "sse": 9.8212,
+          "bic": -1254.707
+        }
+      ]
+    }
+  },
+  "coverage_by_family": {
+    "Aggravated assault, robbery & homicide": {
+      "actual": 718.0,
+      "expected": 16020.7477,
+      "coverage": 0.0448,
+      "lo95": 0.0392,
+      "hi95": 0.0515
+    },
+    "Burglary": {
+      "actual": 323.0,
+      "expected": 8136.0739,
+      "coverage": 0.0397,
+      "lo95": 0.0307,
+      "hi95": 0.0523
+    },
+    "Identity theft & fraud": {
+      "actual": 3822.0,
+      "expected": 7782.4574,
+      "coverage": 0.4911,
+      "lo95": 0.2991,
+      "hi95": 0.8635
+    },
+    "Other": {
+      "actual": 4529.0,
+      "expected": 11009.3288,
+      "coverage": 0.4114,
+      "lo95": 0.2905,
+      "hi95": 0.6027
+    },
+    "Other theft": {
+      "actual": 13403.0,
+      "expected": 19243.3067,
+      "coverage": 0.6965,
+      "lo95": 0.5758,
+      "hi95": 0.8491
+    },
+    "Sex offences": {
+      "actual": 223.0,
+      "expected": 2246.2323,
+      "coverage": 0.0993,
+      "lo95": 0.0594,
+      "hi95": 0.1795
+    },
+    "Simple assault": {
+      "actual": 381.0,
+      "expected": 17258.467,
+      "coverage": 0.0221,
+      "lo95": 0.0187,
+      "hi95": 0.0263
+    },
+    "Theft from vehicle": {
+      "actual": 10453.0,
+      "expected": 13958.5214,
+      "coverage": 0.7489,
+      "lo95": 0.6263,
+      "hi95": 0.9001
+    },
+    "Vandalism": {
+      "actual": 4001.0,
+      "expected": 9497.8243,
+      "coverage": 0.4213,
+      "lo95": 0.3528,
+      "hi95": 0.5076
+    },
+    "Vehicle theft": {
+      "actual": 11887.0,
+      "expected": 14395.3347,
+      "coverage": 0.8258,
+      "lo95": 0.6292,
+      "hi95": 1.1066
+    }
+  },
+  "rollout_by_division": {
+    "Central": {
+      "bureau": "Central",
+      "first_sustained_week_start": "2024-03-11",
+      "weeks_after_bureau_break": 1
+    },
+    "Hollenbeck": {
+      "bureau": "Central",
+      "first_sustained_week_start": "2024-03-04",
+      "weeks_after_bureau_break": 0
+    },
+    "Newton": {
+      "bureau": "Central",
+      "first_sustained_week_start": "2024-03-11",
+      "weeks_after_bureau_break": 1
+    },
+    "Northeast": {
+      "bureau": "Central",
+      "first_sustained_week_start": "2024-03-04",
+      "weeks_after_bureau_break": 0
+    },
+    "Rampart": {
+      "bureau": "Central",
+      "first_sustained_week_start": "2024-03-04",
+      "weeks_after_bureau_break": 0
+    },
+    "77th Street": {
+      "bureau": "South",
+      "first_sustained_week_start": "2024-05-06",
+      "weeks_after_bureau_break": 0
+    },
+    "Harbor": {
+      "bureau": "South",
+      "first_sustained_week_start": "2024-05-06",
+      "weeks_after_bureau_break": 0
+    },
+    "Southeast": {
+      "bureau": "South",
+      "first_sustained_week_start": "2024-05-06",
+      "weeks_after_bureau_break": 0
+    },
+    "Southwest": {
+      "bureau": "South",
+      "first_sustained_week_start": "2024-05-06",
+      "weeks_after_bureau_break": 0
+    },
+    "Devonshire": {
+      "bureau": "Valley",
+      "first_sustained_week_start": "2024-05-20",
+      "weeks_after_bureau_break": 1
+    },
+    "Foothill": {
+      "bureau": "Valley",
+      "first_sustained_week_start": "2024-05-13",
+      "weeks_after_bureau_break": 0
+    },
+    "Mission": {
+      "bureau": "Valley",
+      "first_sustained_week_start": "2024-05-13",
+      "weeks_after_bureau_break": 0
+    },
+    "N Hollywood": {
+      "bureau": "Valley",
+      "first_sustained_week_start": "2024-05-13",
+      "weeks_after_bureau_break": 0
+    },
+    "Topanga": {
+      "bureau": "Valley",
+      "first_sustained_week_start": "2024-05-13",
+      "weeks_after_bureau_break": 0
+    },
+    "Van Nuys": {
+      "bureau": "Valley",
+      "first_sustained_week_start": "2024-05-13",
+      "weeks_after_bureau_break": 0
+    },
+    "West Valley": {
+      "bureau": "Valley",
+      "first_sustained_week_start": "2024-05-13",
+      "weeks_after_bureau_break": 0
+    },
+    "Hollywood": {
+      "bureau": "West",
+      "first_sustained_week_start": "2024-04-01",
+      "weeks_after_bureau_break": 0
+    },
+    "Olympic": {
+      "bureau": "West",
+      "first_sustained_week_start": "2024-04-01",
+      "weeks_after_bureau_break": 0
+    },
+    "Pacific": {
+      "bureau": "West",
+      "first_sustained_week_start": "2024-04-01",
+      "weeks_after_bureau_break": 0
+    },
+    "West LA": {
+      "bureau": "West",
+      "first_sustained_week_start": "2024-04-01",
+      "weeks_after_bureau_break": 0
+    },
+    "Wilshire": {
+      "bureau": "West",
+      "first_sustained_week_start": "2024-04-01",
+      "weeks_after_bureau_break": 0
+    }
+  },
+  "fit_warnings": {
+    "EstimationWarning: Non-invertible starting MA parameters found. Using zeros as starting parameters.": 2
+  }
+}

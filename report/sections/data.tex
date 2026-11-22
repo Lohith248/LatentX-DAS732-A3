@@ -1,0 +1,9 @@
+% Owner: Lohith P (core data, as far as W1 needs it). Sri Charan adds the supplementary data (reporting-district polygons, MO code lookup) and its choice.
+\section{Data}
+\label{sec:data}
+
+The core data is the frozen legacy extract ``Crime Data from 2020 to 2024'' from the City of Los Angeles open data portal \cite{lapddata}, the same file as in A1. It holds 1,004,894 records, one per report. All models are fitted and compared on the 877,327 records with occurrence dates from 2020 to 2023. LAPD adopted a new records system on 7 March 2024 \cite{lapddata}, and the legacy file is incomplete after that date, so 2024 appears only as the thing W1 estimates. Counts are reports, not crime and not risk. Addresses are given to the hundred block, so nothing is claimed below reporting-district level.
+
+W1 uses three derived fields: the occurrence and report dates, the reporting delay in days between them, and a crime family that groups the offence descriptions into ten families, the same map as in A1. Records keep their bureau and division (21 divisions in four bureaus).
+
+% Stub: supplementary data and its rationale (Sri Charan); W3 data fields (R Anish Reddy).

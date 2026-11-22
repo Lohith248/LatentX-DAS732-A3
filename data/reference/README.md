@@ -1,0 +1,3 @@
+- `crime_family_map.csv`: copied unchanged from `../A1/crime_family_map.csv` (A1 crime-family grouping, 140 crime descriptions).
+- `area_bureau.csv`: area codes and names as they appear in the frozen CSV, with the bureau from the `BUREAU` dict in `../A1/scripts/preprocess_lapd_a1.py`.
+- `premise_family_map.csv`: every distinct `Premis Desc` in the frozen CSV (stripped; the blank one included), grouped by applying `premise_family()` from `../A1/scripts/preprocess_lapd_a1.py` once, read-only. Totals match A1's `preprocess_stats.json`.

@@ -7,7 +7,6 @@
 Crime_Data_from_2020_to_2024.csv
 data/raw/
 data/processed/
-*.parquet
 *.mp4
 *.mov
 *.zip
@@ -28,3 +27,15 @@ Thumbs.db
 *.bbl
 *.blg
 *.synctex.gz
+*.fdb_latexmk
+*.fls
+
+# Built from the report draft; commit both at assembly (G4)
+report/main.pdf
+images/
+
+# Team working notes and the brief: kept locally, not in the repo
+A3_PLAN.md
+CLAUDE.md
+HANDOFF.md
+DAS732_T1-26-27_A3 (1).pdf

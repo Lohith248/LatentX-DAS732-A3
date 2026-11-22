@@ -1,0 +1,26 @@
+{
+  "rows": 1004894,
+  "rows_in_core": 877327,
+  "rows_by_occurrence_year": {
+    "2020": 199847,
+    "2021": 209876,
+    "2022": 235259,
+    "2023": 232345,
+    "2024": 127567
+  },
+  "null_counts": {
+    "date_occ": 0,
+    "date_rptd": 0,
+    "crime_family": 0,
+    "premise_family": 0,
+    "location": 0,
+    "mocodes": 151598,
+    "vict_age": 0,
+    "vict_sex": 144631,
+    "premis_cd": 16,
+    "weapon_cd": 677678,
+    "status": 1,
+    "lat": 2240,
+    "lon": 2240
+  }
+}
