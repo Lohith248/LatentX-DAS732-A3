@@ -101,16 +101,16 @@ Across all 18 settings the Spearman correlation lies between 0.65 and 1.00 (`dbs
 | 2 | 0.25 | 0.96 | 0.37 |
 | **3** | **0.24** | **0.83** | **0.48** |
 | 4 | 0.16 | 0.79 | 0.55 |
-| 5 | 0.15 | 0.65 | 0.54 |
+| 5 | 0.15 | 0.65 | 0.53 |
 | 6-8 | 0.14-0.15 | 0.60-0.70 | 0.35-0.42 |
 
 - Types at k = 3 (`type_sizes`, `type_records`, `type_profiles_log2`, `type_premise_share`):
 
 | Type | Districts | Records | Mix against the city (log2) | Premises |
 |---|---|---|---|---|
-| 1 Violence and vehicle theft | 407 | 356,671 | assault/robbery +0.4, simple assault +0.3, vehicle theft +0.3; other theft -0.8, burglary -0.6 | business 10.6% (city 16.3%) |
-| 2 Other theft | 157 | 207,016 | other theft +0.7; identity theft -0.7, vehicle theft -0.5, burglary -0.5 | business 24.7% |
-| 3 Burglary and theft from vehicles | 374 | 281,190 | burglary +0.7, theft from vehicle +0.4, identity theft +0.2; assault/robbery -0.7, simple assault -0.5 | residence 36.8% |
+| 1 Violence and vehicle theft | 407 | 356,671 | assault/robbery +0.4, simple assault +0.3, vehicle theft +0.3; other theft -0.8, burglary -0.6 | business 10.6%, residence 37.8% (city 16.3%, 33.8%) |
+| 2 Other theft | 157 | 207,016 | other theft +0.7; identity theft -0.7, vehicle theft -0.5, burglary -0.5 | business 24.7%, residence 22.8% |
+| 3 Burglary and theft from vehicles | 374 | 281,190 | burglary +0.7, theft from vehicle +0.4, identity theft +0.2; assault/robbery -0.7, simple assault -0.5 | business 17.3%, residence 36.8%, vehicle/transit 2.5% (city 4.7%) |
 
 - Volume (`nmi`): clustering on log counts has NMI **0.62** with the volume quartile; clustering on the mix has **0.04**. NMI with division: 0.16 for the mix types, 0.05 for the count groups.
 - Space (`join_count`, `moran`): **67.7%** of a district's six nearest districts share its type, against 37.4% under shuffling (highest of 499 shuffles 39.9%, p = 0.002). Moran's I is 0.73 for PC1 and 0.34 for PC2 (highest shuffle 0.06, p = 0.002 for both).
@@ -121,7 +121,7 @@ Across all 18 settings the Spearman correlation lies between 0.65 and 1.00 (`dbs
 
 **K1. A DBSCAN hotspot in this data is a stack of records on one geocoded point, and the radius decides what a hotspot is.** Addresses are hundred-block positions, so a mall or a station is one coordinate with hundreds of records. At 50 m, 72% of clusters are one to three coordinates: DBSCAN is listing addresses. At 200 m one cluster holds 51% of all records: it is drawing half the city. There is no radius at which the method finds areas without one of these failures, and at every setting the hotspots per division rank like division totals (Spearman 0.79 at 50 m). The model re-learned volume, which A1 already mapped. Distance here measures how addresses are rounded, not how places relate.
 
-**K2. With volume removed, the crime mix of districts varies along a small number of axes, and that variation is spatially coherent but follows neither volume nor division borders.** PC1 (40%) runs from districts where assault and robbery are a large share of reports to districts where burglary and theft from vehicles are. The maps of PC1 and PC2 are smooth (Moran's I 0.73 and 0.34), although no model saw a coordinate, so neighbouring districts genuinely have similar mixes. Clustering the mix gives types with almost no relation to volume (NMI 0.04, against 0.62 for the same clustering on counts), and only a weak relation to divisions (0.16): 18 of 21 divisions contain all three types. The silhouette never passes 0.25, so the honest description is **a gradient, cut into three groups for the map**, not three sharp kinds of place. A1's division maps hide this: within one division, districts sit at different points of the gradient.
+**K2. With volume removed, the crime mix of districts varies along a small number of axes, and that variation is spatially coherent but follows neither volume nor division borders.** PC1 (40%) runs from districts where assault and robbery are a large share of reports to districts where burglary and theft from vehicles are. The maps of PC1 and PC2 are smooth (Moran's I 0.73 and 0.34), although no model saw a coordinate, so neighbouring districts genuinely have similar mixes. Clustering the mix gives types with almost no relation to volume (NMI 0.04, against 0.62 for the same clustering on counts), and only a weak relation to divisions (0.16): 18 of 21 divisions contain all three types. The silhouette is at most 0.25 for any k, so the honest description is **a gradient, cut into three groups for the map**, not three sharp kinds of place. A1's division maps hide this: within one division, districts sit at different points of the gradient.
 
 ## 8. Limits and what is not claimed
 

@@ -12,7 +12,8 @@ import plotly.graph_objects as go
 from plotly.subplots import make_subplots
 
 from shared import style
-from shared.style import ADJUSTED, FAMILY_COLOURS, GRID, HIGHLIGHT, INK_SECONDARY, MUTED, RAW
+from shared.style import (ADJUSTED, DIVERGING, DIVERGING_SCALE, FAMILY_COLOURS, GRID, HIGHLIGHT, INK_SECONDARY,
+                          MUTED, RAW, SEQUENTIAL, SHORT_FAMILY)
 from shared.workflow_diagram import workflow_figure
 from workflows.w2_where import hotspots
 
@@ -31,11 +32,6 @@ W2_LABELS = {
 }
 # Types avoid blue and orange, which the diverging scales use for "less" and "more".
 TYPE_COLOURS = ["#1a9e70", "#eda100", "#6250d6", "#e87ba4", "#9a6b3f", "#008300", "#2a78d6", "#eb6834"]
-DIVERGING = ["#1d4f91", "#4a86d4", "#a9c8ee", "#f2f1ec", "#f6b98f", "#eb6834", "#a8401a"]
-DIVERGING_SCALE = [[i / (len(DIVERGING) - 1), c] for i, c in enumerate(DIVERGING)]
-SEQUENTIAL = [[0, "#e6eef9"], [0.5, "#4a86d4"], [1, "#0d2a52"]]
-SHORT_FAMILY = {"Aggravated assault, robbery & homicide": "Assault, robbery, homicide",
-                "Identity theft & fraud": "Identity theft, fraud"}
 KM = 1000.0
 MAP_HEIGHT = 640
 
@@ -287,8 +283,8 @@ def describe_type(profile: pd.Series, n: int = 2) -> str:
     """Name a type by its mix only: the families most over- and under-represented against the city."""
     p = profile.sort_values()
     name = lambda f: SHORT_FAMILY.get(f, f).lower().replace(", ", "/")
-    more = " and ".join(name(f) for f in p.index[::-1][:n] if p[f] > 0)
-    less = " and ".join(name(f) for f in p.index[:n] if p[f] < 0)
+    more = " and ".join(name(f) for i, f in enumerate(p.index[::-1][:n]) if p[f] > 0 and (i == 0 or p[f] >= 0.25))
+    less = " and ".join(name(f) for i, f in enumerate(p.index[:n]) if p[f] < 0 and (i == 0 or p[f] <= -0.25))
     return f"more {more}; less {less}"
 
 
