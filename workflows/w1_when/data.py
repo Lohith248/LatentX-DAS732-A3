@@ -68,7 +68,3 @@ def metrics() -> pd.DataFrame:
 
 def division_month_ratio() -> pd.DataFrame:
     return pd.read_csv(OUT / "division_month_ratio.csv")
-
-
-def report_clock_groups() -> pd.DataFrame:
-    return pd.read_parquet(OUT / "report_clock_groups.parquet")
