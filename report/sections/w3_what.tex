@@ -101,7 +101,7 @@ Within the codes, \Figref{fig:w3-purity} plots each code's purity, the share of 
 \parbox{\columnwidth}{\scriptsize Descriptions shortened from the LAPD MO code list \cite{lapdmocodes}. Aggr.\ assault: aggravated assault, robbery and homicide. Records: coded records 2020-2023 with the code.}
 \end{table}
 
-\textbf{K1.} \emph{The classifier scores 0.85 by reading how the form was filled in, not what happened.} Blank fields identify vehicle theft, the weapon field separates assaults from thefts, and 46 codes restate, or nearly restate, the crime. The model is right, but it has learned the paperwork, and its score says nothing about whether the MO field records behaviour that differs between families.
+\textbf{K1.} \emph{The classifier gets 0.85 by reading how the form was filled in, not what happened.} Blank fields give away vehicle theft, the weapon field separates assaults from thefts, and 46 codes restate, or nearly restate, the crime. The model is right, but what it has learned is the paperwork, so its score says nothing about whether the MO field records behaviour that differs between families.
 
 \subsection{Feedback loop and T2: remove the paperwork signal}
 
