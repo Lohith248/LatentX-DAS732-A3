@@ -112,9 +112,9 @@ st.caption(f"The largest stacks are a station and shopping centres: one coordina
            f"At 200 m, one cluster holds {f200['largest_share']:.0%} of all records: the dense centre chains into one cluster. "
            f"At every setting, hotspot records per division rank like division totals (Spearman "
            f"{grid['division_spearman'].min():.2f} to {grid['division_spearman'].max():.2f}).")
-st.info("**K1.** A hotspot is whatever the radius says: single addresses at 50 m, one cluster with half of all records at 200 m. Either "
+st.info("**K1.** A hotspot is whatever the radius makes it: single addresses at 50 m, one cluster with half of all records at 200 m. Either "
         "way it ranks places by how many reports they produce, which A1 already showed. Distance here measures "
-        "address rounding, not neighbourhoods.")
+        "how addresses are rounded, not neighbourhoods.")
 
 # ---------- feedback loop ----------
 st.header("Feedback loop: change the unit and remove volume")
@@ -142,7 +142,7 @@ m[4].metric("NMI with division", f"{live['nmi_mix_division']:.2f}")
 
 st.plotly_chart(figures.fig_counts_vs_mix(live["scores"], live), width="stretch")
 st.caption("Clustering the same districts on log counts sorts them by volume. Clustering their log-ratio mix "
-           "does not: every type has busy and quiet districts.")
+           "does not: busy and quiet districts end up in every type.")
 
 c1, c2 = st.columns([0.4, 0.6])
 with c1:
@@ -152,7 +152,7 @@ with c2:
     st.plotly_chart(figures.fig_pc_maps(live["districts"], polygons(), live["explained"], ends), width="stretch")
 st.caption(f"PC1 ({live['explained']['PC1']:.0%} of the variance) runs from assault and robbery to burglary and "
            "theft from vehicles; PC2 separates other theft (shops) from identity theft and vehicle theft. Both "
-           "maps are smooth, although no model saw a coordinate.")
+           "maps are smooth even though no model was given a coordinate.")
 
 st.plotly_chart(figures.fig_types(live["districts"], polygons(), live["profiles"]), width="stretch")
 st.caption(f"k = {k}: {jc['observed']:.0%} of a district's six nearest districts share its type, against "
