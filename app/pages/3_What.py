@@ -61,7 +61,7 @@ with c1:
     st.plotly_chart(figures.fig_confusion(m1["trees"]["confusion"], fams), width="stretch")
 with c2:
     st.plotly_chart(figures.fig_importance(t["importance"]), width="stretch")
-st.caption("A score this high should be a warning: the model is predicting a label that an officer wrote "
+st.caption("A score this high is a warning sign: the model predicts a label that the officer wrote "
            "on the same form.")
 
 st.header("Diagnostic: what is the model reading?")
@@ -105,7 +105,7 @@ with st.expander("Removed codes, with the LAPD description"):
     st.dataframe(rem[["code", "description", "records", "frequency", "purity", "top_family"]], hide_index=True)
 st.caption("A definitional code is not just a good predictor: its LAPD description names the crime (for "
            "example 'ATM theft with PIN number' for identity theft). Removing it is the point, not a loss. "
-           "Vehicle theft is taken out of the MO analysis because its MO field is structurally blank.")
+           "Vehicle theft is left out of the MO analysis because its MO field is blank by recording practice.")
 
 # ---------- iteration 2 ----------
 st.header("Iteration 2: what the cleaned codes still say")
@@ -123,7 +123,7 @@ rec = pd.DataFrame({"All codes": m2["mo_all"]["recall"], "Cleaned codes": m2["cl
                     "Cleaned codes, records with a code left": m2["empty_after_cleaning"]["recall_coded"]})
 st.dataframe(rec.style.format("{:.2f}"), width="stretch")
 empty = m2["empty_after_cleaning"]
-st.caption(f"Lower accuracy is the goal here, not a failure: the cleaned model is a measuring instrument. "
+st.caption(f"Lower accuracy is the aim here, not a failure: the cleaned model is used as a measuring instrument. "
            f"What it still separates differs in behaviour; what it now confuses differed mainly on paper. "
            f"Read the identity-theft column with care: {empty['share']:.1%} of records keep no cleaned code, the "
            f"model files all of them as identity theft, and {empty['by_family']['Identity theft & fraud']:.0%} of "
