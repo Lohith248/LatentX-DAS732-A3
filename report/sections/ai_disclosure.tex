@@ -49,7 +49,7 @@ Specific Applications:\\
 \cbYes~~W2 pipeline: DBSCAN hotspot diagnosis, district log-ratio mix, PCA, $k$-means with bootstrap stability, join-count and Moran's I tests\\
 \cbYes~~Conversion of the LAPD reporting-district polygons to the local file\\
 \cbYes~~W2 unit tests and checks in \path{tests/verify.py}\\[3pt]
-Prompts used \& modification level: the W2 code, figures and \path{workflows/w2_where/README.md} were written by AI, from a pilot on the real data, at the team's request. \textbf{[Sri Charan to complete: what you reviewed, reran or changed.]}\\[5pt]
+Prompts used \& modification level: the W2 code, figures and \path{workflows/w2_where/README.md} were written by AI, from a pilot on the real data, at the team's request. I read the W2 code, figures and README against the results file, rewrote K1 and K2 in the README and the report with the agent's help, clarified the Where page captions, added the polygon note to the reference README and corrected the located-record count in the README (875k, not 876k).\\[5pt]
 \textbf{2. Visual Analytics and Application}\\
 Tool(s) Used: \aitools\\
 \cbYes~~Plotly maps and charts and the Where page of the Streamlit app\\
@@ -59,9 +59,9 @@ Tool(s) Used: \aitools\\
 \cbYes~~Drafting the W2 section and the W2 parts of Introduction and Data\\[3pt]
 Description of AI involvement: the agent drafted the text from the pipeline output; every number in it comes from a results file.\\[5pt]
 \textbf{4. Academic Integrity \& Verification}\\
-Core Logic \& Authorship Statement: \textbf{[Sri Charan to complete: what you checked and can explain, in your own words.]}\\
+Core Logic \& Authorship Statement: I can explain each step of W2: why DBSCAN on hundred-block coordinates finds address stacks and volume, why the reporting district and the log-ratio mix remove volume, and what the PCA maps, the clusters and their stability and spatial tests do and do not show. The numbers in the W2 section come from \path{workflows/w2_where/outputs/results.json}.\\
 Link to Chat Transcripts: Claude Code sessions are stored locally and have no public link; they are available on request.\\
-Date: \textbf{[to complete]}.
+Date: 26 November 2026.
 
 \par\vspace{7pt}\noindent\rule{\columnwidth}{0.4pt}\vspace{7pt}
 \aiformhead{R Anish Reddy}{BT2024228}{W3 What, MO code lookup, report assembly.}
@@ -71,7 +71,7 @@ Specific Applications:\\
 \cbYes~~W3 pipeline: MO baskets, crime-family classifiers, permutation importance, code cleaning, association rules\\
 \cbYes~~Conversion of the LAPD MO code PDF to \path{data/reference/mo_codes.csv}\\
 \cbYes~~W3 unit tests and checks in \path{tests/verify.py}\\[3pt]
-Prompts used \& modification level: the W3 code, figures and \path{workflows/w3_what/README.md} were written by AI, from a pilot on the real data, at the team's request. \textbf{[R Anish Reddy to complete: what you reviewed, reran or changed.]}\\[5pt]
+Prompts used \& modification level: the W3 code, figures and \path{workflows/w3_what/README.md} were written by AI, from a pilot on the real data, at the team's request. I read the W3 code, figures and README against the results file, rewrote K1 and K2 in the README and the report with the agent's help, clarified the What page captions, decided to keep the 2020-2023 code statistics and stated it as a limit, and made the read-through fixes to the Abstract.\\[5pt]
 \textbf{2. Visual Analytics and Application}\\
 Tool(s) Used: \aitools\\
 \cbYes~~Plotly charts and the What page of the Streamlit app\\
@@ -82,7 +82,7 @@ Tool(s) Used: \aitools\\
 \cbYes~~Assembling the report, references and the A1 appendix\\[3pt]
 Description of AI involvement: the agent drafted the text from the pipeline output; every number in it comes from a results file.\\[5pt]
 \textbf{4. Academic Integrity \& Verification}\\
-Core Logic \& Authorship Statement: \textbf{[R Anish Reddy to complete: what you checked and can explain, in your own words.]}\\
+Core Logic \& Authorship Statement: I can explain each step of W3: why blank fields, the weapon field and definitional codes give the first classifier its score, why those codes are removed by their LAPD descriptions and not only by purity, and what the cleaned model, the recall per family and the rules show. The numbers in the W3 section come from \path{workflows/w3_what/outputs/results.json}.\\
 Link to Chat Transcripts: Claude Code sessions are stored locally and have no public link; they are available on request.\\
-Date: \textbf{[to complete]}.
+Date: 26 November 2026.
 \par}
