@@ -174,13 +174,16 @@ def idtheft_section(df, X, codes, names) -> tuple[dict, pd.DataFrame]:
     return out, sig
 
 
-def cross_family(counts: pd.DataFrame, names: pd.Series) -> list[dict]:
-    """Common kept codes whose records are spread most evenly over the families (normalised entropy)."""
+def cross_family(counts: pd.DataFrame, names: pd.Series, family_shares: pd.Series) -> list[dict]:
+    """Common kept codes whose records are spread most evenly over the families (normalised entropy).
+
+    Lift uses each family's share of the M2 records (r["m2"]["family_shares"]), the same baseline as Fig. 22.
+    """
     share = counts.sum(axis=1) / counts.to_numpy().sum()
     p = counts.div(counts.sum(axis=1), axis=0)
     with np.errstate(divide="ignore", invalid="ignore"):
         entropy = -(p * np.log(p.where(p > 0))).sum(axis=1) / np.log(counts.shape[1])
-    lift = p / (counts.sum() / counts.to_numpy().sum())
+    lift = p / family_shares.reindex(counts.columns)
     common = share[share >= CROSS_FAMILY_MIN_SHARE].index
     top = entropy.loc[common].sort_values(ascending=False).head(8)
     return [{"code": c, "description": names.get(c, ""), "entropy": float(top[c]), "share": float(share[c]),
@@ -255,7 +258,8 @@ def main() -> None:
     results["rules"], before, after = rules_section(df, X, codes, studied, kept)
     before.to_csv(OUT / "rules_before.csv", index=False)
     after.to_csv(OUT / "rules_after.csv", index=False)
-    results["cross_family"] = cross_family(counts.loc[kept], names)
+    shares = pd.Series(results["m2"]["family_shares"], index=results["m2"]["families"])
+    results["cross_family"] = cross_family(counts.loc[kept], names, shares)
     results["idtheft"], signature = idtheft_section(df, X, codes, names)
     signature.to_csv(OUT / "idtheft_signature.csv", index=False)
 

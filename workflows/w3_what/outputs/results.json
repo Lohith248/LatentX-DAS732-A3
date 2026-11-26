@@ -1344,11 +1344,11 @@
       "description": "Victim was aged (60 & over) or blind/physically disabled/unable to care for self",
       "entropy": 0.9505,
       "share": 0.0204,
-      "families_over_1": 5,
+      "families_over_1": 3,
       "top_families": {
-        "Identity theft & fraud": 7.21,
-        "Other theft": 1.77,
-        "Burglary": 1.6
+        "Burglary": 1.59,
+        "Identity theft & fraud": 1.27,
+        "Simple assault": 1.14
       }
     },
     {
@@ -1356,11 +1356,11 @@
       "description": "Other MO (see rpt)",
       "entropy": 0.8345,
       "share": 0.0174,
-      "families_over_1": 4,
+      "families_over_1": 3,
       "top_families": {
-        "Identity theft & fraud": 7.52,
-        "Other": 4.98,
-        "Sex offences": 1.72
+        "Other": 4.56,
+        "Sex offences": 2.05,
+        "Identity theft & fraud": 1.32
       }
     },
     {
@@ -1368,11 +1368,11 @@
       "description": "Evidence Booked (any crime)",
       "entropy": 0.8303,
       "share": 0.03,
-      "families_over_1": 6,
+      "families_over_1": 3,
       "top_families": {
-        "Sex offences": 2.1,
-        "Burglary": 1.86,
-        "Identity theft & fraud": 1.78
+        "Aggravated assault, robbery & homicide": 2.7,
+        "Sex offences": 2.5,
+        "Burglary": 1.84
       }
     },
     {
@@ -1382,9 +1382,9 @@
       "share": 0.0268,
       "families_over_1": 4,
       "top_families": {
-        "Other": 2.26,
-        "Aggravated assault, robbery & homicide": 1.3,
-        "Other theft": 1.15
+        "Aggravated assault, robbery & homicide": 2.16,
+        "Other": 2.07,
+        "Sex offences": 1.14
       }
     },
     {
@@ -1392,11 +1392,11 @@
       "description": "Susp uses vehicle",
       "entropy": 0.7974,
       "share": 0.0217,
-      "families_over_1": 3,
+      "families_over_1": 2,
       "top_families": {
-        "Aggravated assault, robbery & homicide": 1.64,
-        "Other theft": 1.32,
-        "Other": 1.25
+        "Aggravated assault, robbery & homicide": 2.73,
+        "Other": 1.14,
+        "Simple assault": 0.96
       }
     },
     {
@@ -1406,9 +1406,9 @@
       "share": 0.0798,
       "families_over_1": 4,
       "top_families": {
-        "Other": 1.94,
-        "Sex offences": 1.94,
-        "Simple assault": 1.47
+        "Simple assault": 2.5,
+        "Sex offences": 2.31,
+        "Other": 1.78
       }
     },
     {
@@ -1416,11 +1416,11 @@
       "description": "Multi-susps overwhelm",
       "entropy": 0.6916,
       "share": 0.0125,
-      "families_over_1": 3,
+      "families_over_1": 2,
       "top_families": {
-        "Aggravated assault, robbery & homicide": 2.05,
-        "Other theft": 1.57,
-        "Burglary": 1.13
+        "Aggravated assault, robbery & homicide": 3.42,
+        "Burglary": 1.12,
+        "Simple assault": 0.84
       }
     },
     {
@@ -1430,9 +1430,9 @@
       "share": 0.0468,
       "families_over_1": 2,
       "top_families": {
-        "Theft from vehicle": 5.0,
-        "Vandalism": 2.6,
-        "Identity theft & fraud": 0.67
+        "Theft from vehicle": 3.45,
+        "Vandalism": 2.26,
+        "Aggravated assault, robbery & homicide": 0.86
       }
     }
   ],
