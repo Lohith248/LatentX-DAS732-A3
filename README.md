@@ -17,6 +17,7 @@ Each workflow runs the diamond of Keim et al., unrolled: Data, Visualization (th
 - Report: `report/main.pdf` (built from `report/main.tex`; the A1 report is Appendix A).
 - Images folder: `images/Fig1.png` to `images/Fig24.png`, numbered in report order.
 - Application: one Streamlit page per workflow, in which each feedback loop is a live control.
+- Video (at most 5 minutes): deck and script with timings per member in `slides/`.
 
 ## Folder map
 
@@ -29,6 +30,7 @@ Each workflow runs the diamond of Keim et al., unrolled: Data, Visualization (th
 | `images/` | The report figures as `FigN.png`, written by `report/collect_images.py` |
 | `data/reference/` | Small lookups: crime and premise family maps (from A1), area to bureau, reporting-district polygons, MO code list. See its README for provenance |
 | `data/processed/` | `incidents.parquet`, rebuilt by `run_all.py` (gitignored) |
+| `slides/` | Video deck (`build_deck.py` writes the .pptx) and `SCRIPT.md`, the spoken script with timings per member |
 | `tests/` | Unit tests, an app smoke test, and `verify.py`, which recomputes headline numbers from the data |
 
 ## Data
@@ -69,4 +71,4 @@ After `run_all.py`:
 
 ## Working together
 
-One branch per workflow (`w1-when`, `w2-where`, `w3-what`), merged into `main` by pull request. Each member edits only their own workflow folder, app page and report section; shared files go in their own small pull request.
+All workflow branches are merged; work from `main` (`git pull` before editing, never force-push). Each member edits only their own workflow folder, app page and report section; shared files go in their own small commit.
