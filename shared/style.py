@@ -15,7 +15,6 @@ RAW = "#7d7c77"          # untouched data: neutral grey
 ADJUSTED = "#2a78d6"     # de-heaped / transformed data: blue
 NAIVE = "#eb6834"        # the naive strawman: orange
 MODEL = "#1a9e70"        # model output and forecasts: aqua
-FORECAST = MODEL
 HIGHLIGHT = "#c2185b"    # the heap day, the 7 March line, the finding: deep magenta
 INK = "#0b0b0b"
 INK_SECONDARY = "#52514e"
@@ -36,6 +35,15 @@ FAMILY_COLOURS = {
     "Vehicle theft": "#9a6b3f",
     "Other": "#898781",
 }
+
+# Short names for axis labels; full names stay in legends and text.
+SHORT_FAMILY = {"Aggravated assault, robbery & homicide": "Assault, robbery, homicide",
+                "Identity theft & fraud": "Identity theft, fraud"}
+
+# Diverging (blue = less, orange = more, light grey in the middle) and sequential (light to dark blue).
+DIVERGING = ["#1d4f91", "#4a86d4", "#a9c8ee", "#f2f1ec", "#f6b98f", "#eb6834", "#a8401a"]
+DIVERGING_SCALE = [[i / (len(DIVERGING) - 1), c] for i, c in enumerate(DIVERGING)]
+SEQUENTIAL = [[0, "#e6eef9"], [0.5, "#4a86d4"], [1, "#0d2a52"]]
 
 SINGLE = {"width": 700, "height": 430}
 WIDE = {"width": 1400, "height": 520}

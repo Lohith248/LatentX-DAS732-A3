@@ -1,8 +1,8 @@
-% Owner: R Anish Reddy (report assembly), written last from the three K2 inferences. About 150 words, no numbers that are not in a results.json.
+% Owner: R Anish Reddy (report assembly), written last from the three K2 inferences. No numbers that are not in a results.json.
 \begin{abstract}
-Stub. Written last, once W2 and W3 are complete.
+We fit three models to the frozen LAPD crime-report file of 2020-2024, each inside a visual analytics loop, and ask how much of what they learn is the recording process rather than the crime. W1 (When) forecasts daily reports. Its errors on the 1st of the month show default dates mixed with a real stream of prompt identity-theft reports. After de-heaping only the late reports, a calibrated forecast estimates that about 104,500 records of 2024 are missing from the legacy file, phased by bureau and selective by crime family. W2 (Where) finds that DBSCAN hotspots are stacked hundred-block addresses and volume. With the reporting district as the unit and a log-ratio of the crime mix, districts vary along a violence-property gradient that is spatially coherent, almost unrelated to volume and crosses division borders. W3 (What) finds that a crime-family classifier reaches a macro F1 of 0.85 by reading blank fields and MO codes that name the crime. Once those are removed, most property families keep distinct recorded behaviour, while the remaining codes separate aggravated from simple assault, sex offences and identity theft much less well. In each workflow the first model learned how the form is filled in; a view of the model's results, the feedback loop and a second iteration turned that into knowledge about the data.
 \end{abstract}
 
 \begin{IEEEkeywords}
-reported crime, visual analytics, forecasting, date heaping, changepoints, recording artefacts
+reported crime, visual analytics, recording artefacts, date heaping, forecasting, compositional data, spatial clustering, association rules, classification
 \end{IEEEkeywords}

@@ -12,8 +12,7 @@ import streamlit as st
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from shared.paths import CORE_END, CORE_START  # noqa: E402
-from shared.workflow_diagram import TEAM_LABELS, workflow_figure  # noqa: E402
+from shared.paths import CORE_END, CORE_START, ROOT  # noqa: E402
 from workflows.w1_when import data  # noqa: E402
 
 st.set_page_config(page_title="LatentX A3", layout="wide")
@@ -35,9 +34,11 @@ st.title("LatentX: what the model learns from the recording process")
 st.markdown(f"**Team question.** {team_question()}")
 
 st.subheader("The shared workflow")
-st.plotly_chart(workflow_figure(TEAM_LABELS), width="stretch")
-st.caption("Each workflow runs the same loop: a first model, a diagnostic that shows it learned an "
-           "artefact of how records are made, a transformation, and a second look.")
+st.image(str(ROOT / "shared" / "figures" / "team_workflow.png"), width="stretch")  # PNG keeps the text in its boxes
+st.caption("Left: the diamond of Keim et al. as drawn in class, with two-way edges, self-loops and the "
+           "feedback loop. Right: the same loop unrolled. Each workflow page shows its own unrolled version: "
+           "data, the views that showed something, a model, a view of its results, knowledge, then the "
+           "feedback loop to the changed data and a second iteration that ends at knowledge.")
 
 st.subheader("Three workflows")
 st.dataframe(pd.DataFrame([
@@ -47,12 +48,12 @@ st.dataframe(pd.DataFrame([
      "Second look": "Same model on adjusted data; 2024 counterfactual on two clocks"},
     {"Workflow": "W2 Where", "Owner": "Sri Charan", "First model": "DBSCAN hotspots",
      "Inference": "Hotspots are stacked addresses; the radius decides, and they re-rank volume",
-     "Transformation": "District crime mix: shares, centred log-ratio, volume removed",
+     "Transformation": "District crime mix: shares, centred log-ratio, volume taken out",
      "Second look": "PCA gradient and types: spatially coherent, not volume, not borders"},
     {"Workflow": "W3 What", "Owner": "R Anish Reddy", "First model": "Crime-family classifier",
-     "Inference": "The classifier reads the paperwork, not the behaviour",
-     "Transformation": "Drop codes that restate the family or say nothing",
-     "Second look": "MO co-occurrence network and association rules"},
+     "Inference": "The classifier reads the form: blanks, the weapon field, codes that name the crime",
+     "Transformation": "Drop codes that restate the family or say nothing; vehicle theft out",
+     "Second look": "Cleaned classifier as an instrument, lift heatmap, association rules"},
 ]), hide_index=True, width="stretch")
 
 st.subheader("Data")

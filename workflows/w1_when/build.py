@@ -10,7 +10,7 @@ import numpy as np
 import pandas as pd
 
 from shared import paths, style
-from shared.workflow_diagram import TEAM_LABELS, workflow_figure
+from shared.workflow_diagram import team_figure
 from workflows.w1_when import changepoint, data, figures, forecast, heaping, tables
 
 OUT = data.OUT
@@ -262,7 +262,7 @@ def main() -> None:
 def export_figures() -> None:
     """PNGs from the saved outputs, through the same figure functions the app uses."""
     written = figures.export_all(FIGURES, data)
-    style.save_png(workflow_figure(TEAM_LABELS), paths.ROOT / "shared" / "figures" / "team_workflow.png", wide=True)
+    style.save_png(team_figure(), paths.ROOT / "shared" / "figures" / "team_workflow.png", wide=True)
     print(f"Exported {len(written)} W1 figures and the team workflow diagram")
 
 

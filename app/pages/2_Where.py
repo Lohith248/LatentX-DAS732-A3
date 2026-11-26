@@ -12,7 +12,7 @@ import streamlit as st
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
-from shared.paths import CORE_END, CORE_START  # noqa: E402
+from shared.paths import CORE_END, CORE_START, ROOT  # noqa: E402
 from workflows.w2_where import data, figures, hotspots, mix  # noqa: E402
 from workflows.w2_where.build import mix_run  # noqa: E402
 
@@ -69,7 +69,7 @@ conc = i1["concentration"]
 grid = pd.DataFrame(i1["dbscan_grid"])
 
 st.title("W2 Where: are there kinds of places, beyond busy and quiet?")
-st.plotly_chart(figures.fig_workflow(), width="stretch")
+st.image(str(ROOT / "workflows/w2_where/figures/w2_09_workflow.png"), width="stretch")
 
 # ---------- iteration 1 ----------
 st.header("Iteration 1: density and DBSCAN hotspots")
@@ -104,7 +104,7 @@ with st.expander("Every setting of the grid"):
                                       "largest_share": "largest cluster share", "clustered_share": "records in clusters"}),
                  hide_index=True)
 
-st.header("Diagnostic: what is a hotspot here?")
+st.header("Iteration 1, view of the model: what is a hotspot here?")
 st.plotly_chart(figures.fig_stacks(stacks(), i1["top_stacks"]), width="stretch")
 f50, f200 = i1["dbscan_figure"]["50"], i1["dbscan_figure"]["200"]
 st.caption(f"The largest stacks are a station and shopping centres: one coordinate stands for the whole place. "
@@ -117,7 +117,7 @@ st.info("**K1.** A hotspot is whatever the radius makes it: single addresses at 
         "how addresses are rounded, not neighbourhoods.")
 
 # ---------- feedback loop ----------
-st.header("Feedback loop: change the unit and remove volume")
+st.header("Feedback loop: change the unit, compare mix instead of volume")
 st.markdown("""
 Count records by **reporting district** and crime family, keep districts with enough records, add 0.5 to every
 cell, turn counts into shares and apply the **centred log-ratio** (clr): the log of each share minus the mean log
@@ -169,11 +169,11 @@ st.header("Knowledge")
 mo = i2["moran"]
 st.markdown(f"""
 - **K1.** DBSCAN hotspots in this data are stacks of records on single geocoded points; the radius decides
-  whether a hotspot is an address or half the city, and either way it re-ranks volume.
-- **K2.** Once volume is removed, crime mix still varies along a few axes (PC1 {i2['pca_explained']['PC1']:.0%},
+  what a hotspot is, from single addresses to half the city, and every setting re-ranks volume.
+- **K2.** Once volume is taken out, crime mix still varies along a few axes (PC1 {i2['pca_explained']['PC1']:.0%},
   PC2 {i2['pca_explained']['PC2']:.0%} of the variance), and the variation is **spatially coherent** (Moran's I
-  {mo['PC1']['I']:.2f} for PC1 and {mo['PC2']['I']:.2f} for PC2, p = {mo['PC1']['p_value']:.3f}). It does **not
-  follow volume** (NMI {i2['nmi']['nmi_mix_volume']:.2f}) and only weakly follows the 21 division borders A1 mapped
+  {mo['PC1']['I']:.2f} for PC1 and {mo['PC2']['I']:.2f} for PC2, p = {mo['PC1']['p_value']:.3f}). It is **almost unrelated
+  to volume** (NMI {i2['nmi']['nmi_mix_volume']:.2f}) and only weakly follows the 21 division borders A1 mapped
   (NMI {i2['nmi']['nmi_mix_division']:.2f}).
 """)
 st.caption("Counts are reports, not crime or risk. There is no population denominator, so a type says what is "

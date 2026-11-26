@@ -1,0 +1,216 @@
+code,records,frequency,purity,top_family,description
+1822,300379,0.3974723542885422,0.23029905552651816,"Aggravated assault, robbery & homicide",Stranger
+0344,258429,0.3419625974067218,0.35020063537760854,Theft from vehicle,Removes vict property
+0913,141639,0.1874218463643425,0.40817147819456506,Simple assault,Victim knew Suspect
+0329,115212,0.15245268438303453,0.6536905877859945,Vandalism,Vandalized
+0416,112697,0.14912474544244386,0.6464679627674206,Simple assault,Hit-Hit w/ weapon
+1300,84583,0.11192328406042955,0.45950131823179596,Theft from vehicle,Vehicle involved
+2000,69218,0.09159176047308339,0.6153890606489641,Simple assault,Domestic violence
+0400,68997,0.09129932528188238,0.5746481731089758,Simple assault,Force used
+1402,54072,0.07155002560461968,0.4181091877496671,"Aggravated assault, robbery & homicide",Evidence Booked (any crime)
+2004,47854,0.06332214316621301,0.3374221590671626,"Aggravated assault, robbery & homicide",Suspect is homeless/transient
+1814,44284,0.05859819007758134,0.5396757293830728,Simple assault,Susp is/was current/former boyfriend/girlfriend
+1309,38857,0.051416987441165615,0.42625524358545436,"Aggravated assault, robbery & homicide",Susp uses vehicle
+0334,37683,0.04986350819017021,0.9477748586895948,"Aggravated assault, robbery & homicide",Brandishes weapon
+1609,37257,0.04929980958631668,0.5085487290978876,Theft from vehicle,Smashed
+1202,36360,0.048112866751441996,0.1853960396039604,Simple assault,Victim was aged (60 & over) or blind/physically disabled/unable to care for self
+0325,34061,0.04507074682125593,0.8050556354775256,Other theft,Took merchandise
+0444,33941,0.044911958482142265,0.7588167702778351,Simple assault,Pushed
+1501,31254,0.04135642292215534,0.42989697318743203,Other,Other MO (see rpt)
+1307,29907,0.039574023815604396,0.6281138195071388,Theft from vehicle,Breaks window
+0446,25641,0.03392909836011343,0.6904566904566904,Simple assault,Suspect swung fist
+0432,23606,0.03123631277597744,0.546301787681098,"Aggravated assault, robbery & homicide",Intimidation
+0421,22453,0.02971062148432693,0.5379236627622144,Other,Threaten to kill
+0342,22430,0.029680187052663475,0.5329469460543914,"Aggravated assault, robbery & homicide",Multi-susps overwhelm
+0385,22147,0.029305711219587072,0.9753465480652007,Theft from vehicle,Suspect removed parts from vehicle
+0448,21578,0.02855278984495642,0.6270275280378163,Simple assault,Grabbed
+1813,21367,0.028273587015348215,0.6270416998174756,Simple assault,Susp is/was current/former spouse/co-habitant
+0100,21276,0.028153172524853682,0.9812464749012972,Identity theft & fraud,Suspect Impersonate
+1218,20553,0.02719647278169382,0.5497494283073031,"Aggravated assault, robbery & homicide",Victim was Homeless/Transient
+2038,20216,0.026750542196016264,0.9279778393351801,Other,Restraining order in place between suspect and victim
+0321,19308,0.025549043763389494,0.6106795110834887,Burglary,Ransacked
+0429,19015,0.025161335568720286,0.5420457533526164,Simple assault,Vict knocked to ground
+1606,17718,0.023445098270133368,0.6037363133536516,Theft from vehicle,Open/unlocked
+0358,17283,0.022869490540846315,0.5571370711103396,Burglary,Forces Entry
+0930,17084,0.022606166545149478,0.9533481620229455,Identity theft & fraud,Unauthorized use of victim's credit/debit card or number
+0352,16792,0.02221978158663955,0.3164006669842782,Other theft,Took Victim's clothing or jewelry
+0216,15640,0.02069541353114832,0.35812020460358057,"Aggravated assault, robbery & homicide",Suspect wore hood/hoodie
+0377,14771,0.01954552130873349,0.5210886195924447,Identity theft & fraud,Takes vict's identification/driver license
+1607,14715,0.01947142008381378,0.763506625891947,Burglary,Pried
+0443,14616,0.019340419704045,0.46955391351943077,Other,Threaten to harm victim (other than kill)
+0906,14567,0.019275581132240253,0.7190910963135855,"Aggravated assault, robbery & homicide",Gangs
+0394,14008,0.018535892119202407,0.9550970873786407,Other theft,"Susp takes UPS, Fedex, USPS packages"
+0302,13887,0.018375780543929455,0.9830776985670051,"Aggravated assault, robbery & homicide",Aimed gun
+1414,13658,0.018072759463454203,0.2855469322009079,"Aggravated assault, robbery & homicide",Photographs
+0417,13047,0.017264262170133767,0.5873380853836131,Simple assault,Kicked
+0447,12754,0.016876553975464555,0.47796769640896974,Simple assault,Suspect threw object at victim
+0910,12680,0.016778634499677793,0.2801261829652997,Simple assault,"Public Transit (Metrolink/Train Station,Metro Rail Red,Line Subway Station, Metro Rail Blue Line Station,adjacent transit parking lots, tracks or tunnels MTA(RTD), and other municipal lines."
+1420,12475,0.016507371087025272,0.3259318637274549,Burglary,Video surveillance booked/available
+1100,12330,0.01631550184392959,0.9372262773722628,"Aggravated assault, robbery & homicide",Shots Fired
+1601,11982,0.015855015660499946,0.44074445000834583,Burglary,Bodily Force
+0445,11618,0.015373357698521812,0.8182991909106558,"Aggravated assault, robbery & homicide",Suspect swung weapon
+1251,11555,0.015289993820487137,0.25607961921246214,Simple assault,Victim was a student
+0922,11389,0.015070336618046559,0.9969268592501537,Identity theft & fraud,ATM Theft with PIN number
+1310,10814,0.014309475826460223,0.6200295912705752,"Aggravated assault, robbery & homicide",Victim in vehicle
+0603,10634,0.014071293317789718,0.3568741771675757,Simple assault,Landlord/Tenant/Neighbor
+0408,10483,0.013871484657738352,0.6016407516932176,"Aggravated assault, robbery & homicide",Choked/uses choke hold/Strangulation
+0361,10134,0.013409675238149428,0.3503059009275706,Simple assault,Suspect is neighbor
+2032,9097,0.012037479340975463,0.8624821369682313,Other theft,Victim left property unattended
+1407,8986,0.011890600127295318,0.859670598709103,"Aggravated assault, robbery & homicide",Bullets/Casings
+1817,8933,0.011820468610853448,0.32072092242247846,"Aggravated assault, robbery & homicide",Acquaintance
+1259,8863,0.011727842079703807,0.32945955094211893,Sex offences,Victim is 14 years old thru 17 years old
+0602,8695,0.011505538404944669,0.4570442783208741,Simple assault,Family
+0202,8678,0.011483043390236898,0.30099101175386034,"Aggravated assault, robbery & homicide",Cap/hat
+0319,8565,0.011333517704238193,0.40070052539404555,"Aggravated assault, robbery & homicide",Profanity Used
+1602,8362,0.011064900763904234,0.48409471418320976,Burglary,Cutting Tool
+2002,7958,0.010530313355554878,0.5037697914048755,Simple assault,Suspect intoxicated/drunk
+0929,7907,0.01046282831143157,0.9884912103199697,Identity theft & fraud,Unauthorized use of victim's bank account information
+0411,7509,0.009936180320037898,0.94979358103609,"Aggravated assault, robbery & homicide",Cut/stabbed
+0419,7410,0.00980517994026912,0.7672064777327935,Simple assault,Pulled victims hair
+0104,6858,0.009074753580346238,0.6379410906969962,Other theft,Customer
+1906,6435,0.008515024684970552,0.942035742035742,Other,Harrassing E-Mail/Text Message/Other Electronic Communications
+1206,6171,0.008165690338920478,0.37222492302706206,"Aggravated assault, robbery & homicide",Under influence drugs/liquor
+0928,6153,0.008141872088053427,0.997887209491305,Identity theft & fraud,Forged or Fraudulent credit applications
+2024,6147,0.008133932671097743,0.3128355295265983,Simple assault,Suspect was Juvenile
+1302,6137,0.008120700309504937,0.8246700342186736,Theft from vehicle,Suspect forced way into victim's vehicle
+0305,6084,0.008050568793063068,0.5364891518737672,"Aggravated assault, robbery & homicide",Attacks from rear
+0701,6046,0.008000285819010404,0.943764472378432,Identity theft & fraud,THEFT: Trick or Device
+0355,6045,0.007998962582851123,0.9520264681555004,"Aggravated assault, robbery & homicide",Demanded property other than money
+2021,5986,0.00792089164945357,0.4041095890410959,Simple assault,Suspect was Aged (60+over)
+1258,5828,0.007711820336287238,0.35809883321894304,Sex offences,Victim is 6 years old thru 13 years old
+0337,5719,0.007567587594925654,0.7716383983213848,"Aggravated assault, robbery & homicide",Demands money
+0522,5646,0.007470991355298172,0.9089620970598654,Sex offences,Touched
+0561,5501,0.007279122112202487,0.3532085075440829,Simple assault,Suspect is Victim's Son
+0430,5339,0.007064757854399032,0.9994380970219142,"Aggravated assault, robbery & homicide",Vict shot
+1243,5151,0.006815989456454283,0.7099592312172394,Simple assault,Co-habitants
+0356,5111,0.00676306001008306,0.8886714928585404,Simple assault,Suspect spits on victim
+0945,5067,0.006704837619074714,0.9709887507400828,"Aggravated assault, robbery & homicide",Estes Robbery
+0397,5039,0.006667787006614858,0.45167692002381427,Burglary,"Cut lock (to bicycle, gate, etc."
+1266,4905,0.0064904733612712595,0.42079510703363915,Simple assault,Victim was security guard
+0500,4874,0.006449453040333561,0.9216249487074272,Sex offences,Sex related acts
+0346,4844,0.006409755955555144,0.49318744838976053,Other theft,Snatch property and runs
+1810,4812,0.006367412398458165,0.4985453034081463,Simple assault,Susp is/was roommate
+0450,4779,0.006323745605201906,0.9797028667085165,"Aggravated assault, robbery & homicide",Suspect shot at victim (no hits)
+0209,4776,0.0063197758967240645,0.35678391959798994,"Aggravated assault, robbery & homicide",Mask
+1212,4525,0.005987643620744638,0.4950276243093923,Simple assault,LA Police Officer
+0360,4404,0.005827532045471687,0.3703451407811081,Simple assault,Suspect is Other Family Member
+0431,4215,0.005577440411367657,0.8884934756820878,"Aggravated assault, robbery & homicide",Sprayed with chemical
+0917,3907,0.005169883674309238,0.347069362682365,Simple assault,Victim's Employment
+2033,3754,0.004967428541939309,0.5953649440596697,"Aggravated assault, robbery & homicide",Victim refused to cooperate w/investigation
+0601,3616,0.004784821951958588,0.23285398230088494,Other theft,Business
+0554,3546,0.004692195420808947,0.41483361534122953,Simple assault,Suspect is Victim's Brother
+0800,3525,0.004664407461464055,0.9744680851063829,Identity theft & fraud,BUNCO
+0401,3518,0.004655144808349091,0.7003979533826038,Simple assault,Bit
+0378,3405,0.004505619122350385,0.715712187958884,Other theft,Brings own bag
+2034,3308,0.004377265214900169,0.3503627569528416,"Aggravated assault, robbery & homicide",Victim was asleep/unconscious
+0345,3225,0.00426743661367988,0.3848062015503876,"Aggravated assault, robbery & homicide",Riding bike
+1236,3207,0.0042436183628128295,0.24540068599937637,"Aggravated assault, robbery & homicide",Clerk/Employer/Owner
+0371,3194,0.004226416292742182,0.7964934251721979,"Aggravated assault, robbery & homicide",Gang affiliation questions asked/made gang statement
+0527,3188,0.0042184768757864985,0.9865119196988708,Sex offences,Actual Intercourse
+0314,3140,0.00415496154014103,0.9168789808917197,Burglary,Hot Prowl
+2028,3139,0.00415363830398175,0.7754061803122013,Other theft,Suspect was Repeat/known shoplifter
+1820,3046,0.004030577341168655,0.29875246224556795,"Aggravated assault, robbery & homicide",Friend
+1419,3010,0.003982940839434555,0.7126245847176079,"Aggravated assault, robbery & homicide",Firearm booked as evidence
+0919,2939,0.0038889910721256332,0.6240217761143246,"Aggravated assault, robbery & homicide",Road Rage
+0449,2836,0.0037526977477197335,0.8857545839210155,"Aggravated assault, robbery & homicide",Put a weapon to body
+2003,2716,0.003593909408606063,0.3748159057437408,"Aggravated assault, robbery & homicide",Suspect was 5150/mentally disabled
+0552,2673,0.003537010253756998,0.5084175084175084,Simple assault,Suspect is Victim's Father
+1605,2670,0.0035330405452791563,0.500374531835206,Burglary,Lock slip/key/pick
+0340,2669,0.0035317173091198757,0.5590108654926939,"Aggravated assault, robbery & homicide",Suspect follows victim/follows victim home
+0903,2579,0.0034126260547846237,0.2915858860023265,"Aggravated assault, robbery & homicide",Hatred/Prejudice
+0311,2545,0.003367636025369084,0.9273084479371316,Vandalism,Graffiti
+0312,2535,0.003354403663776278,0.967258382642998,"Aggravated assault, robbery & homicide",Gun in waistband
+1221,2490,0.0032948580366086518,0.336144578313253,Other theft,Missing Clothing/Jewelry
+0923,2456,0.003249868007193112,0.9706840390879479,Identity theft & fraud,Stolen/Forged Checks (Personal Checks)
+1608,2389,0.003161211184521313,0.44663038928421933,Burglary,Removed
+0935,2330,0.0030831402511237583,0.9532188841201716,Identity theft & fraud,Misc. Stolen/Forged documents
+1912,2311,0.0030579987640974274,0.8368671570748594,Other,Threatening E-mail/Text Messages
+0553,2304,0.003048736110982463,0.5607638888888888,Simple assault,Suspect is Victim's Mother
+1821,2292,0.003032857277071096,0.674956369982548,Simple assault,Spouse
+1816,2162,0.0028608365763646204,0.5578168362627197,"Aggravated assault, robbery & homicide",Suspect is/was known gang member
+0386,2126,0.0028132000746305193,0.9642521166509878,Theft from vehicle,Suspect removed property from trunk of vehicle
+0354,2093,0.00276953328137426,0.347348303870043,"Aggravated assault, robbery & homicide",Suspect takes car keys
+0326,2081,0.002753654447462893,0.5896203748197981,"Aggravated assault, robbery & homicide",Used driver
+1241,2065,0.002732482668914404,0.699273607748184,Simple assault,Spouse
+0916,1977,0.0026160378868977127,0.960546282245827,"Aggravated assault, robbery & homicide",Forced theft of vehicle (Car-Jacking)
+2001,1918,0.002537966953500158,0.3587069864442127,"Aggravated assault, robbery & homicide",Suspect on drugs
+1415,1915,0.0025339972450223163,0.9712793733681462,Sex offences,Rape Kit
+0562,1905,0.0025207648834295105,0.510236220472441,Simple assault,Suspect is Victim's Daughter
+1313,1821,0.0024096130460499418,0.7627677100494233,"Aggravated assault, robbery & homicide",Suspect exits vehicle and attacks pedestrian
+0907,1783,0.0023593300719972794,0.40886146943353896,"Aggravated assault, robbery & homicide",Narcotics (Buy-Sell-Rip)
+1210,1705,0.002256117651573394,0.19002932551319648,Simple assault,"Professional (doctor, Lawyer, etc.)"
+0330,1698,0.00224685499845843,0.6183745583038869,"Aggravated assault, robbery & homicide",Victims vehicle taken
+1240,1655,0.0021899558436093646,0.6277945619335348,"Aggravated assault, robbery & homicide",Vehicle occupant/Passenger
+0422,1654,0.0021886326074500844,0.6541717049576784,Other,Threaten Victims family
+1257,1653,0.002187309371290804,0.3254688445251059,Other,Victim is Newborn-5 years old
+0605,1652,0.002185986135131523,0.5121065375302664,"Aggravated assault, robbery & homicide",Traffic Accident/Traffic related incident
+1612,1652,0.002185986135131523,0.5690072639225182,Theft from vehicle,Punched/Pulled Door Lock
+0359,1646,0.0021780467181758394,0.4617253948967193,"Aggravated assault, robbery & homicide",Made unusual statement
+1312,1568,0.002074834297751954,0.6823979591836735,"Aggravated assault, robbery & homicide",Suspect follows victim in vehicle
+2051,1528,0.002021904851380731,0.4568062827225131,Simple assault,Suspect was passenger on bus
+0206,1506,0.001992793655876558,0.7357237715803453,Burglary,Gloves
+2049,1501,0.001986177475080155,0.44770153231179216,Simple assault,Victim was passenger on bus
+0529,1482,0.001961035988053824,0.9426450742240216,Sex offences,Indecent Exposure
+0349,1459,0.0019306015563903705,0.6264564770390678,Other theft,Takes mail
+1803,1404,0.0018578235676299385,0.3767806267806268,Identity theft & fraud,Susp is/was victim's employee
+0369,1401,0.0018538538591520968,0.5745895788722342,"Aggravated assault, robbery & homicide",Suspect speaks spanish
+0515,1399,0.0018512073868335356,0.9907076483202287,Sex offences,"Put hand, finger or object into vagina"
+2055,1346,0.0017810758703916646,0.31426448736998513,"Aggravated assault, robbery & homicide",Victim targeted based on Race/Ethnicity/Ancestry
+2052,1338,0.00177048998111742,0.2802690582959641,Other,Suspect was passenger on train
+0924,1336,0.0017678435087988588,0.9835329341317365,Identity theft & fraud,Stolen/Forged Checks (Business Checks)
+1815,1300,0.001720207007064758,0.39076923076923076,Simple assault,Susp was student
+1802,1248,0.0016513987267821675,0.4439102564102564,Simple assault,Susp is/was victim's co-worker
+0555,1225,0.001620964295118714,0.5420408163265306,Simple assault,Suspect is Victim's Sister
+0324,1185,0.0015680348487474907,0.41940928270042194,"Aggravated assault, robbery & homicide",Takes money from register
+2048,1167,0.0015442165978804404,0.3384747215081405,"Aggravated assault, robbery & homicide",Victim was on transit platform
+0336,1166,0.0015428933617211598,0.7538593481989708,"Aggravated assault, robbery & homicide",Chain snatch
+1275,1144,0.001513782166216987,0.5944055944055944,Burglary,Vacant Residence/Building
+0370,1121,0.0014833477345535335,0.9018733273862622,"Aggravated assault, robbery & homicide",Frisks victim/pats down victim/searches victim
+1823,1113,0.0014727618452792888,0.31446540880503143,Sex offences,Brief encounter/Date
+0327,1107,0.0014648224283236053,0.33423667570009036,"Aggravated assault, robbery & homicide",Used lookout
+0418,1101,0.0014568830113679218,0.8274296094459582,"Aggravated assault, robbery & homicide",Kidnapped
+2050,1048,0.001386751494926051,0.33587786259541985,Simple assault,Victim was passenger on train
+0537,1041,0.0013774888418110868,0.9663784822286263,Sex offences,Suspect removes victim's clothing
+0551,1035,0.0013695494248554033,0.9449275362318841,Sex offences,Suspect touches victim genitalia/genitals over clothing
+0510,1021,0.0013510241186254753,0.8550440744368266,Sex offences,Kissed victims body/face
+1276,1019,0.001348377646306914,0.5436702649656526,Simple assault,Pregnant
+0528,996,0.0013179432146434606,0.9447791164658634,Sex offences,Masturbate
+1409,984,0.0013020643807320936,0.47459349593495936,Sex offences,Clothes
+1701,956,0.0012650137682722372,0.7154811715481172,Simple assault,Elder Abuse/Physical
+0503,909,0.00120282166878605,0.9471947194719472,Sex offences,Fondle victim
+1268,908,0.0012014984326267693,0.3766519823788546,"Aggravated assault, robbery & homicide",Victim was 5150/Mental Illness
+0213,890,0.0011776801817597188,0.6303370786516854,"Aggravated assault, robbery & homicide",Ski mask
+1252,877,0.0011604781116890713,0.5997719498289624,"Aggravated assault, robbery & homicide",Victim was a street vendor
+1267,809,0.0010704980528579917,0.7441285537700866,Burglary,Home under construction
+0940,804,0.0010638818720615888,0.35074626865671643,Sex offences,Met online/Chat Room/on Party Line
+0533,788,0.0010427100935130995,0.9593908629441624,Sex offences,Consentual Sex
+1403,777,0.001028154495761013,0.6177606177606177,Burglary,Fingerprints
+0507,754,0.0009977200640975596,0.986737400530504,Sex offences,Forced to orally copulate suspect
+1278,746,0.0009871341748233149,0.3418230563002681,"Aggravated assault, robbery & homicide",Victim was Uber/Lyft driver
+1242,724,0.000958022979319142,0.38812154696132595,Simple assault,Parent
+0375,722,0.0009553765070005809,0.8213296398891967,Burglary,Removes cash register
+1913,711,0.0009408209092484945,0.38115330520393814,Identity theft & fraud,Suspect meets victim on internet/chatroom
+2047,710,0.0009394976730892139,0.8211267605633803,"Aggravated assault, robbery & homicide",Victim was injured requiring transportation away from scene for medical reasons
+1824,705,0.000932881492292811,0.4014184397163121,Simple assault,Classmate
+1270,703,0.0009302350199742499,0.8165007112375533,"Aggravated assault, robbery & homicide",Victim was gang member
+0315,696,0.0009209723668592857,0.5431034482758621,"Aggravated assault, robbery & homicide",Jumped counter/goes behind counter
+2060,691,0.0009143561860628828,0.48480463096960924,"Aggravated assault, robbery & homicide",Victim inside tent
+1514,688,0.0009103864775850411,0.33430232558139533,"Aggravated assault, robbery & homicide",Bias: AntI-Black or African American
+0519,676,0.000894507643673674,0.9896449704142012,Sex offences,Sodomy
+1311,667,0.0008825985182401489,0.6596701649175413,"Aggravated assault, robbery & homicide",Victim removed from vehicle
+1281,666,0.0008812752820808683,0.984984984984985,"Aggravated assault, robbery & homicide",Victim was Pistol-whipped
+1915,640,0.0008468711419395731,0.9328125,Identity theft & fraud,Internet Extortion
+1205,637,0.0008429014334617313,0.24803767660910517,"Aggravated assault, robbery & homicide",On Vacation/Tourist
+0516,610,0.0008071740571611556,0.9721311475409836,Sex offences,Reached climax/ejaculated
+0556,606,0.0008018811125240332,0.47029702970297027,Sex offences,Suspect is Victim's Step-Father
+0390,605,0.0008005578763647527,0.6578512396694215,"Aggravated assault, robbery & homicide",Purse snatch
+0347,575,0.0007608607915863352,0.9182608695652174,Other,Stalks vict
+0558,574,0.0007595375554270546,0.44773519163763065,Sex offences,Suspect is Victim's Uncle
+0908,569,0.0007529213746306517,0.44991212653778556,Sex offences,Prostitution
+0512,562,0.0007436587215156876,0.9822064056939501,Sex offences,Orally copulated victim
+1019,555,0.0007343960684007236,0.38198198198198197,"Aggravated assault, robbery & homicide",Money
+2035,535,0.0007079313452151119,0.3794392523364486,"Aggravated assault, robbery & homicide",Racial slurs
+2054,533,0.0007052848728965508,0.3602251407129456,Simple assault,Victim targeted based on sexual orientation
+0531,532,0.0007039616367372701,0.6654135338345865,Sex offences,Suspect made sexually suggestive remarks
+1900,506,0.0006695574965959749,0.6996047430830039,Identity theft & fraud,"Auction Fraud/eBay/cragslist,etc. (Internet based theft)"
+1223,505,0.0006682342604366944,0.7623762376237624,"Aggravated assault, robbery & homicide",Riding bike

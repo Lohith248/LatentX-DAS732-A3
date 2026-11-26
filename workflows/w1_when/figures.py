@@ -15,19 +15,18 @@ from shared.workflow_diagram import workflow_figure
 from workflows.w1_when import heaping
 from workflows.w1_when.forecast import HORIZON
 
-W1_LABELS = {
-    "D0": "D0 Frozen LAPD CSV, 1.0M records",
-    "T1": "T1 Daily counts by delay and family",
-    "D1": "D1 Daily counts, occurrence and report date",
-    "V1": "V1 STL panels, error by day of month",
-    "M1": "M1 Harmonic regression on raw counts",
-    "K1": "K1 Errors sit on the 1st: default dates in late reports, a real stream in prompt ones",
-    "T2": "T2 De-heap recalled dates, keep prompt reports",
-    "D2": "D2 Adjusted daily series",
-    "V2": "V2 Before and after, 2024 against expected",
-    "M2": "M2 Same model on adjusted, 2024 counterfactual",
-    "K2": "K2 Default dates separated from a real stream. 2024 gap dated, phased by bureau, selective by crime type",
-}
+W1_ITERATIONS = [
+    [("data", "Daily report counts 2020-2023 by occurrence date, reporting delay and crime family"),
+     ("view", "STL decomposition: the 1sts of the month are the largest remainders"),
+     ("model", "Harmonic regression with ARIMA errors, rolling test over 2023"),
+     ("view", "Error by day of month (the 1st holds 51% of squared error), split by delay and family"),
+     ("knowledge", "Late reports default to the 1st; prompt identity-theft reports on days 1-3 are real")],
+    [("data", "Daily counts de-heaped for late reports only: a count of 9,878 records (1.13%) spread back"),
+     ("model", "Same model refitted; 2024 forecast against actual; changepoints"),
+     ("view", "Error by day before and after; 2024 actual against the forecast; divisions against 2023"),
+     ("knowledge", "Error on the 1st falls to the level of days 2-3. An estimated 104,500 records of 2024 "
+                   "are missing from the file, phased by bureau, selective by family")],
+]
 
 SHORT_FAMILY = {"Aggravated assault, robbery & homicide": "Assault, robbery, homicide"}
 BUCKET_LABELS = {"0": "same day", "1": "1 day", "2-7": "2-7 days", "8-30": "8-30 days",
@@ -352,7 +351,7 @@ def fig_coverage_by_family(coverage: dict, total: dict) -> go.Figure:
 
 
 def fig_workflow() -> go.Figure:
-    return workflow_figure(W1_LABELS)
+    return workflow_figure(W1_ITERATIONS)
 
 
 def export_all(out_dir, data) -> list:
