@@ -19,21 +19,25 @@ A1 looked at the series. Its Act I showed the dark first-of-month stripe in the 
 
 ## 3. The workflow as built
 
-| Step | What it is | Figure (`figures/`) |
-|---|---|---|
-| T1 | Daily counts on the occurrence clock by crime family and delay bucket; daily counts on the report clock by family and bureau | - |
-| V1 | Robust STL of the raw daily total with a weekly period only (trend, weekly, remainder; 1sts marked) | `w1_01_decomposition.png` |
-| M1 | Dynamic harmonic regression on log counts with ARIMA errors, rolling origin over 2023; seasonal-naive baseline | `w1_02_forecast_2023.png` |
-| Diagnostic view | Mean forecast error by day of month; day ratios by reporting delay; day ratios by family, prompt against late | `w1_03_error_by_day.png`, `w1_04_delay_gradient.png`, `w1_05_family_split.png` |
-| K1 | The errors sit on the 1st. Late reports carry a default date on the 1st; prompt identity-theft reports are a real stream on days 1 to 3 | - |
-| Feedback loop, T2 | De-heap the recalled (late) dates per family and month, keep the prompt ones | `w1_06_profile_before_after.png` |
-| D2 | Adjusted daily series, raw kept beside it | `outputs/daily_series.csv` |
-| V2 | Profile before and after; error by day before and after; identity-theft share on days 1 to 3; 2024 against expected on two clocks; rollout by division; coverage by family | `w1_06` to `w1_11` |
-| M2 | The same frozen specification refitted on the adjusted series; 2024 counterfactual; changepoints | `w1_08`, `w1_09`, `w1_10` |
-| K2 | What moved and what it changed; the 2024 gap dated, phased and selective | - |
-| Diagram | Unrolled workflow with the feedback edge | `w1_12_workflow.png` |
+The steps and their names follow the report's W1 section and the unrolled diagram (Fig. 2, `w1_12_workflow.png`). Figure numbers are the report's; every figure is also on the When page of the app.
 
-V1 has no yearly STL panel. A 365-day seasonal component fitted to four years would memorise single dates, the 1sts above all, and hide the very spike the diagnostic needs. The yearly movement stays in the 13-week trend. M1 is not a SARIMA with a seasonal period 365; the year enters as Fourier terms, which is the standard way to handle a long period in daily data (Hyndman and Athanasopoulos, ch. 10 and 12).
+| Iteration | Step (as in the report) | What it is | Figure (report number, `figures/` file) |
+|---|---|---|---|
+| 1 | Data | Daily counts on the occurrence clock by crime family and delay bucket; daily counts on the report clock by family and bureau | - |
+| 1 | Visualization: STL decomposition | Robust STL of the raw daily total with a weekly period only (trend, weekly, remainder; 1sts marked). The 1sts are the largest remainders | Fig. 3, `w1_01_decomposition.png` |
+| 1 | Model M1: harmonic regression | Dynamic harmonic regression on log counts with ARIMA errors, rolling origin over 2023; seasonal-naive baseline | App only: `w1_02_forecast_2023.png` |
+| 1 | Visualization of the model: error by day of month | Mean forecast error by day of month (the 1st holds 51% of squared error), then day ratios by reporting delay and by family, prompt against late | Figs. 4-6, `w1_03_error_by_day.png`, `w1_04_delay_gradient.png`, `w1_05_family_split.png` |
+| 1 | Knowledge K1 | Late reports default to the 1st; prompt identity-theft reports on days 1-3 are a real stream. The 1st mixes the two | - |
+| Loop | Feedback loop: de-heap only the recalled dates | Reports filed more than 7 days late lose their heap on the 1st, the 15th and 1 January, spread back per family and month; prompt reports are untouched | - |
+| 2 | Changed data | Adjusted daily series: 9,878 records (1.13% of 2020-2023) spread back; raw kept beside it | App only: `w1_06_profile_before_after.png`; `outputs/daily_series.csv` |
+| 2 | Model M2: the same model on the changed series | The frozen specification refitted; 2024 expected on the occurrence and report clocks; changepoints | - |
+| 2 | Visualization: error by day, before and after | M1 on raw, M2 on the adjusted series and the naive flatten, each against its own target | Fig. 7, `w1_08_error_before_after.png` |
+| 2 | Visualization: 2024 against expected | 2024 actual over expected on both clocks with changepoint levels; each division against the same month of 2023 | Figs. 8-9, `w1_09_counterfactual.png`, `w1_10_rollout.png` |
+| 2 | Knowledge K2 | Error on the 1st falls to the level of days 2-3 (share 0.51 to 0.20). An estimated 104,500 records of 2024 are missing from the file, phased by bureau, selective by family | - |
+
+Also in the app, not in the report: the identity-theft share on days 1-3 over time (`w1_07_idtheft_stream.png`, the segment W3 links to) and 2024 coverage by family (`w1_11_coverage_by_family.png`, behind "selective by family").
+
+The STL view has no yearly panel. A 365-day seasonal component fitted to four years would memorise single dates, the 1sts above all, and hide the very spike the view of the model needs. The yearly movement stays in the 13-week trend. M1 is not a SARIMA with a seasonal period 365; the year enters as Fourier terms, which is the standard way to handle a long period in daily data (Hyndman and Athanasopoulos, ch. 10 and 12).
 
 ## 4. Method, step by step
 
@@ -41,7 +45,7 @@ V1 has no yearly STL panel. A 365-day seasonal component fitted to four years wo
 2. **Day ratios.** `heaping.py:delay_bucket_table` and `heaping.py:family_table` divide the mean count on a day of month by the mean over the reference days 4 to 28 without the 15th (`REF_DAYS`). 1 January is kept apart from other 1sts.
 3. **Heaping index.** `heaping.py:heaping_index`: mean count on day d over the reference mean, a Whipple-style index (1 means no heap). 95% interval from 2,000 bootstrap resamples of whole calendar months, seed 732.
 4. **Uniformity.** `heaping.py:uniformity_test`: chi-square of counts by day of month against exposure (how often each day number occurs), 30 degrees of freedom, effect size sqrt(chi2 / (n x 30)).
-5. **De-heaping (T2).** `heaping.py:deheap` splits each family into reliable (filed within 7 days, passed through untouched) and recalled (filed later). `heaping.py:deheap_family`, per family, on the recalled counts:
+5. **De-heaping (the feedback loop).** `heaping.py:deheap` splits each family into reliable (filed within 7 days, passed through untouched) and recalled (filed later). `heaping.py:deheap_family`, per family, on the recalled counts:
    - expected 1st = reference mean of that month x s, where s = sum over the year of the mean of days 2 and 3 / sum of the reference mean (`ratio_by_year`). Same for the 15th with days 14 and 16.
    - heap = observed minus expected, floored at 0.
    - On 1 January the part above a typical 1st of that year (ratio of Feb to Dec 1sts to their reference) is the year heap, capped at the 1 Jan heap.
@@ -163,7 +167,7 @@ V1 has no yearly STL panel. A 365-day seasonal component fitted to four years wo
 
 ## 9. Viva question bank
 
-1. **Point to the feedback loop.** The edge from K1 to T2 in `w1_12_workflow.png`. It was triggered by the error-by-day bar (`w1_03`), and the delay gradient and family split (`w1_04`, `w1_05`) showed why. The inference was that the 1st mixes a default date with a real stream.
+1. **Point to the feedback loop.** The magenta edge labelled Feedback loop, from K1 to the changed data, in Fig. 2 (`w1_12_workflow.png`). It was triggered by the error-by-day view (Fig. 4), and the delay gradient and family split (Figs. 5 and 6) showed why. The inference was that the 1st mixes a default date with a real stream.
 2. **Why is it a significant transformation, not a parameter change?** It changes the data: 9,878 records move to other days, per family and month, using information (delay) the model never saw. Every later view uses the new series.
 3. **What would be wrong if you stopped after iteration 1?** You would read the 1st as a crime peak, or delete it as noise and lose the identity-theft stream. The family day profiles and the residual checks would be wrong.
 4. **Why this model, and what is the baseline?** Seasonal naive is the baseline (MAE 56.4). The DHR handles the weekly cycle with dummies and the long yearly period with one Fourier pair, which SARIMA cannot do well at period 365. It cuts MAE to 39.1.

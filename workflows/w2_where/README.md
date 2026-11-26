@@ -19,19 +19,20 @@ A1 (Fig 9 to 18) mapped volume by division. W2 asks a clustering model what it f
 
 ## 3. The workflow as built
 
-| Step | What it is | Figure (`figures/`) |
-|---|---|---|
-| T1 | Records of 2020-2023 with coordinates, grouped into distinct coordinates with their record counts, projected to metres | - |
-| V1 | Density map, records per 250 m cell on a log scale | `w2_01_density.png` |
-| M1 | DBSCAN on the distinct coordinates, weighted by records, over radius 25-300 m and 50, 100, 200 records per core point | `w2_02_dbscan_radii.png` |
-| Diagnostic view | Records per coordinate, ranked, with the largest stacks named; the three radii side by side; the sensitivity grid | `w2_03_stacks.png`, `w2_02` |
-| K1 | A hotspot is whatever the radius says, and at every radius it re-ranks volume | - |
-| Feedback loop, T2 | Change the unit to the reporting district; family shares with 0.5 added; centred log-ratio | - |
-| D2 | 938 districts by 10 crime families, clr coordinates | `outputs/district_table.csv` |
-| M2 | PCA; k-means for k = 2 to 8 with silhouette, bootstrap stability and Ward as a cross-check | `w2_08_k_selection.png` |
-| V2 | Counts clustering against mix clustering; biplot; maps of PC1 and PC2; type map with the profile heatmap | `w2_04` to `w2_07` |
-| K2 | Mix varies along a violence-property gradient that is spatially coherent, almost unrelated to volume, and crosses division borders | - |
-| Diagram | Unrolled workflow with the feedback edge | `w2_09_workflow.png` |
+The steps and their names follow the report's W2 section and the unrolled diagram (Fig. 10, `w2_09_workflow.png`). Figure numbers are the report's; every figure is also on the Where page of the app.
+
+| Iteration | Step (as in the report) | What it is | Figure (report number, `figures/` file) |
+|---|---|---|---|
+| 1 | Data | 875,087 located records of 2020-2023 as 76,404 distinct coordinates with their record counts, projected to metres | - |
+| 1 | Visualization: density map | Records per 250 m cell on a log scale, with the district outlines. Reports pile up on a few points | Fig. 11, `w2_01_density.png` |
+| 1 | Model: DBSCAN hotspots | DBSCAN on the distinct coordinates, weighted by records, at 18 settings: radius 25-300 m by 50, 100, 200 records per core point | App: the full grid (`outputs/dbscan_grid.csv`) |
+| 1 | Visualization of the model: hotspots and address stacks | Hotspots at 50, 100 and 200 m; records per coordinate ranked, with the largest stacks named | Figs. 12-13, `w2_02_dbscan_radii.png`, `w2_03_stacks.png` |
+| 1 | Knowledge K1 | The radius decides what a hotspot is, and every setting ranks divisions by volume again (Spearman 0.65 to 1.00) | - |
+| Loop | Feedback loop: change the unit, compare mix instead of volume | Reporting district instead of coordinate; family shares with 0.5 added; centred log-ratio, which takes volume out | - |
+| 2 | Changed data | 938 districts with 300 or more records, by 10 crime families, in clr coordinates | `outputs/district_table.csv` |
+| 2 | Model: PCA and k-means | PCA; k-means for k = 2 to 8 with silhouette, bootstrap stability and Ward as a cross-check; Moran's I and join counts | App only: `w2_08_k_selection.png`, `w2_05_biplot.png` |
+| 2 | Visualization: the crime mix of districts | Maps of PC1 and PC2; type map with each type's profile; clustering on counts against clustering on mix (a check) | Figs. 14-16, `w2_06_pc_maps.png`, `w2_07_types.png`, `w2_04_counts_vs_mix.png` |
+| 2 | Knowledge K2 | Crime mix varies along a violence-property gradient that is spatially coherent, almost unrelated to volume and crosses division borders | - |
 
 ## 4. Method, step by step
 

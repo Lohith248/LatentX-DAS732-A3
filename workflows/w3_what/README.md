@@ -19,20 +19,21 @@ A1 (Fig 19 to 28) described what was reported and who was recorded. Each record 
 
 ## 3. The workflow as built
 
-| Step | What it is | Figure (`figures/`) |
-|---|---|---|
-| T1 | 877,327 records of 2020-2023; MO codes split into binary baskets; blank flags; train 2020-2022, test 2023 | - |
-| M1 | Gradient-boosted trees for the crime family on context and the 215 codes on 500+ records; logistic baseline | - |
-| V1 | Confusion matrix; grouped permutation importance | `w3_02_confusion_m1.png`, `w3_05_importance.png` |
-| Diagnostic view | Ladder of input sets; blank and weapon rates by family with Cramér's V; each code's purity against its frequency, with its LAPD description | `w3_01_ladder.png`, `w3_03_blanks.png`, `w3_04_purity.png` |
-| K1 | The classifier reads the form: blanks, the weapon field and codes whose description names the crime | - |
-| Feedback loop, T2 | Remove codes with purity 0.9 or more (definitional) and codes on more than 20% of coded records (generic); take vehicle theft out; coded records only | `w3_04` |
-| D2 | 167 cleaned codes on coded records of nine families | `outputs/code_family_counts.csv` |
-| M2 | The classifier as a measuring instrument on the cleaned codes; FP-growth association rules before and after cleaning | - |
-| V2 | Confusion before and after on the same records; lift heatmap ordered by clustering; rule scatter | `w3_06` to `w3_08` |
-| K2 | Which families differ in recorded behaviour and which only on paper; which codes run across families | - |
-| Link to W1 | MO codes on prompt identity-theft reports dated days 1-3 against days 4-28, in W1's peak segment | `w3_09_idtheft_signature.png` |
-| Diagram | Unrolled workflow with the feedback edge | `w3_10_workflow.png` |
+The steps and their names follow the report's W3 section and the unrolled diagram (Fig. 17, `w3_10_workflow.png`). Figure numbers are the report's; every A3 figure is also on the What page of the app.
+
+| Iteration | Step (as in the report) | What it is | Figure (report number, `figures/` file) |
+|---|---|---|---|
+| 1 | Data | 877,327 records of 2020-2023; MO codes split into binary baskets; blank flags; train 2020-2022, test 2023 | - |
+| 1 | Visualization: unrecorded victim fields (A1) | A1's view, made before any A3 model: victim sex is not recorded for 95.6% of vehicle thefts, so whether a field is filled depends on the family | A1 report Fig. 26 (in the report's A1 appendix; same rate in `r["blanks"]`) |
+| 1 | Model: a classifier for the crime family | Gradient-boosted trees (M1) on context and the 215 codes on 500+ records; logistic baseline. Macro F1 0.85 | App only: `w3_02_confusion_m1.png` |
+| 1 | Visualization of the model: what the classifier reads | Ladder of input sets; blank and weapon rates by family with Cramér's V; each code's purity against its frequency, with its LAPD description | Figs. 18-20, `w3_01_ladder.png`, `w3_03_blanks.png`, `w3_04_purity.png`; app only: `w3_05_importance.png` |
+| 1 | Knowledge K1 | The score comes from the form: blank fields, the weapon field and 46 codes whose description names the crime | - |
+| Loop | Feedback loop: remove the paperwork signal | Remove codes with purity 0.9 or more (definitional, 46) and codes on more than 20% of coded records (generic, 2); take vehicle theft out; coded records only, no context fields | Fig. 20 shows both thresholds |
+| 2 | Changed data | 167 cleaned codes on the coded records of nine families | `outputs/code_family_counts.csv` |
+| 2 | Model: the classifier as an instrument, and association rules | The classifier on the cleaned codes (M2), read through its errors; FP-growth rules before and after cleaning | - |
+| 2 | Visualization: confusion before and after, and lift | Confusion before and after on the same records; lift of the 40 most common cleaned codes; rule scatter | Figs. 21-23, `w3_06_confusion_before_after.png`, `w3_07_lift.png`, `w3_08_rules.png` |
+| 2 | Knowledge K2 | Property families and simple assault keep their own recorded acts; the remaining codes separate assault grading, sex offences and identity theft much less well | - |
+| - | A link to W1 | MO codes on prompt identity-theft reports dated days 1-3 against days 4-28, in W1's peak segment | Fig. 24, `w3_09_idtheft_signature.png` |
 
 ## 4. Method, step by step
 
