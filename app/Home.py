@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from shared.paths import CORE_END, CORE_START  # noqa: E402
-from shared.workflow_diagram import TEAM_LABELS, workflow_figure  # noqa: E402
+from shared.workflow_diagram import team_figure  # noqa: E402
 from workflows.w1_when import data  # noqa: E402
 
 st.set_page_config(page_title="LatentX A3", layout="wide")
@@ -35,9 +35,11 @@ st.title("LatentX: what the model learns from the recording process")
 st.markdown(f"**Team question.** {team_question()}")
 
 st.subheader("The shared workflow")
-st.plotly_chart(workflow_figure(TEAM_LABELS), width="stretch")
-st.caption("Each workflow runs the same loop: a first model, a diagnostic that shows it learned an "
-           "artefact of how records are made, a transformation, and a second look.")
+st.plotly_chart(team_figure(), width="stretch")
+st.caption("Left: the diamond of Keim et al. as drawn in class, with two-way edges, self-loops and the "
+           "feedback loop. Right: the same loop unrolled. Each workflow page shows its own unrolled version: "
+           "data, the views that showed something, a model, a view of its results, knowledge, then the "
+           "feedback loop to the changed data and a second iteration that ends at knowledge.")
 
 st.subheader("Three workflows")
 st.dataframe(pd.DataFrame([

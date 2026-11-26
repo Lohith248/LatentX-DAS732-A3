@@ -17,19 +17,18 @@ from shared.style import (ADJUSTED, DIVERGING, DIVERGING_SCALE, FAMILY_COLOURS, 
 from shared.workflow_diagram import workflow_figure
 from workflows.w2_where import hotspots
 
-W2_LABELS = {
-    "D0": "D0 Frozen LAPD CSV, 1.0M records",
-    "T1": "T1 Located records, projected to metres",
-    "D1": "D1 76,404 distinct coordinates with record counts",
-    "V1": "V1 Density map, ranked stacks",
-    "M1": "M1 DBSCAN hotspots at several radii",
-    "K1": "K1 A hotspot is whatever the radius says; it ranks places by volume",
-    "T2": "T2 District crime mix: shares, centred log-ratio",
-    "D2": "D2 938 district profiles, volume removed",
-    "V2": "V2 PC maps, type map, profile heatmap",
-    "M2": "M2 PCA and k-means, k by stability",
-    "K2": "K2 Mix varies along a violence-property gradient that is spatially coherent, not volume, not borders",
-}
+W2_ITERATIONS = [
+    [("data", "875,087 located records of 2020-2023 as 76,404 distinct coordinates with counts"),
+     ("view", "Density map: records per 250 m cell with the district outlines"),
+     ("model", "DBSCAN on weighted coordinates at 18 settings of radius and minimum count"),
+     ("view", "Hotspots at three radii; records per coordinate ranked: 1,054 address stacks"),
+     ("knowledge", "A hotspot is whatever the radius makes it, and it ranks places by volume again")],
+    [("data", "938 reporting districts as crime-family shares, centred log-ratio: volume removed"),
+     ("model", "PCA; k-means with k = 3 by bootstrap stability; Moran's I, join counts"),
+     ("view", "Maps of PC1 and PC2; map of the three types with their profiles"),
+     ("knowledge", "Crime mix varies along a violence-property gradient that is spatially coherent "
+                   "and follows neither volume nor division borders")],
+]
 # Types avoid blue and orange, which the diverging scales use for "less" and "more".
 TYPE_COLOURS = ["#1a9e70", "#eda100", "#6250d6", "#e87ba4", "#9a6b3f", "#008300", "#2a78d6", "#eb6834"]
 KM = 1000.0
@@ -344,7 +343,7 @@ def pc_ends(loadings: pd.DataFrame, pc: str, n: int = 2) -> str:
 
 
 def fig_workflow() -> go.Figure:
-    return workflow_figure(W2_LABELS)
+    return workflow_figure(W2_ITERATIONS)
 
 
 def export_all(out_dir, data) -> list:

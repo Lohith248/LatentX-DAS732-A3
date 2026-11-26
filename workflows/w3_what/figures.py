@@ -14,19 +14,18 @@ from shared.style import (ADJUSTED, DIVERGING_SCALE, HIGHLIGHT, INK_SECONDARY, M
                           SEQUENTIAL, SHORT_FAMILY)
 from shared.workflow_diagram import workflow_figure
 
-W3_LABELS = {
-    "D0": "D0 Frozen LAPD CSV, 1.0M records",
-    "T1": "T1 MO codes split into baskets, blank flags, time split",
-    "D1": "D1 Records with context and 731 MO codes",
-    "V1": "V1 Confusion matrix, importance; diagnostic: ladder, blanks, purity",
-    "M1": "M1 Gradient-boosted trees for crime family",
-    "K1": "K1 The classifier reads the form: blanks, the weapon field, codes that name the crime",
-    "T2": "T2 Drop definitional and generic codes; vehicle theft out",
-    "D2": "D2 Cleaned baskets, coded records",
-    "V2": "V2 Lift heatmap, rule scatter, confusion before and after",
-    "M2": "M2 FP-growth rules; the classifier as an instrument",
-    "K2": "K2 Which families differ in behaviour, which only on paper",
-}
+W3_ITERATIONS = [
+    [("data", "877,327 records of 2020-2023; MO codes as binary baskets; train 2020-2022, test 2023"),
+     ("view", "A1 view: victim sex not recorded for 95.6% of vehicle thefts"),
+     ("model", "Gradient-boosted trees for the crime family on context and 215 MO codes"),
+     ("view", "Ladder of input sets; each code's purity against its frequency"),
+     ("knowledge", "Macro F1 0.85 comes from the form: blank fields, the weapon field, codes that name the crime")],
+    [("data", "167 cleaned codes on coded records of nine families: 48 codes and vehicle theft out"),
+     ("model", "Classifier on the cleaned codes as an instrument; FP-growth rules"),
+     ("view", "Confusion before and after on the same records; lift of the cleaned codes"),
+     ("knowledge", "Property families and simple assault keep their own recorded acts; assault grading, "
+                   "sex offences and identity theft differ mainly by the crime code")],
+]
 SET_LABELS = {"majority": "Majority class", "flags": "Three blank flags only",
               "context_no_victim_weapon": "Context without victim and weapon",
               "context": "Context (time, place, victim, weapon, delay)", "mo": "MO codes only",
@@ -222,7 +221,7 @@ def fig_idtheft(signature: pd.DataFrame, names: pd.Series, window: str, top: int
 
 
 def fig_workflow() -> go.Figure:
-    return workflow_figure(W3_LABELS)
+    return workflow_figure(W3_ITERATIONS)
 
 
 def export_all(out_dir, data) -> list:

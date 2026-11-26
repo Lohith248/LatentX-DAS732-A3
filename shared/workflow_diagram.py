@@ -1,109 +1,190 @@
-"""The unrolled visual-analytics diamond (Keim et al. 2008), drawn the same way for every workflow.
+"""Visual analytics workflow diagrams (Keim et al. 2008), drawn as on the board on 26 Nov 2026.
 
-Layout is fixed, left to right: iteration 1 (D0 -> T1 -> D1 -> V1 / M1 -> K1), the feedback
-loop, iteration 2 (T2 -> D2 -> V2 / M2 -> K2). Each member only supplies the words.
+diamond: the four modules Data, Visualization, Model and Knowledge, with two-way edges, self-loops
+and a "Feedback loop" edge from Knowledge back to Data.
+unrolled: one row per iteration, each a chain such as Data -> Visualization -> Model ->
+Visualization -> Knowledge. A thick edge labelled "Feedback loop" runs from each row's Knowledge
+to the next row's (changed) Data, and the last row ends at Knowledge. Each member only supplies
+the words: a list of iterations, each a list of (kind, text) steps.
 """
+import math
 import textwrap
 
 import plotly.graph_objects as go
+from plotly.subplots import make_subplots
 
 from shared.style import ADJUSTED, HIGHLIGHT, INK, INK_SECONDARY, MODEL, MUTED, NAIVE
 
-# Node id -> (x, y, kind). Models sit above their views; transformations sit on the data line.
-NODES = {
-    "D0": (0.0, 0.0, "data"), "T1": (1.4, 0.0, "transform"), "D1": (2.8, 0.0, "data"),
-    "M1": (4.6, 0.95, "model"), "V1": (4.6, -0.95, "view"), "K1": (6.4, 0.0, "knowledge"),
-    "T2": (8.7, 0.0, "transform"), "D2": (10.1, 0.0, "data"),
-    "M2": (11.9, 0.95, "model"), "V2": (11.9, -0.95, "view"), "K2": (13.7, 0.0, "knowledge"),
+KIND_STYLE = {  # fill, border, title
+    "data": ("#dfe3e8", INK_SECONDARY, "Data"),
+    "view": ("#cde2fb", ADJUSTED, "Visualization"),
+    "model": ("#c9eedf", MODEL, "Model"),
+    "knowledge": ("#fde0cf", NAIVE, "Knowledge"),
 }
-# (from, to, edge label)
-EDGES = [
-    ("D0", "T1", ""), ("T1", "D1", ""), ("D1", "V1", "mapping"), ("D1", "M1", "data mining"),
-    ("M1", "V1", "model visualization"), ("V1", "K1", ""), ("M1", "K1", ""),
-    ("T2", "D2", ""), ("D2", "V2", "mapping"), ("D2", "M2", "data mining"),
-    ("M2", "V2", "model visualization"), ("V2", "K2", ""), ("M2", "K2", ""),
+STEP, BOX_W, ROW = 3.0, 2.5, 2.7  # column pitch, box width, row pitch (data units)
+WRAP = 22                          # characters per line inside an unrolled box
+FONT = 17
+LINE_PX = 21                       # height of one text line in pixels
+
+TEAM_ITERATIONS = [
+    [("data", "Frozen LAPD file, 2020-2023, typed once"),
+     ("view", "The one or two views that showed something"),
+     ("model", "First model"),
+     ("view", "View of the model's results and errors"),
+     ("knowledge", "The model learned how the form is filled in")],
+    [("data", "Data changed because of K1"),
+     ("model", "Second model (optional)"),
+     ("view", "Views of the changed data and the model"),
+     ("knowledge", "What the records show once the artefact is removed")],
 ]
-KIND_STYLE = {  # fill, text colour, legend name
-    "data": ("#dfe3e8", INK, "Data"),
-    "transform": ("#ffffff", INK, "Transformation"),
-    "view": ("#cde2fb", INK, "View"),
-    "model": ("#c9eedf", INK, "Model"),
-    "knowledge": ("#fde0cf", INK, "Knowledge"),
-}
-KIND_BORDER = {"data": INK_SECONDARY, "transform": INK_SECONDARY, "view": ADJUSTED,
-               "model": MODEL, "knowledge": NAIVE}
-BOX_W, BOX_H = 1.2, 0.72
-WRAP = 13  # characters per line inside a box
-LINE_H = 0.125  # height of one 14 px text line in y units at the default figure size
-
-TEAM_LABELS = {
-    "D0": "D0 Frozen LAPD CSV", "T1": "T1 Clean, type, family map", "D1": "D1 Incident table",
-    "V1": "V1 First views", "M1": "M1 First model",
-    "K1": "K1 The model learned an artefact", "T2": "T2 Significant transformation",
-    "D2": "D2 Transformed data", "V2": "V2 Second views", "M2": "M2 Second model", "K2": "K2 Knowledge",
-}
 
 
-def wrap(text: str) -> str:
+def wrap(text: str, width: int = WRAP) -> str:
     """Break a label into short lines so it stays inside its box."""
-    return "<br>".join(textwrap.wrap(text, WRAP, break_long_words=False)) or text
+    return "<br>".join(textwrap.wrap(text, width, break_long_words=False)) or text
 
 
-def edge_points(a: str, b: str) -> tuple[float, float, float, float]:
-    """Start and end points on the box borders, so arrows touch boxes instead of their centres."""
-    (x0, y0, _), (x1, y1, _) = NODES[a], NODES[b]
-    if abs(x1 - x0) < 1e-9:  # vertical: model above view
-        sign = 1 if y1 > y0 else -1
-        return x0, y0 + sign * BOX_H / 2, x1, y1 - sign * BOX_H / 2
-    sx = 1 if x1 > x0 else -1
-    return x0 + sx * BOX_W / 2, y0, x1 - sx * BOX_W / 2, y1
+def _refs(col: int) -> dict:
+    x, y = ("x", "y") if col == 1 else (f"x{col}", f"y{col}")
+    return {"xref": x, "yref": y, "axref": x, "ayref": y}
 
 
-def workflow_figure(labels: dict) -> go.Figure:
-    """Draw the unrolled diamond with the given node texts (missing ids fall back to the id)."""
-    fig = go.Figure()
-    bands = [(-0.75, 7.15, "Iteration 1"), (7.95, 14.45, "Iteration 2")]
-    for x0, x1, name in bands:
-        fig.add_shape(type="rect", x0=x0, x1=x1, y0=-1.6, y1=1.6, line={"width": 0},
-                      fillcolor="#f4f4f1", layer="below")
-        fig.add_annotation(x=x0 + 0.1, y=1.58, text=f"<b>{name}</b>", showarrow=False,
-                           xanchor="left", yanchor="top", font={"size": 17, "color": INK_SECONDARY})
+def _arrow(fig, x0, y0, x1, y1, col, color=MUTED, width=1.8, head=2):
+    fig.add_annotation(x=x1, y=y1, ax=x0, ay=y0, showarrow=True, arrowhead=head, arrowsize=1.1,
+                       arrowwidth=width, arrowcolor=color, text="", **_refs(col))
 
-    for a, b, text in EDGES:
-        x0, y0, x1, y1 = edge_points(a, b)
-        fig.add_annotation(x=x1, y=y1, ax=x0, ay=y0, xref="x", yref="y", axref="x", ayref="y",
-                           showarrow=True, arrowhead=2, arrowsize=1.2, arrowwidth=1.6, arrowcolor=MUTED, text="")
-        if text:
-            vertical = abs(x1 - x0) < 1e-9
-            fig.add_annotation(x=(x0 + x1) / 2 + (0.08 if vertical else 0), y=(y0 + y1) / 2,
-                               text=text.replace(" ", "<br>") if vertical else text,
-                               showarrow=False, xanchor="left" if vertical else "center",
-                               font={"size": 13, "color": INK_SECONDARY},
-                               textangle=0, bgcolor="rgba(244,244,241,0.9)")
 
-    # The feedback loop: thick, coloured and labelled, from K1 forward into T2.
-    x0, y0, x1, y1 = edge_points("K1", "T2")
-    fig.add_annotation(x=x1, y=y1, ax=x0, ay=y0, xref="x", yref="y", axref="x", ayref="y",
-                       showarrow=True, arrowhead=2, arrowsize=1, arrowwidth=5, arrowcolor=HIGHLIGHT, text="")
-    fig.add_annotation(x=(x0 + x1) / 2, y=0.22, text="<b>Feedback<br>loop</b>", showarrow=False,
-                       font={"size": 15, "color": HIGHLIGHT})
+def _line(fig, points, col, color, width):
+    path = "M " + " L ".join(f"{x},{y}" for x, y in points)
+    r = _refs(col)
+    fig.add_shape(type="path", path=path, xref=r["xref"], yref=r["yref"], line={"color": color, "width": width})
 
-    for node, (x, y, kind) in NODES.items():
-        fill, colour, _ = KIND_STYLE[kind]
-        dash = "dot" if kind == "transform" else "solid"
-        text = wrap(labels.get(node, node))
-        # A long label grows its box vertically (about LINE_H per line) instead of overflowing.
-        half = max(BOX_H, (text.count("<br>") + 1) * LINE_H + 0.12) / 2
-        fig.add_shape(type="rect", x0=x - BOX_W / 2, x1=x + BOX_W / 2, y0=y - half, y1=y + half,
-                      fillcolor=fill, line={"color": KIND_BORDER[kind], "width": 1.6, "dash": dash})
-        fig.add_annotation(x=x, y=y, text=text, showarrow=False, font={"size": 14, "color": colour})
 
-    for kind, (fill, _, name) in KIND_STYLE.items():  # legend entries for the five box kinds
-        fig.add_trace(go.Scatter(x=[None], y=[None], mode="markers", name=name,
-                                 marker={"symbol": "square", "size": 16, "color": fill,
-                                         "line": {"color": KIND_BORDER[kind], "width": 1.5}}))
-    fig.update_xaxes(visible=False, range=[-0.8, 14.5])
-    fig.update_yaxes(visible=False, range=[-1.65, 1.65], showgrid=False)
-    fig.update_layout(height=520, margin={"l": 10, "r": 10, "t": 50, "b": 10}, hovermode=False,
-                      legend={"y": 1.0, "yanchor": "bottom"})
+def _draw_unrolled(fig, iterations, col, px_per_unit, width=WRAP):
+    """One row per iteration, in the axes of subplot column col."""
+    r = _refs(col)
+    line_h = LINE_PX / px_per_unit
+    boxes = []  # per row: list of (x, y, half height)
+    for i, steps in enumerate(iterations):
+        y = -i * ROW
+        row = []
+        for j, (kind, text) in enumerate(steps):
+            x = j * STEP
+            fill, border, title = KIND_STYLE[kind]
+            if kind == "knowledge":
+                title = f"Knowledge K{i + 1}"
+            elif kind == "data" and i > 0:
+                title = "Changed data"
+            label = f"<b>{title}</b><br>{wrap(text, width)}"
+            half = ((label.count("<br>") + 1) * line_h + 0.22) / 2
+            fig.add_shape(type="rect", x0=x - BOX_W / 2, x1=x + BOX_W / 2, y0=y - half, y1=y + half,
+                          xref=r["xref"], yref=r["yref"], fillcolor=fill, line={"color": border, "width": 2})
+            fig.add_annotation(x=x, y=y, text=label, showarrow=False, xref=r["xref"], yref=r["yref"],
+                               font={"size": FONT, "color": INK})
+            row.append((x, y, half))
+        for (xa, ya, _), (xb, yb, _) in zip(row, row[1:]):
+            _arrow(fig, xa + BOX_W / 2, ya, xb - BOX_W / 2, yb, col)
+        fig.add_annotation(x=0.15, y=y + 0.95, text=f"<b>Iteration {i + 1}</b>",
+                           showarrow=False, xanchor="left", xref=r["xref"], yref=r["yref"],
+                           font={"size": FONT + 1, "color": INK_SECONDARY})
+        boxes.append(row)
+    for upper, lower in zip(boxes, boxes[1:]):  # Knowledge -> changed Data, as an elbow
+        (kx, ky, kh), (dx, dy, dh) = upper[-1], lower[0]
+        mid = ky - ROW / 2 + 0.05
+        _line(fig, [(kx, ky - kh), (kx, mid), (dx, mid), (dx, mid - 0.05)], col, HIGHLIGHT, 5)
+        _arrow(fig, dx, mid - 0.05, dx, dy + dh, col, HIGHLIGHT, 5, head=2)
+        fig.add_annotation(x=(kx + dx) / 2, y=mid, text="<b>Feedback loop</b>", showarrow=False,
+                           xref=r["xref"], yref=r["yref"], bgcolor="white",
+                           font={"size": FONT + 3, "color": HIGHLIGHT})
+
+
+def workflow_figure(iterations: list) -> go.Figure:
+    """The unrolled workflow of one member: a list of iterations of (kind, text) steps."""
+    height, margin = 560, 10
+    fig = make_subplots(rows=1, cols=1)
+    (x0, x1), (y0, y1) = _extent(iterations)
+    px_per_unit = (height - 2 * margin) / (y1 - y0)
+    _draw_unrolled(fig, iterations, 1, px_per_unit)
+    _finish(fig, height, margin, [((x0, x1), (y0, y1))])
+    return fig
+
+
+def _extent(iterations):
+    n_cols = max(len(s) for s in iterations)
+    return (-BOX_W / 2 - 0.1, (n_cols - 1) * STEP + BOX_W / 2 + 0.1), (-(len(iterations) - 1) * ROW - 1.0, 1.3)
+
+
+def _finish(fig, height, margin, ranges):
+    for k, ((x0, x1), (y0, y1)) in enumerate(ranges, start=1):
+        fig.update_xaxes(visible=False, range=[x0, x1], row=1, col=k)
+        fig.update_yaxes(visible=False, range=[y0, y1], showgrid=False, row=1, col=k)
+    fig.update_layout(height=height, margin={"l": margin, "r": margin, "t": margin, "b": margin},
+                      hovermode=False, showlegend=False)
+
+
+# The diamond: ellipse centres and semi-axes, laid out as on the board.
+DIAMOND = {"Data": (0.0, 0.0), "Visualization": (2.5, 1.45), "Model": (2.5, -1.45), "Knowledge": (5.0, 0.0)}
+ELL_A, ELL_B = 0.98, 0.38
+DIAMOND_EDGES = [("Data", "Visualization"), ("Data", "Model"), ("Visualization", "Knowledge"),
+                 ("Model", "Knowledge"), ("Visualization", "Model")]
+SELF_LOOP_ANGLE = {"Data": 135, "Visualization": 90, "Model": 270, "Knowledge": 45}  # degrees
+
+
+def _on_ellipse(node, dx, dy):
+    """Point on the node's ellipse in direction (dx, dy)."""
+    cx, cy = DIAMOND[node]
+    t = 1 / math.sqrt((dx / ELL_A) ** 2 + (dy / ELL_B) ** 2)
+    return cx + t * dx, cy + t * dy
+
+
+def _draw_diamond(fig, col):
+    r = _refs(col)
+    fills = {"Data": "data", "Visualization": "view", "Model": "model", "Knowledge": "knowledge"}
+    for a, b in DIAMOND_EDGES:  # two parallel arrows, one each way
+        (ax_, ay_), (bx, by) = DIAMOND[a], DIAMOND[b]
+        dx, dy = bx - ax_, by - ay_
+        n = math.hypot(dx, dy)
+        ox, oy = -dy / n * 0.09, dx / n * 0.09
+        sx, sy = _on_ellipse(a, dx, dy)
+        ex, ey = _on_ellipse(b, -dx, -dy)
+        _arrow(fig, sx + ox, sy + oy, ex + ox, ey + oy, col)
+        _arrow(fig, ex - ox, ey - oy, sx - ox, sy - oy, col)
+    for node, deg in SELF_LOOP_ANGLE.items():  # small loop outside each module
+        th, d = math.radians(deg), math.radians(28)
+        cx, cy = DIAMOND[node]
+        p1 = _on_ellipse(node, math.cos(th - d), math.sin(th - d))
+        p2 = _on_ellipse(node, math.cos(th + d), math.sin(th + d))
+        c1 = (cx + 1.9 * (p1[0] - cx), cy + 2.6 * (p1[1] - cy))
+        c2 = (cx + 1.9 * (p2[0] - cx), cy + 2.6 * (p2[1] - cy))
+        fig.add_shape(type="path", path=f"M {p1[0]},{p1[1]} C {c1[0]},{c1[1]} {c2[0]},{c2[1]} {p2[0]},{p2[1]}",
+                      xref=r["xref"], yref=r["yref"], line={"color": MUTED, "width": 1.6})
+        _arrow(fig, p2[0] + 0.12 * (c2[0] - p2[0]), p2[1] + 0.12 * (c2[1] - p2[1]), p2[0], p2[1], col)
+    for node, (x, y) in DIAMOND.items():
+        fill, border, _ = KIND_STYLE[fills[node]]
+        fig.add_shape(type="circle", x0=x - ELL_A, x1=x + ELL_A, y0=y - ELL_B, y1=y + ELL_B,
+                      xref=r["xref"], yref=r["yref"], fillcolor=fill, line={"color": border, "width": 2})
+        fig.add_annotation(x=x, y=y, text=f"<b>{node}</b>", showarrow=False, xref=r["xref"], yref=r["yref"],
+                           font={"size": FONT + 1, "color": INK})
+    (kx, ky), (dx, dy) = DIAMOND["Knowledge"], DIAMOND["Data"]
+    low = -2.45
+    _line(fig, [(kx, ky - ELL_B), (kx, low), (dx, low), (dx, low + 0.05)], col, HIGHLIGHT, 5)
+    _arrow(fig, dx, low + 0.05, dx, dy - ELL_B, col, HIGHLIGHT, 5)
+    fig.add_annotation(x=(kx + dx) / 2, y=low, text="<b>Feedback loop</b>", showarrow=False, yshift=-16,
+                       xref=r["xref"], yref=r["yref"], font={"size": FONT + 3, "color": HIGHLIGHT})
+    return (-1.3, 6.3), (-2.95, 2.35)
+
+
+def team_figure() -> go.Figure:
+    """Left: the diamond as drawn on the board. Right: the same loop unrolled, as every workflow fills it in."""
+    height, margin = 600, 10
+    fig = make_subplots(rows=1, cols=2, column_widths=[0.33, 0.67], horizontal_spacing=0.03,
+                        subplot_titles=["<b>The diamond</b>", "<b>Unrolled</b>"])
+    dx, dy = _draw_diamond(fig, 1)
+    (x0, x1), (y0, y1) = _extent(TEAM_ITERATIONS)
+    px_per_unit = (height - 2 * margin - 40) / (y1 - y0)
+    _draw_unrolled(fig, TEAM_ITERATIONS, 2, px_per_unit, width=16)
+    _finish(fig, height, margin, [(dx, dy), ((x0, x1), (y0, y1))])
+    fig.update_layout(margin={"t": 45})
+    for a in fig.layout.annotations[:2]:
+        a.font = {"size": FONT + 4, "color": INK_SECONDARY}
     return fig
