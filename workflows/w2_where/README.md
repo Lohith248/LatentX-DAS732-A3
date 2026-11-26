@@ -55,7 +55,7 @@ A1 (Fig 9 to 18) mapped volume by division. W2 asks a clustering model what it f
 
 | Decision | Value | Reason | Evidence | How it was tested |
 |---|---|---|---|---|
-| Unit for M1 | Distinct coordinates, weighted | Same result as every record, 11x smaller | 876k records on 76k points | Unit test against repeated points |
+| Unit for M1 | Distinct coordinates, weighted | Same result as every record, 11x smaller | 875k records on 76k points | Unit test against repeated points |
 | DBSCAN grid | 25-300 m by 50/100/200 | Covers "one address" to "one district" | `dbscan_grid.csv` | All 18 settings in the app |
 | Figure settings | 50, 100, 200 m at 100 records | The pilot's three; show the two failure modes and the middle | 72% small clusters at 50 m; 51% of records in one cluster at 200 m | Same table in verify.py against the pilot |
 | Small cluster | 1-3 coordinates | Three hundred-block points is one stretch of street, not an area | - | - |
@@ -121,7 +121,7 @@ Across all 18 settings the Spearman correlation lies between 0.65 and 1.00 (`dbs
 
 **K1. In this data a DBSCAN hotspot is a pile of records on one geocoded point, and the radius, not the data, decides what counts as a hotspot.** Every address is rounded to its hundred-block, so a mall or a station becomes one coordinate carrying hundreds of records. At 50 m, 72% of clusters cover one to three coordinates, so DBSCAN is only listing busy addresses. At 200 m one cluster takes 51% of all records, so it is drawing half the city. No radius in the grid avoids both failures, and at every setting the hotspots per division rank the same way as division totals (Spearman 0.79 at 50 m). The model learned volume again, which A1 had already mapped. Distance here measures how addresses were rounded, not how places relate to each other.
 
-**K2. With volume removed, the crime mix of districts varies along a small number of axes, and that variation is spatially coherent but follows neither volume nor division borders.** PC1 (40%) runs from districts where assault and robbery are a large share of reports to districts where burglary and theft from vehicles are. The maps of PC1 and PC2 are smooth (Moran's I 0.73 and 0.34), although no model saw a coordinate, so neighbouring districts genuinely have similar mixes. Clustering the mix gives types with almost no relation to volume (NMI 0.04, against 0.62 for the same clustering on counts), and only a weak relation to divisions (0.16): 18 of 21 divisions contain all three types. The silhouette is at most 0.25 for any k, so the honest description is **a gradient, cut into three groups for the map**, not three sharp kinds of place. A1's division maps hide this: within one division, districts sit at different points of the gradient.
+**K2. Once volume is removed, districts differ in crime mix along a few axes, and those differences are spatially coherent but follow neither volume nor division borders.** PC1 (40%) runs from districts where assault and robbery make up a large share of reports to districts where burglary and theft from vehicles do. The PC1 and PC2 maps are smooth (Moran's I 0.73 and 0.34) even though no model was given a coordinate, so neighbouring districts really do have similar mixes. Clustering the mix gives types that are almost unrelated to volume (NMI 0.04, against 0.62 when the same clustering is run on counts) and only weakly related to divisions (0.16): 18 of 21 divisions contain all three types. The silhouette is at most 0.25 for any k, so the fair description is **a gradient, cut into three groups for the map**, not three sharp kinds of place. A1's division maps hide this, because inside one division the districts sit at different points of the gradient.
 
 ## 8. Limits and what is not claimed
 
@@ -130,14 +130,14 @@ Across all 18 settings the Spearman correlation lies between 0.65 and 1.00 (`dbs
 - **Modifiable areal unit problem.** Other district borders would give somewhat different types. The 100 and 1,000 thresholds and the gradient view reduce the dependence on any one partition; they do not remove it.
 - **Weak clusters.** Silhouette 0.24 at k = 3. The PCA maps are the main result; the types are a summary of them.
 - **Neighbours by centre distance.** Six nearest centres, not shared borders. Large edge districts have far neighbours.
-- **Polygons.** Today's LAPD reporting-district file, downloaded 17 Nov 2026; 72 codes in the 2020-2023 records (1,994 records) have no polygon and are drawn as points.
+- **Polygons.** Today's LAPD reporting-district file, downloaded 17 Nov 2026; 72 codes in the 2020-2023 records (1,994 records) have no polygon and are drawn as points at the median position of their records.
 - **Place names** for the largest stacks were added by hand from their public street addresses.
 - Fit on 2020-2023 only; 2024 is incomplete (W1).
 
 ## 9. Viva question bank
 
 1. **Why do 50 m and 200 m give such different answers, and which is right?** Neither. Records sit on hundred-block points. At 50 m only stacked addresses reach 100 records, so clusters are single addresses (72% have 1-3 coordinates). At 200 m dense areas chain together and one cluster holds 51% of records. The radius decides the answer; the data does not.
-2. **What does one coordinate stand for?** A hundred-block address, so a whole mall, station or block. 876k records sit on 76k points.
+2. **What does one coordinate stand for?** A hundred-block address, so a whole mall, station or block. 875k located records sit on 76k points.
 3. **Are the stacks errors?** No. They are real places with many reports (Union Station, shopping centres). The point is that a distance method cannot tell a mall from a neighbourhood.
 4. **Why weight coordinates instead of using every record?** Same core points (tested), 11 times fewer rows.
 5. **Why not cluster shares directly?** Shares sum to one, so they are not free to vary; a rise in one forces falls elsewhere and Euclidean distance on shares is distorted. The clr maps them into ordinary space, where distance is the Aitchison distance.
