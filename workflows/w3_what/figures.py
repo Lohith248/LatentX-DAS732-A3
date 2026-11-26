@@ -23,8 +23,8 @@ W3_ITERATIONS = [
     [("data", "167 cleaned codes on coded records of nine families: 48 codes and vehicle theft out"),
      ("model", "Classifier on the cleaned codes as an instrument; FP-growth rules"),
      ("view", "Confusion before and after on the same records; lift of the cleaned codes"),
-     ("knowledge", "Property families and simple assault keep their own recorded acts; assault grading, "
-                   "sex offences and identity theft differ mainly by the crime code")],
+     ("knowledge", "Property families and simple assault keep their own recorded acts; the remaining codes "
+                   "separate assault grading, sex offences and identity theft much less well")],
 ]
 SET_LABELS = {"majority": "Majority class", "flags": "Three blank flags only",
               "context_no_victim_weapon": "Context without victim and weapon",

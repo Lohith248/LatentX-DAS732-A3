@@ -21,11 +21,11 @@ W1_ITERATIONS = [
      ("model", "Harmonic regression with ARIMA errors, rolling test over 2023"),
      ("view", "Error by day of month (the 1st holds 51% of squared error), split by delay and family"),
      ("knowledge", "Late reports default to the 1st; prompt identity-theft reports on days 1-3 are real")],
-    [("data", "Late-reported dates de-heaped, prompt reports kept: 9,878 records (1.13%) moved"),
+    [("data", "Daily counts de-heaped for late reports only: a count of 9,878 records (1.13%) spread back"),
      ("model", "Same model refitted; 2024 forecast against actual; changepoints"),
-     ("view", "Error by day before and after; 2024 actual over expected by bureau and division"),
-     ("knowledge", "The 1st is no longer special. About 104,500 records of 2024 are missing, "
-                   "phased by bureau, selective by family")],
+     ("view", "Error by day before and after; 2024 actual against the forecast; divisions against 2023"),
+     ("knowledge", "Error on the 1st falls to the level of days 2-3. An estimated 104,500 records of 2024 "
+                   "are missing from the file, phased by bureau, selective by family")],
 ]
 
 SHORT_FAMILY = {"Aggravated assault, robbery & homicide": "Assault, robbery, homicide"}

@@ -22,12 +22,12 @@ W2_ITERATIONS = [
      ("view", "Density map: records per 250 m cell with the district outlines"),
      ("model", "DBSCAN on weighted coordinates at 18 settings of radius and minimum count"),
      ("view", "Hotspots at three radii; records per coordinate ranked: 1,054 address stacks"),
-     ("knowledge", "A hotspot is whatever the radius makes it, and it ranks places by volume again")],
-    [("data", "938 reporting districts as crime-family shares, centred log-ratio: volume removed"),
+     ("knowledge", "The radius decides what a hotspot is, and every setting ranks places by volume again")],
+    [("data", "938 reporting districts as crime-family shares, centred log-ratio: volume taken out"),
      ("model", "PCA; k-means with k = 3 by bootstrap stability; Moran's I, join counts"),
      ("view", "Maps of PC1 and PC2; map of the three types with their profiles"),
-     ("knowledge", "Crime mix varies along a violence-property gradient that is spatially coherent "
-                   "and follows neither volume nor division borders")],
+     ("knowledge", "Crime mix varies along a violence-property gradient that is spatially coherent, "
+                   "almost unrelated to volume and crosses division borders")],
 ]
 # Types avoid blue and orange, which the diverging scales use for "less" and "more".
 TYPE_COLOURS = ["#1a9e70", "#eda100", "#6250d6", "#e87ba4", "#9a6b3f", "#008300", "#2a78d6", "#eb6834"]

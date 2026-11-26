@@ -15,9 +15,9 @@ We asked how much of what a model learns from LAPD reports is the recording proc
 \toprule
 \rowcolor{linknavy!14} & First model & What it learned (K1) & Feedback loop: change to the data & What iteration 2 showed (K2) \\
 \midrule
-W1 When & Harmonic regression of daily counts & Default dates written when the day is not remembered, mixed with a real stream of prompt identity-theft reports on days 1-3 & De-heap late-reported dates only, by reporting delay & A clean series and a calibrated counterfactual: about 104,500 records of 2024 are missing from the legacy file, phased by bureau and selective by family \\
-W2 Where & DBSCAN on record coordinates & Hundred-block address stacks and volume: the radius decides what a hotspot is & Change the unit to the reporting district; log-ratio of the crime mix removes volume & A violence-property gradient that is spatially coherent (Moran's I 0.73) and follows neither volume (NMI 0.04) nor division borders \\
-W3 What & Gradient-boosted classifier of crime family & Blank fields, the weapon field and MO codes whose descriptions name the crime (score 0.85) & Remove definitional and generic codes and the structurally blank family & Most property families and simple assault have their own recorded acts; the assault grading, sex offences and identity theft differ mainly by the crime code \\
+W1 When & Harmonic regression of daily counts & Default dates written when the day is not remembered, mixed with a real stream of prompt identity-theft reports on days 1-3 & De-heap late-reported dates only, by reporting delay & A clean series and a calibrated counterfactual: an estimated 104,500 records of 2024 are missing from the legacy file, phased by bureau and selective by family \\
+W2 Where & DBSCAN on record coordinates & Hundred-block address stacks and volume: the radius decides what a hotspot is & Change the unit to the reporting district; a log-ratio of the crime mix takes out volume & A violence-property gradient that is spatially coherent (Moran's I 0.73), almost unrelated to volume (NMI 0.04) and crosses division borders \\
+W3 What & Gradient-boosted classifier of crime family & Blank fields, the weapon field and MO codes whose descriptions name the crime (score 0.85) & Remove definitional and generic codes and the structurally blank family & Most property families and simple assault have their own recorded acts; the remaining codes separate the assault grading, sex offences and identity theft much less well \\
 \bottomrule
 \end{tabularx}
 \end{table*}

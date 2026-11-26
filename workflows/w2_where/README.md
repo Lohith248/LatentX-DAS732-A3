@@ -15,7 +15,7 @@ Every number below is read from `outputs/results.json` (written as `r[...]`) or 
 
 **Are there kinds of places, beyond busy and quiet?**
 
-A1 (Fig 9 to 18) mapped volume by division. W2 asks a clustering model what it finds in the coordinates, shows that it finds addresses and volume again, then changes the unit of analysis so that the mix of crime can be compared between districts with volume removed.
+A1 (Fig 9 to 18) mapped volume by division. W2 asks a clustering model what it finds in the coordinates, shows that it finds addresses and volume again, then changes the unit of analysis so that the mix of crime can be compared between districts with volume taken out.
 
 ## 3. The workflow as built
 
@@ -30,7 +30,7 @@ A1 (Fig 9 to 18) mapped volume by division. W2 asks a clustering model what it f
 | D2 | 938 districts by 10 crime families, clr coordinates | `outputs/district_table.csv` |
 | M2 | PCA; k-means for k = 2 to 8 with silhouette, bootstrap stability and Ward as a cross-check | `w2_08_k_selection.png` |
 | V2 | Counts clustering against mix clustering; biplot; maps of PC1 and PC2; type map with the profile heatmap | `w2_04` to `w2_07` |
-| K2 | Mix varies along a violence-property gradient that is spatially coherent, and follows neither volume nor division borders | - |
+| K2 | Mix varies along a violence-property gradient that is spatially coherent, almost unrelated to volume, and crosses division borders | - |
 | Diagram | Unrolled workflow with the feedback edge | `w2_09_workflow.png` |
 
 ## 4. Method, step by step
@@ -119,9 +119,9 @@ Across all 18 settings the Spearman correlation lies between 0.65 and 1.00 (`dbs
 
 ## 7. Inferences
 
-**K1. In this data a DBSCAN hotspot is a pile of records on one geocoded point, and the radius, not the data, decides what counts as a hotspot.** Every address is rounded to its hundred-block, so a mall or a station becomes one coordinate carrying hundreds of records. At 50 m, 72% of clusters cover one to three coordinates, so DBSCAN is only listing busy addresses. At 200 m one cluster takes 51% of all records, so it is drawing half the city. No radius in the grid avoids both failures, and at every setting the hotspots per division rank the same way as division totals (Spearman 0.79 at 50 m). The model learned volume again, which A1 had already mapped. Distance here measures how addresses were rounded, not how places relate to each other.
+**K1. In this data a DBSCAN hotspot is a pile of records on one geocoded point, and the radius, not the data, decides what counts as a hotspot.** Every address is rounded to its hundred-block, so a mall or a station becomes one coordinate carrying hundreds of records. At 50 m, 72% of clusters cover one to three coordinates, so DBSCAN is only listing busy addresses. At 200 m one cluster takes 51% of all records, so it is drawing half the city. Settings in between avoid both extremes (at 100 m and 100 records, 26% of clusters are one to three coordinates and the largest holds 2.8% of records), but at every setting the hotspots per division, with each coordinate counted in its most common division, rank the same way as division totals (Spearman 0.65 to 1.00; 0.79 at 50 m, 0.88 at 100 m). The model learned volume again, which A1 had already mapped. Distance here measures how addresses were rounded, not how places relate to each other.
 
-**K2. Once volume is removed, districts differ in crime mix along a few axes, and those differences are spatially coherent but follow neither volume nor division borders.** PC1 (40%) runs from districts where assault and robbery make up a large share of reports to districts where burglary and theft from vehicles do. The PC1 and PC2 maps are smooth (Moran's I 0.73 and 0.34) even though no model was given a coordinate, so neighbouring districts really do have similar mixes. Clustering the mix gives types that are almost unrelated to volume (NMI 0.04, against 0.62 when the same clustering is run on counts) and only weakly related to divisions (0.16): 18 of 21 divisions contain all three types. The silhouette is at most 0.25 for any k, so the fair description is **a gradient, cut into three groups for the map**, not three sharp kinds of place. A1's division maps hide this, because inside one division the districts sit at different points of the gradient.
+**K2. Once volume is taken out, districts differ in crime mix along a few axes, and those differences are spatially coherent, almost unrelated to volume, and cut across division borders.** PC1 (40%) runs from districts where assault and robbery make up a large share of reports to districts where burglary and theft from vehicles do. The PC1 and PC2 maps are smooth (Moran's I 0.73 and 0.34) even though no model was given a coordinate, so neighbouring districts really do have similar mixes. Clustering the mix gives types that are almost unrelated to volume (NMI 0.04, against 0.62 when the same clustering is run on counts) and only weakly related to divisions (0.16): 18 of 21 divisions contain all three types. The silhouette is at most 0.25 for any k, so the fair description is **a gradient, cut into three groups for the map**, not three sharp kinds of place. A1's division maps hide this, because inside one division the districts sit at different points of the gradient.
 
 ## 8. Limits and what is not claimed
 
