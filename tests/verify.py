@@ -1,7 +1,7 @@
 """End-to-end checks against the real data. Run after run_all.py: python tests/verify.py
 
 Headline numbers are recomputed here with plain pandas straight from the incident parquet,
-not through the W1 functions, and compared with workflows/w1_when/outputs/results.json.
+not through the W1 or W2 functions, and compared with each workflow's outputs/results.json.
 Exits non-zero if any check fails.
 """
 import hashlib
@@ -10,12 +10,18 @@ import sys
 from pathlib import Path
 
 import pandas as pd
+from scipy.spatial import cKDTree
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from shared import paths  # noqa: E402
 
 RESULTS = paths.ROOT / "workflows" / "w1_when" / "outputs" / "results.json"
+W2_RESULTS = paths.ROOT / "workflows" / "w2_where" / "outputs" / "results.json"
+POLYGONS = paths.REFERENCE_DIR / "reporting_districts.geojson"
+# W2 pilot (16 Nov), DBSCAN with 100 records per core point: radius, clusters, share of clusters
+# with 1-3 coordinates, largest cluster's share of all records.
+PILOT_DBSCAN = [(50, 1_400, 0.72, 0.002), (100, 1_746, 0.263, 0.028), (200, 540, 0.044, 0.511)]
 YEAR_COUNTS = {2020: 199_847, 2021: 209_876, 2022: 235_259, 2023: 232_345, 2024: 127_567}
 # Pilot literals (16 Nov) are kept only where they reproduce: the day-1 mean and the
 # non-January 1sts relative to days 2-28, by delay bucket. The days 2-28 mean is 592.17 by
@@ -95,6 +101,7 @@ def main() -> int:
     check_gap(results)
     premise = pd.read_parquet(paths.INCIDENTS_PARQUET, columns=["premise_family"])["premise_family"].value_counts()
     check("premise family totals match A1", premise.to_dict() == PREMISE_TOTALS, str(premise.to_dict()))
+    check_w2()
 
     print(f"\n{len(failures)} check(s) failed" if failures else "\nall checks passed")
     return 1 if failures else 0
@@ -151,6 +158,54 @@ def check_division_weeks(df: pd.DataFrame, results: dict) -> None:
     saved = {d: (v["bureau"], v["weeks_after_bureau_break"], v["first_sustained_week_start"])
              for d, v in results.get("rollout_by_division", {}).items()}
     check("rollout_by_division matches", saved == rows, f"{len(rows)} divisions")
+
+
+def check_w2() -> None:
+    """W2: recomputed from the parquet and the polygon file with plain pandas, compared with W2's results."""
+    w2 = json.loads(W2_RESULTS.read_text())
+    out = W2_RESULTS.parent
+    df = pd.read_parquet(paths.INCIDENTS_PARQUET, columns=["lat", "lon", "rd", "location", "crime_family", "in_core"])
+    core = df[df["in_core"]]
+    located = core.dropna(subset=["lat", "lon"])
+    per_point = located.groupby(["lat", "lon"]).size().sort_values(ascending=False)
+    top = located.set_index(["lat", "lon"]).loc[per_point.index[0], "location"].mode().iat[0]
+    check("W2: located records and distinct coordinates", (len(located), len(per_point)) == (875_087, 76_404),
+          f"{len(located):,} on {len(per_point):,}")
+    check("W2: 1,054 coordinates hold 100+ records", int((per_point >= 100).sum()) == 1_054)
+    check("W2: largest stack is 1,443 records at 800 N Alameda St", (per_point.iat[0], top) == (1_443, "800 N ALAMEDA ST"))
+
+    features = json.loads(POLYGONS.read_text())["features"]
+    codes = {f"{f['properties']['REPDIST']:04d}" for f in features}
+    by_rd = core.groupby("rd").size()
+    missing = by_rd[~by_rd.index.isin(codes)]
+    check("W2: 1,135 polygons; 72 codes without one hold 1,994 records",
+          (len(features), len(missing), int(missing.sum())) == (1_135, 72, 1_994),
+          f"{len(features)}, {len(missing)}, {int(missing.sum())}")
+    check("W2: same in results.json", (w2["data"]["codes_without_polygon"], w2["data"]["records_without_polygon"])
+          == (len(missing), int(missing.sum())))
+
+    kept = by_rd[by_rd >= 300]
+    share = kept.sum() / by_rd.sum()
+    check("W2: 938 districts with 300+ records hold 96.3%", len(kept) == 938 and close(share, 0.963, 0.0005),
+          f"{len(kept)}, {share:.4f}")
+    grid = {(g["radius_m"], g["min_records"]): g for g in w2["iteration1"]["dbscan_grid"]}
+    for radius, n, small, largest in PILOT_DBSCAN:
+        g = grid[(radius, 100)]
+        check(f"W2: DBSCAN {radius} m reproduces the pilot", g["clusters"] == n and close(g["share_small"], small, 0.005)
+              and close(g["largest_share"], largest, 0.005), f"{g['clusters']}, {g['share_small']:.3f}, {g['largest_share']:.3f}")
+
+    # Same-type share among the six nearest districts, recomputed with scipy instead of scikit-learn.
+    scores = pd.read_csv(out / "district_scores.csv", dtype={"rd": str})
+    centres = pd.read_csv(out / "district_table.csv", dtype={"rd": str}).set_index("rd").loc[scores["rd"], ["cx", "cy"]]
+    _, idx = cKDTree(centres.to_numpy()).query(centres.to_numpy(), k=7)
+    types = scores["type"].to_numpy()
+    same = float((types[idx[:, 1:]] == types[:, None]).mean())
+    jc = w2["iteration2"]["join_count"]
+    check("W2: same-type share among 6 nearest districts matches", close(same, jc["observed"], 1e-4),
+          f"{same:.4f} vs chance {jc['perm_mean']:.3f}")
+    nmi = w2["iteration2"]["nmi"]
+    check("W2: volume removed (NMI with volume: counts > 0.4, mix < 0.1)",
+          nmi["nmi_counts_volume"] > 0.4 and nmi["nmi_mix_volume"] < 0.1, str(nmi))
 
 
 if __name__ == "__main__":

@@ -1,5 +1,117 @@
-% Owner: Sri Charan (BT2024143). W2 Where: T1, V1, M1 (DBSCAN on coordinates), diagnostic and K1, feedback loop T2 (district log-ratio mix), V2, M2 (PCA, k-means), K2, limits. Same structure as w1_when.tex.
+% Owner: Sri Charan (BT2024143). Every number here is read from workflows/w2_where/outputs/results.json
+% or an output CSV beside it; workflows/w2_where/README.md section 6 gives the key for each.
 \section{W2 Where: Are There Kinds of Places?}
 \label{sec:w2}
 
-Stub. To be written by the W2 owner.
+\subsection{Question and link to A1}
+
+A1 mapped report volume by division and found the busiest divisions by eye \cite{latentxA1}. W2 asks a clustering model what it finds in the coordinates, shows that it finds addresses and volume again, and then changes the unit of analysis so that the \emph{mix} of reported crime can be compared between districts with volume removed. \Figureref{fig:w2-workflow} is the unrolled workflow.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.92\textwidth]{../workflows/w2_where/figures/w2_09_workflow.png}
+\caption{W2 workflow, unrolled. Iteration 1 runs DBSCAN on the record coordinates; the diagnostic shows that its hotspots are stacked addresses and volume (K1). The feedback loop changes the unit to the reporting district and removes volume with a log-ratio transform (T2). Iteration 2 finds the axes and types of crime mix.}
+\label{fig:w2-workflow}
+\end{figure*}
+
+\subsection{T1, V1 and M1: a first look and a first model}
+
+T1 keeps the 875,087 records of 2020-2023 that have coordinates (2,240 sit at 0,0 and are left out) and groups them into distinct coordinates with their record counts, projected to metres with an equirectangular projection centred on the city; over 50 km its error is far below the hundred-block rounding of the addresses. V1 (\Figref{fig:w2-density}) maps records per 250 m cell. \emph{Why this chart:} a density surface on a log scale shows where reports concentrate without choosing any cluster parameter first, and the district outlines give a reference without a web basemap, so the view works offline.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{../workflows/w2_where/figures/w2_01_density.png}
+\caption{V1. Located records, 2020-2023, per 250 m cell (log colour scale), with the 1,135 reporting-district outlines.}
+\label{fig:w2-density}
+\end{figure}
+
+M1 is DBSCAN \cite{ester1996} on the 76,404 distinct coordinates, each weighted by its record count; a coordinate is a core point when at least a minimum number of records lie within the radius. Weighting by count gives the same core points as repeating every record, on 11 times fewer rows. M1 is run on a grid of six radii (25 to 300 m) and three minimum counts (50, 100 and 200 records). \Figureref{fig:w2-dbscan} shows the three settings at 100 records. \emph{Why this chart:} the same method on the same data, side by side, shows directly how much of the result is the parameter.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.92\textwidth]{../workflows/w2_where/figures/w2_02_dbscan_radii.png}
+\caption{M1. DBSCAN hotspots at 50, 100 and 200 m with 100 records per core point. Blue: coordinates in a cluster; magenta: the largest cluster. Unclustered coordinates are not drawn.}
+\label{fig:w2-dbscan}
+\end{figure*}
+
+\subsection{Diagnostic view and K1}
+
+At 50 m, DBSCAN finds 1,400 clusters, and 72\% of them are one to three coordinates. At 200 m it finds 540, and the largest holds 51.1\% of all records. \Figureref{fig:w2-stacks} explains why. \emph{Why this chart:} a ranked curve on log axes shows how unevenly records sit on coordinates, and the bars name the largest stacks so the reader can see what one coordinate is. 1,054 coordinates hold 100 or more records each, together 23.0\% of all records. The largest is 800 N Alameda St, Union Station, with 1,443 records; the next six are shopping centres, each led by other theft. Addresses are recorded to the hundred-block, so one coordinate stands for a whole mall or station. These stacks are real places, not geocoding errors, but a distance-based method cannot tell a mall from a neighbourhood.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.92\textwidth]{../workflows/w2_where/figures/w2_03_stacks.png}
+\caption{Diagnostic. Left: records per distinct coordinate, ranked (log axes). Right: the twelve largest stacks, coloured by their largest crime family. Place names are added from the public street addresses.}
+\label{fig:w2-stacks}
+\end{figure*}
+
+\textbf{K1.} \emph{In this data a hotspot is whatever the radius makes it, and at every radius it ranks places by volume again.} A small radius lists single addresses; a large one chains the dense centre into one cluster. No setting in the grid avoids both. At all 18 settings, hotspot records per division rank like all records per division (Spearman 0.65 to 1.00; 0.79 at 50 m), so the hotspots redraw A1's volume map. Distance here measures how addresses are rounded, not how places relate.
+
+\subsection{Feedback loop and T2: change the unit, remove volume}
+
+K1 says that distance between coordinates is the wrong question and that volume dominates whatever is asked. T2 changes both. The unit becomes the reporting district, the smallest area LAPD records itself. Records are counted per district and crime family (the ten A1 families); 938 of 1,207 districts have at least 300 records and hold 96.3\% of all records, and every kept district has at least one record in every family. After adding 0.5 to every cell, counts become shares and shares go through the centred log-ratio (clr) transform \cite{aitchison1986}: the log of each share minus the district's mean log share. Shares sum to one, so they cannot vary independently; after the clr, Euclidean distance is the Aitchison distance between compositions, and multiplying a district's counts by any factor leaves its row unchanged, so volume is removed by construction. Premise type and time of day are not added: premise overlaps the crime family (shop theft is at shops), and default times concentrate in identity theft, so either would bring the mix back in. Coordinates are not an input to anything that follows.
+
+\subsection{V2 and M2: the crime mix of districts}
+
+M2 is a principal component analysis of the clr table, then k-means \cite{macqueen1967} for $k = 2$ to 8, scored by the silhouette \cite{rousseeuw1987}, with Ward clustering as a cross-check. PC1 explains 40.5\% of the variance and loads burglary ($+0.58$), theft from vehicle ($+0.36$) and other theft ($+0.27$) against aggravated assault, robbery and homicide ($-0.49$), simple assault ($-0.33$) and sex offences ($-0.27$): a violence-property axis. PC2 (17.9\%) separates other theft ($+0.75$) from identity theft ($-0.44$) and vehicle theft ($-0.41$). PC1 has a rank correlation of only $-0.20$ with district volume.
+
+The number of types is chosen by stability, not by eye (\Tableref{tab:w2-k}): k-means is refitted on 50 bootstrap resamples of the districts and each refit's labels are compared with the full fit by the adjusted Rand index \cite{hennig2007}. $k = 3$ is the largest $k$ with mean stability of at least 0.8. The silhouette is 0.24 and is at most 0.25 for any $k$, so the types are a gradient cut into three groups for the map, not sharp classes.
+
+\begin{table}[!t]
+\caption{Choosing the number of district types}
+\label{tab:w2-k}
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+\rowcolor{linknavy!14}$k$ & Silhouette & Stability (ARI) & Ward (ARI) \\
+\midrule
+2 & 0.25 & 0.96 & 0.37 \\
+\textbf{3} & \textbf{0.24} & \textbf{0.83} & \textbf{0.48} \\
+4 & 0.16 & 0.79 & 0.55 \\
+5 & 0.15 & 0.65 & 0.53 \\
+6 & 0.14 & 0.67 & 0.35 \\
+\bottomrule
+\end{tabular}
+
+\vspace{2pt}
+\parbox{\columnwidth}{\scriptsize Stability: mean adjusted Rand index between the full k-means and 50 bootstrap refits. Ward: agreement of Ward's clustering with k-means. $k = 7$ and 8 are no better (silhouette 0.14 and 0.15, stability 0.70 and 0.60).}
+\end{table}
+
+\Figureref{fig:w2-volume} checks that volume is gone. \emph{Why this chart:} the same k-means, once on log counts and once on the log-ratio mix, cross-tabulated against the district's volume quartile, shows at a glance whether a clustering sorts by size. On counts it does (normalised mutual information, NMI, 0.62 with the volume quartile); on the mix it does not (0.04), and every type has busy and quiet districts.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.85\textwidth]{../workflows/w2_where/figures/w2_04_counts_vs_mix.png}
+\caption{Volume removed. Share of each group's districts in each volume quartile, for k-means ($k = 3$) on log counts (left) and on the log-ratio mix (right).}
+\label{fig:w2-volume}
+\end{figure*}
+
+\Figureref{fig:w2-pcmaps} maps the two components. \emph{Why this chart:} the components are continuous, so a diverging scale centred on zero shows the gradient itself, before any clustering. Both maps are smooth although no model saw a coordinate: Moran's I \cite{moran1950} with six-nearest-neighbour weights is 0.73 for PC1 and 0.34 for PC2, against at most 0.06 in 499 random shuffles ($p = 0.002$).
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.92\textwidth]{../workflows/w2_where/figures/w2_06_pc_maps.png}
+\caption{V2. District scores on PC1 and PC2, in standard deviations, on a blue-orange diverging scale. White districts have fewer than 300 records.}
+\label{fig:w2-pcmaps}
+\end{figure*}
+
+\Figureref{fig:w2-types} maps the three types with their profiles. \emph{Why this chart:} a categorical map shows where each type lies, and the heatmap of each type's family shares against the city's shares (log2 ratio) names the types by their mix alone. Type 1 (407 districts) has more assault, robbery and vehicle theft and less other theft and burglary; type 2 (157) has more other theft and less identity and vehicle theft, and 24.7\% of its records are on business premises against 16.3\% citywide; type 3 (374) has more burglary and theft from vehicle and less assault. 67.7\% of a district's six nearest districts share its type, against 37.4\% when the types are shuffled (highest of 499 shuffles 39.9\%, $p = 0.002$), a join-count test \cite{cliff1981}. The types do not follow division borders: 18 of 21 divisions contain all three types (NMI with division 0.16). By bureau, type 1 makes up 82\% of South Bureau's districts, and type 3 63\% of West and 53\% of Valley.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.92\textwidth]{../workflows/w2_where/figures/w2_07_types.png}
+\caption{V2. District types for $k = 3$ (left) and each type's share of each crime family against the city share, as a log2 ratio (right; 0 = same as the city).}
+\label{fig:w2-types}
+\end{figure*}
+
+The statements hold beyond the chosen settings. For $k = 2$ to 6, NMI with volume stays between 0.01 and 0.05 for the mix (0.48 to 0.62 for counts), and the share of same-type neighbours is above all 499 shuffles. At 100 and 1,000 records per district it is 0.67 and 0.61 against about 0.37 by chance.
+
+\subsection{K2}
+
+\emph{Once volume is removed, districts differ in crime mix along a few axes, mainly from violence to property crime, and those differences are spatially coherent but follow neither volume nor the division borders A1 mapped.} Neighbouring districts have similar mixes, and this is a finding about space: the method was never given a coordinate. Inside one division, districts sit at different points of the gradient, which A1's division totals could not show. The types only summarise the gradient for a map; with a silhouette of 0.24 they are not distinct kinds of place.
+
+\subsection{Limits}
+
+There is no population or footfall denominator, so a type describes the share of reports by family, not risk, and the counts are reports, not crime. Other district borders would give somewhat different types (the modifiable areal unit problem \cite{openshaw1984}); the result holds at three thresholds but no other partition was tried. Neighbours are the six nearest district centres, not shared borders. The polygons are the current LAPD reporting districts; 72 district codes in the records (1,994 records) have none and are drawn as points.
