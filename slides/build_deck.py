@@ -15,6 +15,7 @@ from pptx.util import Emu, Inches, Pt
 ROOT = Path(__file__).resolve().parents[1]
 IMG = ROOT / "images"
 OUT = ROOT / "slides" / "LatentX_DAS732_A3_Video_Deck.pptx"
+A1_FIG26 = ROOT.parent / "A1" / "report" / "overleaf_images" / "Fig26.png"  # read only
 
 NAVY, INK, GREY = RGBColor(0x29, 0x4F, 0x6D), RGBColor(0x0B, 0x0B, 0x0B), RGBColor(0x52, 0x51, 0x4E)
 MAGENTA = RGBColor(0xC2, 0x18, 0x5B)
@@ -62,18 +63,19 @@ def strip(slide, active):
 
 
 def picture(slide, n, x, y, max_w, max_h):
-    path = IMG / f"Fig{n}.png"
+    """Report figure n (int) or an image path, fitted into the box, with its source under it."""
+    path, label = (IMG / f"Fig{n}.png", f"Report Fig. {n}") if isinstance(n, int) else (n, "A1 report, Fig. 26")
     iw, ih = Image.open(path).size
     scale = min(max_w / iw, max_h / ih)
     w, h = int(iw * scale), int(ih * scale)
     slide.shapes.add_picture(str(path), Emu(x + (max_w - w) // 2), Emu(y + (max_h - h) // 2), Emu(w), Emu(h))
-    text(slide, Emu(x), Emu(y + (max_h + h) // 2), Emu(max_w), Inches(0.3), f"Report Fig. {n}", 10, color=GREY,
+    text(slide, Emu(x), Emu(y + (max_h + h) // 2), Emu(max_w), Inches(0.3), label, 10, color=GREY,
          align=PP_ALIGN.RIGHT)
 
 
-def two(slide, a, b, split=0.5, top=Inches(1.85), height=Inches(4.4)):
-    """Two report figures: stacked if both are wide, else side by side with the given width split."""
-    wide = all(Image.open(IMG / f"Fig{n}.png").size[0] > 2 * Image.open(IMG / f"Fig{n}.png").size[1] for n in (a, b))
+def two(slide, a, b, split=0.5, top=Inches(1.85), height=Inches(4.4), stack=True):
+    """Two report figures: stacked if both are wide (and stack is on), else side by side with the given split."""
+    wide = stack and all(Image.open(IMG / f"Fig{n}.png").size[0] > 2 * Image.open(IMG / f"Fig{n}.png").size[1] for n in (a, b))
     usable = W - Inches(1.2)
     if wide:
         picture(slide, a, Inches(0.5), top, W - Inches(1.0), height // 2 - Inches(0.1))
@@ -146,9 +148,9 @@ def build():
     picture(s, 1, Inches(0.5), top, W - Inches(1.0), Inches(5.3))
 
     # W1
-    s = slide(prs, "W1 When: can daily reports be forecast?", "The unrolled workflow; the next two slides walk it.",
+    s = slide(prs, "W1 When: can daily reports be forecast?", "The unrolled workflow (left) and the first view that showed something (right).",
               "Lohith P, W1", range(8), N.get(3, ""))
-    picture(s, 2, Inches(0.5), top, W - Inches(1.0), Inches(5.3))
+    two(s, 2, 3, 0.7, height=Inches(5.3), stack=False)
     s = slide(prs, "The forecast fails on the 1st, for two different reasons",
               "Model: harmonic regression with ARIMA errors. View of its errors by day of month, then split by delay "
               "and family.", "Lohith P, W1", (0, 1, 2, 3, 4), N.get(4, ""))
@@ -156,33 +158,33 @@ def build():
     knowledge(s, "K1", "Late reports default to the 1st (it grows with delay); prompt identity-theft reports on days "
                        "1-3 are a real stream. One 'flatten the 1st' fix would delete both.")
     s = slide(prs, "Feedback loop: de-heap only the late reports, then refit",
-              "9,878 records (1.13%) filed more than 7 days late move; prompt reports keep their dates.",
+              "Only reports filed more than 7 days late are de-heaped: a count of 9,878 records (1.13%) is spread back over the month.",
               "Lohith P, W1", (5, 6, 7), N.get(5, ""))
     two(s, 7, 8, 0.38)
-    knowledge(s, "K2", "The 1st's share of squared error falls from 0.51 to 0.20. The same model then finds about "
-                       "104,500 records of 2024 missing, bureau by bureau from 7 March to mid May.")
+    knowledge(s, "K2", "The 1st's share of squared error falls from 0.51 to 0.20. The same model then estimates about "
+                       "104,500 records of 2024 missing from the legacy file, bureau by bureau from 7 March to mid May.")
 
     # W2
-    s = slide(prs, "W2 Where: are there kinds of places?", "The unrolled workflow; the next two slides walk it.",
+    s = slide(prs, "W2 Where: are there kinds of places?", "The unrolled workflow (left) and the first view that showed something (right).",
               "Sri Charan, W2", range(8), N.get(6, ""))
-    picture(s, 10, Inches(0.5), top, W - Inches(1.0), Inches(5.3))
+    two(s, 10, 11, 0.72, height=Inches(5.3), stack=False)
     s = slide(prs, "A hotspot is whatever the radius makes it",
               "Model: DBSCAN on 76,404 weighted coordinates, 18 settings. Views of its hotspots and of records per "
               "coordinate.", "Sri Charan, W2", (0, 1, 2, 3, 4), N.get(7, ""))
     two(s, 12, 13, 0.5)
-    knowledge(s, "K1", "1,400 clusters at 50 m, one cluster with 51.1% of records at 200 m. At every setting the "
-                       "hotspots rank divisions by volume again (Spearman 0.65 to 1.00).")
-    s = slide(prs, "Feedback loop: districts and their crime mix, volume removed",
+    knowledge(s, "K1", "1,400 clusters at 50 m, one cluster with 51.1% of records at 200 m: the radius decides what a "
+                       "hotspot is. At every setting the hotspots rank divisions by volume again (Spearman 0.65 to 1.00).")
+    s = slide(prs, "Feedback loop: compare districts by crime mix, not volume",
               "938 reporting districts, crime-family shares, centred log-ratio. Then PCA and k-means (k = 3 by "
               "stability).", "Sri Charan, W2", (5, 6, 7), N.get(8, ""))
     two(s, 14, 15, 0.5)
     knowledge(s, "K2", "A violence-property gradient (PC1, 40.5%) that is spatially coherent (Moran's I 0.73) "
-                       "although no model saw a coordinate, and follows neither volume (NMI 0.04) nor division borders.")
+                       "although PCA and k-means saw no coordinate, almost unrelated to volume (NMI 0.04), across division borders.")
 
     # W3
     s = slide(prs, "W3 What: does the MO field say more than the crime code?",
-              "The unrolled workflow; the next two slides walk it.", "R Anish Reddy, W3", range(8), N.get(9, ""))
-    picture(s, 17, Inches(0.5), top, W - Inches(1.0), Inches(5.3))
+              "The unrolled workflow (left) and the first view that showed something (right).", "R Anish Reddy, W3", range(8), N.get(9, ""))
+    two(s, 17, A1_FIG26, 0.7, height=Inches(5.3), stack=False)
     s = slide(prs, "The classifier scores 0.85 by reading the form",
               "First view from A1: victim sex not recorded for 95.6% of vehicle thefts. Model: gradient-boosted "
               "trees. Views of what it reads.", "R Anish Reddy, W3", (0, 1, 2, 3, 4), N.get(10, ""))
@@ -193,8 +195,9 @@ def build():
               "46 definitional and 2 generic codes removed, vehicle theft out: 167 codes on coded records.",
               "R Anish Reddy, W3", (5, 6, 7), N.get(11, ""))
     two(s, 21, 22, 0.6)
-    knowledge(s, "K2", "Vandalism (0.92) and simple assault (0.88) keep their own recorded acts; aggravated assault "
-                       "(0.62), identity theft (0.63) and sex offences (0.50) differ mainly by the crime code.")
+    knowledge(s, "K2", "Macro F1 falls to 0.67. Vandalism (0.92) and simple assault (0.88) keep their own recorded acts; "
+                       "the remaining codes separate aggravated assault (0.62), identity theft (0.63, records with a code "
+                       "left) and sex offences (0.50) much less well.")
 
     s = slide(prs, "The first model always learned the form", "", "R Anish Reddy, close", notes=N.get(12, ""))
     text(s, Inches(0.5), Inches(1.6), W - Inches(1), Inches(4.6),
