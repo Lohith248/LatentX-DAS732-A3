@@ -55,7 +55,7 @@ A1 (Fig 9 to 18) mapped volume by division. W2 asks a clustering model what it f
 
 | Decision | Value | Reason | Evidence | How it was tested |
 |---|---|---|---|---|
-| Unit for M1 | Distinct coordinates, weighted | Same result as every record, 11x smaller | 876k records on 76k points | Unit test against repeated points |
+| Unit for M1 | Distinct coordinates, weighted | Same result as every record, 11x smaller | 875k records on 76k points | Unit test against repeated points |
 | DBSCAN grid | 25-300 m by 50/100/200 | Covers "one address" to "one district" | `dbscan_grid.csv` | All 18 settings in the app |
 | Figure settings | 50, 100, 200 m at 100 records | The pilot's three; show the two failure modes and the middle | 72% small clusters at 50 m; 51% of records in one cluster at 200 m | Same table in verify.py against the pilot |
 | Small cluster | 1-3 coordinates | Three hundred-block points is one stretch of street, not an area | - | - |
@@ -130,14 +130,14 @@ Across all 18 settings the Spearman correlation lies between 0.65 and 1.00 (`dbs
 - **Modifiable areal unit problem.** Other district borders would give somewhat different types. The 100 and 1,000 thresholds and the gradient view reduce the dependence on any one partition; they do not remove it.
 - **Weak clusters.** Silhouette 0.24 at k = 3. The PCA maps are the main result; the types are a summary of them.
 - **Neighbours by centre distance.** Six nearest centres, not shared borders. Large edge districts have far neighbours.
-- **Polygons.** Today's LAPD reporting-district file, downloaded 17 Nov 2026; 72 codes in the 2020-2023 records (1,994 records) have no polygon and are drawn as points.
+- **Polygons.** Today's LAPD reporting-district file, downloaded 17 Nov 2026; 72 codes in the 2020-2023 records (1,994 records) have no polygon and are drawn as points at the median position of their records.
 - **Place names** for the largest stacks were added by hand from their public street addresses.
 - Fit on 2020-2023 only; 2024 is incomplete (W1).
 
 ## 9. Viva question bank
 
 1. **Why do 50 m and 200 m give such different answers, and which is right?** Neither. Records sit on hundred-block points. At 50 m only stacked addresses reach 100 records, so clusters are single addresses (72% have 1-3 coordinates). At 200 m dense areas chain together and one cluster holds 51% of records. The radius decides the answer; the data does not.
-2. **What does one coordinate stand for?** A hundred-block address, so a whole mall, station or block. 876k records sit on 76k points.
+2. **What does one coordinate stand for?** A hundred-block address, so a whole mall, station or block. 875k located records sit on 76k points.
 3. **Are the stacks errors?** No. They are real places with many reports (Union Station, shopping centres). The point is that a distance method cannot tell a mall from a neighbourhood.
 4. **Why weight coordinates instead of using every record?** Same core points (tested), 11 times fewer rows.
 5. **Why not cluster shares directly?** Shares sum to one, so they are not free to vary; a rise in one forces falls elsewhere and Euclidean distance on shares is distorted. The clr maps them into ordinary space, where distance is the Aitchison distance.
