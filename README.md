@@ -15,7 +15,7 @@ Each workflow runs the unrolled diamond loop of Keim et al.: a first view and mo
 ## Deliverables
 
 - Report: `report/main.pdf` (built from `report/main.tex`; the A1 report is Appendix A).
-- Images folder: `images/Fig1.png` to `images/Fig26.png`, numbered in report order.
+- Images folder: `images/Fig1.png` to `images/Fig24.png`, numbered in report order.
 - Application: one Streamlit page per workflow, in which each feedback loop is a live control.
 
 ## Folder map

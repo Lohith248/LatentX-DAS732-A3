@@ -64,7 +64,7 @@ with c2:
 st.caption("A score this high is a warning sign: the model predicts a label that the officer wrote "
            "on the same form.")
 
-st.header("Diagnostic: what is the model reading?")
+st.header("Iteration 1, view of the model: what is the model reading?")
 st.plotly_chart(figures.fig_ladder(r["ladder"]), width="stretch")
 st.caption(f"Three yes/no flags (MO blank, victim age blank, victim sex blank) already reach accuracy "
            f"{ladder['flags']['accuracy']:.2f} against {ladder['majority']['accuracy']:.2f} for always guessing "

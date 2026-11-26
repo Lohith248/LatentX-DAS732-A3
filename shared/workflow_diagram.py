@@ -29,11 +29,11 @@ LINE_PX = 21                       # height of one text line in pixels
 TEAM_ITERATIONS = [
     [("data", "Frozen LAPD file, 2020-2023, typed once"),
      ("view", "The one or two views that showed something"),
-     ("model", "First model"),
+     ("model", "Fitted to the data as it is"),
      ("view", "View of the model's results and errors"),
      ("knowledge", "The model learned how the form is filled in")],
     [("data", "Data changed because of K1"),
-     ("model", "Second model (optional)"),
+     ("model", "Refitted on the changed data (optional)"),
      ("view", "Views of the changed data and the model"),
      ("knowledge", "What the records show once the artefact is removed")],
 ]
@@ -71,8 +71,8 @@ def _draw_unrolled(fig, iterations, col, px_per_unit, width=WRAP):
         for j, (kind, text) in enumerate(steps):
             x = j * STEP
             fill, border, title = KIND_STYLE[kind]
-            if kind == "knowledge":
-                title = f"Knowledge K{i + 1}"
+            if kind in ("knowledge", "model"):
+                title = f"{title} {'K' if kind == 'knowledge' else 'M'}{i + 1}"
             elif kind == "data" and i > 0:
                 title = "Changed data"
             label = f"<b>{title}</b><br>{wrap(text, width)}"

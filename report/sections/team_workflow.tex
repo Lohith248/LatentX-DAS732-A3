@@ -2,14 +2,26 @@
 \section{Team Workflow}
 \label{sec:team}
 
-\Figureref{fig:team} is the unrolled diamond that all three workflows fill in. Iteration 1 maps the data to a view and mines it with a model; the inference K1 is that the model has learned an artefact. The edge labelled ``Feedback loop'' leads to a significant transformation T2 and a second iteration on the transformed data.
+All three workflows follow the visual analytics diamond of Keim et al. \cite{keim2008}. The left half of \Figref{fig:team} is the diamond as it was drawn in class: four modules (Data, Visualization, Model and Knowledge), two-way edges between them, a self-loop on each module, and a feedback loop from Knowledge back to Data. We add the edge between Visualization and Model from Keim et al., because every workflow looks at a model's results in a view.
 
 \begin{figure*}[!t]
 \centering
-\includegraphics[width=0.92\textwidth]{../shared/figures/team_workflow.png}
-\caption{Team workflow, unrolled. Each workflow section gives its own version with its own words in every box. The diagram is unrolled so that the feedback loop is a labelled edge rather than a cycle.}
+\includegraphics[width=0.95\textwidth]{../shared/figures/team_workflow.png}
+\caption{Team workflow. Left: the diamond, with two-way edges, self-loops and the feedback loop from Knowledge to Data. Right: the same loop unrolled, as each workflow section fills it in. Iteration 1 ends at the inference K1; the edge labelled ``Feedback loop'' takes K1 back to the data, which is changed, and iteration 2 runs on the changed data and ends at K2.}
 \label{fig:team}
 \end{figure*}
+
+The real work went round the diamond many times: the three pipelines draw 28 figures, the app has more, and most settings were tried more than once. The right half of \Figref{fig:team} unrolls that into the path that produced the inferences, in a fixed order:
+\begin{enumerate}
+\item \textbf{Data}: the table the iteration works on;
+\item \textbf{Visualization}: the one or two views that showed something;
+\item \textbf{Model}: the model that was fitted;
+\item \textbf{Visualization} of the model's results or errors;
+\item \textbf{Knowledge K1}: the inference;
+\item \textbf{Feedback loop}: K1 decides how the data is changed;
+\item \textbf{Iteration 2} on the changed data, ending at \textbf{Knowledge K2}.
+\end{enumerate}
+Views that only confirmed something already seen are self-loops on the Visualization module. They are folded into a node or mentioned in one line, so the unrolled diagram has no self-loops. The brief requires a view in the second iteration and makes the model optional; all three of our second iterations have both. Each workflow section below uses the same numbered steps as its diagram, and K1 is the same kind of inference in all three: \emph{the first model learned how the form is filled in}.
 
 \Tableref{tab:methods} maps the methods of each workflow to the three kinds of analysis the brief asks for.
 

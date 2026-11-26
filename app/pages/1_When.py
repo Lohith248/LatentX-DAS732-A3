@@ -99,7 +99,7 @@ st.caption(f"M1 (harmonic regression with K={f['spec']['k']} yearly pair(s) and 
            f"against {metrics['a_snaive_raw']['mae']:.1f} for the seasonal-naive baseline.")
 
 # ---------- diagnostic ----------
-st.header("Diagnostic: where does the model go wrong?")
+st.header("Iteration 1, view of the model: where does the model go wrong?")
 c1, c2 = st.columns(2)
 with c1:
     st.plotly_chart(figures.fig_error_by_day(t["by_day"]["b_dhr_raw"], m1["sq_error_share_day1"]),

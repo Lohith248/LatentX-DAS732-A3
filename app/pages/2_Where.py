@@ -104,7 +104,7 @@ with st.expander("Every setting of the grid"):
                                       "largest_share": "largest cluster share", "clustered_share": "records in clusters"}),
                  hide_index=True)
 
-st.header("Diagnostic: what is a hotspot here?")
+st.header("Iteration 1, view of the model: what is a hotspot here?")
 st.plotly_chart(figures.fig_stacks(stacks(), i1["top_stacks"]), width="stretch")
 f50, f200 = i1["dbscan_figure"]["50"], i1["dbscan_figure"]["200"]
 st.caption(f"The largest stacks are a station and shopping centres: one coordinate stands for the whole place. "
