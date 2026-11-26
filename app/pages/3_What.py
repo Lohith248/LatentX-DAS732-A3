@@ -12,7 +12,7 @@ import streamlit as st
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
-from shared.paths import CORE_END, CORE_START  # noqa: E402
+from shared.paths import CORE_END, CORE_START, ROOT  # noqa: E402
 from workflows.w3_what import data, figures  # noqa: E402
 from workflows.w3_what import features as F  # noqa: E402
 from workflows.w3_what.build import GRID_FREQUENCY, GRID_PURITY  # noqa: E402
@@ -41,7 +41,7 @@ ladder = {row["set"]: row for row in r["ladder"]}
 m1, m2, c = r["m1"], r["m2"], r["cleaning"]
 
 st.title("W3 What: does the MO field say more than the crime code?")
-st.plotly_chart(figures.fig_workflow(), width="stretch")
+st.image(str(ROOT / "workflows/w3_what/figures/w3_10_workflow.png"), width="stretch")
 
 # ---------- iteration 1 ----------
 st.header("Iteration 1: a classifier for the crime family")
@@ -49,7 +49,8 @@ st.markdown(f"""
 M1 is a gradient-boosted tree model that predicts the crime family of a record from its **context** (hour,
 weekday, month, area, premise type, victim age and sex, whether the weapon field is filled, reporting delay)
 and its **MO codes** ({r['data']['codes_studied']} codes on {c['min_code_records']} or more records). It is
-trained on a sample of {YEARS[:4]}-2022 and tested on 2023, so it cannot learn from the future. Victim descent,
+trained on a sample of {YEARS[:4]}-2022 and tested on 2023. The list of studied codes and the purity screen use all of
+2020-2023; recomputed on 2020-2022 the same 46 codes pass the purity screen (see the report's limits). Victim descent,
 case status, `part` and the crime code itself are never inputs.
 """)
 m = st.columns(3)
@@ -124,13 +125,13 @@ rec = pd.DataFrame({"All codes": m2["mo_all"]["recall"], "Cleaned codes": m2["cl
 st.dataframe(rec.style.format("{:.2f}"), width="stretch")
 empty = m2["empty_after_cleaning"]
 st.caption(f"Lower accuracy is the aim here, not a failure: the cleaned model is used as a measuring instrument. "
-           f"What it still separates differs in behaviour; what it now confuses differed mainly on paper. "
+           f"What it still separates differs in recorded behaviour; what it now confuses is told apart mainly by the codes that were removed. "
            f"Read the identity-theft column with care: {empty['share']:.1%} of records keep no cleaned code, the "
            f"model files all of them as identity theft, and {empty['by_family']['Identity theft & fraud']:.0%} of "
            f"identity-theft records are among them.")
 
 counts = t["counts"]
-fam_share = counts.sum() / counts.to_numpy().sum()
+fam_share = pd.Series(m2["family_shares"], index=m2["families"]).reindex(counts.columns)  # as Fig. 22
 lift = counts.loc[kept].div(counts.loc[kept].sum(axis=1), axis=0) / fam_share
 st.plotly_chart(figures.fig_lift(lift, names, counts.sum(axis=1)), width="stretch")
 
@@ -172,7 +173,7 @@ that keep a code, recall from the cleaned codes is {rc['Vandalism']:.2f} for van
 for simple assault, {rc['Other theft']:.2f} for other theft, {rc['Theft from vehicle']:.2f} for theft from vehicle and
 {rc['Burglary']:.2f} for burglary: their codes describe what was done. Aggravated assault
 ({rc['Aggravated assault, robbery & homicide']:.2f}) and sex offences ({rc['Sex offences']:.2f}) are separated
-mainly by the crime code, and identity theft's codes were almost all definitional. Confident rules (confidence 0.9
+much less well by the remaining codes, and identity theft's codes were almost all definitional. Confident rules (confidence 0.9
 or more) that name a family fall from {rb['family_rules_conf_90']} to {ra['family_rules_conf_90']}.
 
 **Link to W1.** The start-of-month identity-theft stream has its own codes: ATM theft with a PIN and

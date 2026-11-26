@@ -11,7 +11,7 @@ import streamlit as st
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
-from shared.paths import CORE_END, CORE_START, TRANSITION_DATE  # noqa: E402
+from shared.paths import CORE_END, CORE_START, TRANSITION_DATE, ROOT  # noqa: E402
 from workflows.w1_when import data, figures, heaping  # noqa: E402
 from workflows.w1_when.forecast import HORIZON  # noqa: E402
 
@@ -77,7 +77,7 @@ buckets = {row["delay_bucket"]: row for row in h["delay_bucket_ratios"]}
 transition = pd.Timestamp(TRANSITION_DATE).strftime("%d %B %Y").lstrip("0")
 
 st.title("W1 When: can daily reports be forecast?")
-st.plotly_chart(figures.fig_workflow(), width="stretch")
+st.image(str(ROOT / "workflows/w1_when/figures/w1_12_workflow.png"), width="stretch")
 
 # ---------- iteration 1 ----------
 st.header("Iteration 1: a first look and a first model")

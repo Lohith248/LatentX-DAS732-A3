@@ -12,8 +12,7 @@ import streamlit as st
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from shared.paths import CORE_END, CORE_START  # noqa: E402
-from shared.workflow_diagram import team_figure  # noqa: E402
+from shared.paths import CORE_END, CORE_START, ROOT  # noqa: E402
 from workflows.w1_when import data  # noqa: E402
 
 st.set_page_config(page_title="LatentX A3", layout="wide")
@@ -35,7 +34,7 @@ st.title("LatentX: what the model learns from the recording process")
 st.markdown(f"**Team question.** {team_question()}")
 
 st.subheader("The shared workflow")
-st.plotly_chart(team_figure(), width="stretch")
+st.image(str(ROOT / "shared" / "figures" / "team_workflow.png"), width="stretch")  # PNG keeps the text in its boxes
 st.caption("Left: the diamond of Keim et al. as drawn in class, with two-way edges, self-loops and the "
            "feedback loop. Right: the same loop unrolled. Each workflow page shows its own unrolled version: "
            "data, the views that showed something, a model, a view of its results, knowledge, then the "
@@ -49,7 +48,7 @@ st.dataframe(pd.DataFrame([
      "Second look": "Same model on adjusted data; 2024 counterfactual on two clocks"},
     {"Workflow": "W2 Where", "Owner": "Sri Charan", "First model": "DBSCAN hotspots",
      "Inference": "Hotspots are stacked addresses; the radius decides, and they re-rank volume",
-     "Transformation": "District crime mix: shares, centred log-ratio, volume removed",
+     "Transformation": "District crime mix: shares, centred log-ratio, volume taken out",
      "Second look": "PCA gradient and types: spatially coherent, not volume, not borders"},
     {"Workflow": "W3 What", "Owner": "R Anish Reddy", "First model": "Crime-family classifier",
      "Inference": "The classifier reads the form: blanks, the weapon field, codes that name the crime",
