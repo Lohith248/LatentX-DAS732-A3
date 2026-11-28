@@ -11,7 +11,7 @@ from plotly.subplots import make_subplots
 from shared import style
 from shared.paths import TRANSITION_DATE
 from shared.style import ADJUSTED, BAND, HIGHLIGHT, INK_SECONDARY, MODEL, MUTED, NAIVE, RAW
-from shared.workflow_diagram import workflow_figure
+from shared.workflow_diagram import save as save_diagram, workflow_figure
 from workflows.w1_when import heaping
 from workflows.w1_when.forecast import HORIZON
 
@@ -20,7 +20,7 @@ W1_ITERATIONS = [
      ("view", "STL decomposition: the 1sts of the month are the largest remainders"),
      ("model", "Harmonic regression with ARIMA errors, rolling test over 2023"),
      ("view", "Error by day of month (the 1st holds 51% of squared error), split by delay and family"),
-     ("knowledge", "Late reports default to the 1st; prompt identity-theft reports on days 1-3 are real")],
+     ("knowledge", "The 1st's excess grows with filing delay, as default dates would; prompt identity theft on days 1-3 is a separate pattern")],
     [("data", "Daily counts de-heaped for late reports only: a count of 9,878 records (1.13%) spread back"),
      ("model", "Same model refitted; 2024 forecast against actual; changepoints"),
      ("view", "Error by day before and after; 2024 actual against the forecast; divisions against 2023"),
@@ -209,7 +209,7 @@ def fig_idtheft_stream(share: pd.DataFrame, segments: list[dict]) -> go.Figure:
         end = pd.Timestamp(seg["end"]) + pd.offsets.MonthEnd(1)
         xs += [pd.Timestamp(seg["start"]), end, None]
         ys += [seg["mean"], seg["mean"], None]
-    fig.add_trace(go.Scatter(x=xs, y=ys, name="Segment mean (changepoints by BIC)", mode="lines",
+    fig.add_trace(go.Scatter(x=xs, y=ys, name="Segment mean (changepoints by BIC, fitted on 2020-2023)", mode="lines",
                              line={"color": HIGHLIGHT, "width": 3}))
     fig.update_yaxes(title_text="Share on days 1-3", tickformat=".0%", rangemode="tozero")
     fig.update_xaxes(title_text="Occurrence month")
@@ -350,7 +350,8 @@ def fig_coverage_by_family(coverage: dict, total: dict) -> go.Figure:
     return fig
 
 
-def fig_workflow() -> go.Figure:
+def fig_workflow() -> str:
+    """The unrolled workflow as standalone TikZ (see shared/workflow_diagram.py)."""
     return workflow_figure(W1_ITERATIONS)
 
 
@@ -380,11 +381,11 @@ def export_all(out_dir, data) -> list:
         "w1_10_rollout": (fig_rollout(data.division_month_ratio(), r["rollout_by_bureau"]), True),
         "w1_11_coverage_by_family": (fig_coverage_by_family(
             r["coverage_by_family"], r["counterfactual_2024"]["report_clock"]["stable_coverage_total"]), False),
-        "w1_12_workflow": (fig_workflow(), True),
     }
     written = []
     for name, (fig, wide) in figures.items():
         path = out_dir / f"{name}.png"
         style.save_png(fig, path, wide=wide)
         written.append(path)
+    written.append(save_diagram(fig_workflow(), out_dir / "w1_12_workflow.png"))  # vector PDF beside it
     return written

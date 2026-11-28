@@ -1,7 +1,8 @@
 """Copy every report figure to images/FigN.png in report order, and print the mapping.
 
 Reads the section files in main.tex \\input order, takes \\includegraphics paths in order of
-appearance (commented lines skipped), and copies each to ../images/FigN.png. This is the one
+appearance (commented lines skipped), and copies each to ../images/FigN.png. A vector PDF (the
+workflow diagrams) is copied as the PNG that shared/workflow_diagram.save renders beside it. This is the one
 place where report order sets figure numbers. Run from anywhere: python report/collect_images.py
 Self-check: python report/collect_images.py --self-check
 """
@@ -41,7 +42,7 @@ def main() -> None:
                          lambda name: (REPORT / name).read_text(encoding="utf-8"))
     IMAGES.mkdir(exist_ok=True)
     for n, path in enumerate(paths, start=1):
-        shutil.copyfile(REPORT / path, IMAGES / f"Fig{n}.png")
+        shutil.copyfile((REPORT / path).with_suffix(".png"), IMAGES / f"Fig{n}.png")
         print(f"Fig{n}.png <- {path}")
 
 

@@ -73,14 +73,14 @@ st.image(str(ROOT / "workflows/w2_where/figures/w2_09_workflow.png"), width="str
 
 # ---------- iteration 1 ----------
 st.header("Iteration 1: density and DBSCAN hotspots")
-c1, c2 = st.columns([0.45, 0.55])
+c1, c2, _ = st.columns([0.45, 0.27, 0.28])  # empty right column: the webcam covers the bottom-right corner
 with c1:
     st.plotly_chart(figures.fig_density(stacks(), polygons()), width="stretch")
 with c2:
     st.markdown(f"""
 {d['located_records']:,} of {d['core_records']:,} records ({YEARS}) have coordinates. They sit on only
 **{conc['coordinates']:,} distinct points**: addresses are rounded to the hundred-block, so every report
-from a mall, a station or a block shares one coordinate. **{conc['coords_with_100_plus']:,} points hold 100
+from one block or one large site shares one coordinate. **{conc['coords_with_100_plus']:,} points hold 100
 or more records** ({conc['share_records_on_100_plus']:.0%} of all), and {conc['coords_holding_half_of_records']:,}
 points ({conc['coords_holding_half_of_records'] / conc['coordinates']:.0%}) hold half of them.
 
@@ -107,7 +107,7 @@ with st.expander("Every setting of the grid"):
 st.header("Iteration 1, view of the model: what is a hotspot here?")
 st.plotly_chart(figures.fig_stacks(stacks(), i1["top_stacks"]), width="stretch")
 f50, f200 = i1["dbscan_figure"]["50"], i1["dbscan_figure"]["200"]
-st.caption(f"The largest stacks are a station and shopping centres: one coordinate stands for the whole place. "
+st.caption(f"The largest stacks hold hundreds of records each, shown by rank and division only. "
            f"At 50 m, {f50['share_small']:.0%} of clusters are one to three coordinates, so DBSCAN finds addresses. "
            f"At 200 m, one cluster holds {f200['largest_share']:.0%} of all records: the dense centre chains into one cluster. "
            f"At every setting, hotspot records per division rank like division totals (Spearman "
@@ -122,7 +122,7 @@ st.markdown("""
 Count records by **reporting district** and crime family, keep districts with enough records, add 0.5 to every
 cell, turn counts into shares and apply the **centred log-ratio** (clr): the log of each share minus the mean log
 share of that district. Shares sum to one, so they cannot vary freely; after the clr, Euclidean distance compares
-mixes properly and a district's size no longer counts. Coordinates are not given to any model below.
+mixes properly. The transform removes most of the volume signal; the 0.5 pseudocount leaves some size dependence. Coordinates are not given to any model below.
 """)
 c1, c2 = st.columns(2)
 min_district = c1.select_slider("Minimum records per district", [100, 300, 1000], value=mix.MIN_DISTRICT_RECORDS,
@@ -137,10 +137,18 @@ m = st.columns(5)
 m[0].metric("Districts", f"{len(live['scores']):,}")
 m[1].metric("Silhouette", f"{live['silhouette']:.2f}")
 m[2].metric("NMI with volume: counts / mix", f"{live['nmi_counts_volume']:.2f} / {live['nmi_mix_volume']:.2f}")
-m[3].metric("Same type among 6 nearest", f"{jc['observed']:.0%}", f"chance {jc['perm_mean']:.0%}", delta_color="off")
+m[3].metric("Same type among 6 nearest", f"{jc['observed']:.1%}", f"chance {jc['perm_mean']:.1%}", delta_color="off", delta_arrow="off")
 m[4].metric("NMI with division", f"{live['nmi_mix_division']:.2f}")
 
-st.plotly_chart(figures.fig_counts_vs_mix(live["scores"], live), width="stretch")
+# the right 30% stays empty: the presenter's webcam covers the bottom-right corner of the recording
+st.columns([0.7, 0.3])[0].plotly_chart(figures.fig_types(live["districts"], polygons(), live["profiles"]),
+                                       width="stretch")
+st.caption(f"k = {k}: {jc['observed']:.1%} of a district's six nearest districts share its type, against "
+           f"{jc['perm_mean']:.1%} when types are shuffled (highest of {jc['n_perm']} shuffles "
+           f"{jc['perm_max']:.0%}). {live['divisions_with_all_types']} of {live['divisions']} divisions contain all "
+           f"{k} types. Types describe what is reported, never the people who live there.")
+
+st.columns([0.7, 0.3])[0].plotly_chart(figures.fig_counts_vs_mix(live["scores"], live), width="stretch")
 st.caption("Clustering the same districts on log counts sorts them by volume. Clustering their log-ratio mix "
            "does not: busy and quiet districts end up in every type.")
 
@@ -154,12 +162,6 @@ st.caption(f"PC1 ({live['explained']['PC1']:.0%} of the variance) runs from assa
            "theft from vehicles; PC2 separates other theft (shops) from identity theft and vehicle theft. Both "
            "maps are smooth even though no model was given a coordinate.")
 
-st.plotly_chart(figures.fig_types(live["districts"], polygons(), live["profiles"]), width="stretch")
-st.caption(f"k = {k}: {jc['observed']:.0%} of a district's six nearest districts share its type, against "
-           f"{jc['perm_mean']:.0%} when types are shuffled (highest of {jc['n_perm']} shuffles "
-           f"{jc['perm_max']:.0%}). {live['divisions_with_all_types']} of {live['divisions']} divisions contain all "
-           f"{k} types. Types describe what is reported, never the people who live there.")
-
 st.plotly_chart(figures.fig_k_selection(data.k_selection(), i2["k"], i2["stability_threshold"]), width="stretch")
 st.caption(f"Computed at {mix.MIN_DISTRICT_RECORDS} records per district. k = {i2['k']} is the largest k whose types "
            f"come back under resampling (mean ARI at least {i2['stability_threshold']}). The silhouette stays "
@@ -170,10 +172,10 @@ mo = i2["moran"]
 st.markdown(f"""
 - **K1.** DBSCAN hotspots in this data are stacks of records on single geocoded points; the radius decides
   what a hotspot is, from single addresses to half the city, and every setting re-ranks volume.
-- **K2.** Once volume is taken out, crime mix still varies along a few axes (PC1 {i2['pca_explained']['PC1']:.0%},
+- **K2** (saved default: districts with 300+ records, k = 3). Once volume is taken out, crime mix still varies along a few axes (PC1 {i2['pca_explained']['PC1']:.0%},
   PC2 {i2['pca_explained']['PC2']:.0%} of the variance), and the variation is **spatially coherent** (Moran's I
   {mo['PC1']['I']:.2f} for PC1 and {mo['PC2']['I']:.2f} for PC2, p = {mo['PC1']['p_value']:.3f}). It is **almost unrelated
-  to volume** (NMI {i2['nmi']['nmi_mix_volume']:.2f}) and only weakly follows the 21 division borders A1 mapped
+  to volume** (NMI {i2['nmi']['nmi_mix_volume']:.2f} between the type labels and volume quartile) and only weakly follows the 21 division borders A1 mapped
   (NMI {i2['nmi']['nmi_mix_division']:.2f}).
 """)
 st.caption("Counts are reports, not crime or risk. There is no population denominator, so a type says what is "

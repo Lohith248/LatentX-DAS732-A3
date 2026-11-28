@@ -83,8 +83,8 @@ st.image(str(ROOT / "workflows/w1_when/figures/w1_12_workflow.png"), width="stre
 st.header("Iteration 1: a first look and a first model")
 families = [ALL] + sorted(t["family_ratios"]["crime_family"].unique())
 family = st.selectbox("Crime family for the raw series view", families, key="iter1_family")
-if family == ALL:
-    st.plotly_chart(figures.fig_decomposition(t["decomposition"]), width="stretch")
+if family == ALL:  # 70% width: the first screen keeps the webcam corner (bottom right) clear
+    st.columns([0.7, 0.3])[0].plotly_chart(figures.fig_decomposition(t["decomposition"]), width="stretch")
     st.caption("A robust weekly STL splits the daily total into trend (13-week window), weekly part and "
                "remainder. The 1sts of the month (marked) stand out in the remainder.")
 else:
@@ -137,16 +137,18 @@ after = {d: heaping.heaping_index(live["adjusted"], d) for d in (1, 15)}
 u_before, u_after = heaping.uniformity_test(live["raw"]), heaping.uniformity_test(live["adjusted"])
 s1, s2, s3, s4 = st.columns(4)
 s1.metric(f"Records moved, {YEARS}", f"{live['moved']:,.0f}", f"{live['moved'] / live['records']:.2%} of records",
-          delta_color="off")
-s2.metric("Day-1 index", f"{after[1]['index']:.2f}", f"from {before[1]['index']:.2f}", delta_color="off")
-s3.metric("Day-15 index", f"{after[15]['index']:.2f}", f"from {before[15]['index']:.2f}", delta_color="off")
+          delta_color="off", delta_arrow="off")
+s2.metric("Day-1 index", f"{after[1]['index']:.2f}", f"from {before[1]['index']:.2f}", delta_color="off", delta_arrow="off")
+s3.metric("Day-15 index", f"{after[15]['index']:.2f}", f"from {before[15]['index']:.2f}", delta_color="off", delta_arrow="off")
 s4.metric("Uniformity effect size", f"{u_after['effect_size']:.4f}", f"from {u_before['effect_size']:.4f}",
-          delta_color="off")
+          delta_color="off", delta_arrow="off")
 st.plotly_chart(figures.fig_profile(live["raw"], live["adjusted"], live["naive"]), width="stretch")
 st.caption("De-heaping lowers the 1st and the 15th but leaves the start-of-month rise on days 2-3. The naive "
-           "flatten pushes every 1st down to the mid-month level, deleting the real stream as well.")
-st.markdown("**Largest heaps moved** (recalled records only)")
-st.dataframe(live["ledger"].round(1), hide_index=True, width="stretch")
+           "flatten pushes every 1st down to the mid-month level, removing the real stream as well.")
+st.info("These controls update the de-heaping preview above. The forecast, error and coverage panels below "
+        "use the saved run: all families, the 7-day cut-off and proportional redistribution.")
+with st.expander("Largest heaps moved (recalled records only)"):  # folded: keeps the demo screen clear
+    st.dataframe(live["ledger"].round(1), hide_index=True, width="stretch")
 
 # ---------- iteration 2 ----------
 st.header("Iteration 2: the same model on de-heaped data")
@@ -161,7 +163,7 @@ best = min(f["fair_comparison"]["all_variants"], key=f["fair_comparison"]["all_v
 st.caption(f"Fair comparison (every variant scored against the raw series on reference days): M1 "
            f"{fair['b_dhr_raw']:.2f}, de-heaped with heaps dropped {fair['e_dhr_adjusted_drop']:.2f}, best "
            f"{best} {f['fair_comparison']['all_variants'][best]:.2f}. The variants are close on ordinary days; "
-           f"de-heaping removes the 1st-of-month error and leaves white residuals (Ljung-Box p "
+           f"de-heaping removes the 1st-of-month error and no residual autocorrelation is detected (Ljung-Box p "
            f"{metrics['b_dhr_raw']['ljung_box_p_lag14']:.3f} for M1, {m2['ljung_box_p_lag14']:.3f} for M2).")
 
 st.plotly_chart(figures.fig_idtheft_stream(t["idtheft"], cp["idtheft_days_1_3_share"]["segments"]),
