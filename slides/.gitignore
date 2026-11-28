@@ -1,0 +1,10 @@
+# Rebuilt by build_deck.py / finish.ps1
+LatentX_A3_video_final_raw.pptx
+rendered/
+diagrams/*-crop.png
+__pycache__/
+
+# Team working notes, kept locally
+design_pack/
+NOTES.md
+VIVA.md
