@@ -1,43 +1,77 @@
 # LatentX, DAS732 Assignment 3
 
-A visual analytics workflow on official LAPD crime reports, 2020 to 2024. Team LatentX, IIIT Bangalore, Term 1 2026-27.
+**When a model is fitted to police reports, what does it learn first?** How the form was filled in.
 
-**Question.** When a model is fitted to LAPD reports, how much of what it learns is the recording process and not the crime, and what is left once that is transformed away?
+A visual analytics workflow on the LAPD crime-report file, 2020 to 2023. Three models, one per member, each go round the visual analytics diamond twice: the first pass shows what the model really learned, a **feedback loop** changes the data, and the second pass shows what is left. Team LatentX, IIIT Bangalore, Term 1 2026-27.
 
-Each workflow runs the diamond of Keim et al., unrolled: Data, Visualization (the views that showed something), Model, Visualization of the model, Knowledge K1; then a **Feedback loop** that changes the data, and a second iteration (Changed data, Model, Visualization) that ends at Knowledge K2.
+![Team workflow: the diamond from class and the same loop unrolled](slides/diagrams/team.png)
 
 | Member | Roll | Workflow |
 |---|---|---|
-| Lohith P | BT2024248 | W1 When: forecasting and date heaping |
-| Sri Charan | BT2024143 | W2 Where: from hotspots to district types |
-| R Anish Reddy | BT2024228 | W3 What: classification leakage and MO signatures |
+| Lohith P | BT2024248 | [W1 When](workflows/w1_when/README.md): forecasting daily reports, and date heaping |
+| Sri Charan | BT2024143 | [W2 Where](workflows/w2_where/README.md): from hotspots to kinds of places |
+| R Anish Reddy | BT2024228 | [W3 What](workflows/w3_what/README.md): what the MO codes add to the crime code |
+
+## What we found
+
+| | First model | What it learned (K1) | Feedback loop | What was left (K2) |
+|---|---|---|---|---|
+| **W1 When** | Harmonic regression of daily counts | The 1st of the month carries 51% of the squared error; late reports heap on the 1st and grow with delay, as default dates would. Prompt identity-theft reports on days 1-3 are a real, separate stream | Spread back only reports filed over 7 days late (9,878 records) | The 1st's share of error falls to 20%. Forecasting 2024: an estimated 104,500 records are missing from the file from 7 March, bureau by bureau and selective by crime family |
+| **W2 Where** | DBSCAN on report coordinates | Hundred-block addresses stack reports on single points; the radius decides what a hotspot is, and every setting ranks places by volume again | Change the unit: 938 reporting districts, each as its crime mix, with volume taken out by a log-ratio | No distinct kinds (silhouette 0.24), but a violence-to-property gradient that is smooth in space (Moran's I 0.73), almost unrelated to volume, and crosses division borders |
+| **W3 What** | Gradient-boosted classifier of crime family | Macro F1 0.85 comes from the paperwork: three blank-field flags alone reach accuracy 0.30, and 46 MO codes name the crime | Remove the 46 naming codes, 2 generic codes and vehicle theft (167 codes left) | On the same records macro F1 falls from 0.86 to 0.67: most property crimes keep their own acts; assault grading, sex offences and fraud blur |
+
+Counts are reports, not crime. Nothing here predicts crime, and nothing is claimed below reporting-district level.
+
+<details>
+<summary><b>The three workflows, unrolled</b></summary>
+
+**W1 When**
+
+![W1 workflow](slides/diagrams/w1.png)
+
+**W2 Where**
+
+![W2 workflow](slides/diagrams/w2.png)
+
+**W3 What**
+
+![W3 workflow](slides/diagrams/w3.png)
+
+</details>
 
 ## Deliverables
 
-- Report: `report/main.pdf` (built from `report/main.tex`; the A1 report is Appendix A).
-- Images folder: `images/Fig1.png` to `images/Fig24.png`, numbered in report order.
-- Application: one Streamlit page per workflow, in which each feedback loop is a live control.
-- Video (at most 5 minutes): deck and script with timings per member in `slides/`.
-
-## Folder map
-
-| Path | What it holds |
+| | Where |
 |---|---|
-| `shared/` | Shared preprocessing (`prepare.py`), paths and constants, plot style, workflow-diagram function |
-| `workflows/w1_when/`, `w2_where/`, `w3_what/` | One workflow each: pipeline code, `outputs/` (with `results.json`), `figures/`, and a `README.md` with method, decisions, results and limits |
-| `app/` | Streamlit app: `Home.py` and `pages/` (When, Where, What). Reads only committed outputs; never refits a model |
-| `report/` | LaTeX report: `main.tex`, `sections/`, `refs.bib`, the A1 appendix and `collect_images.py` |
-| `images/` | The report figures as `FigN.png`, written by `report/collect_images.py` |
-| `data/reference/` | Small lookups: crime and premise family maps (from A1), area to bureau, reporting-district polygons, MO code list. See its README for provenance |
-| `data/processed/` | `incidents.parquet`, rebuilt by `run_all.py` (gitignored) |
-| `slides/` | Video deck (`build_deck.py` writes the .pptx) and `SCRIPT.md`, the spoken script with timings per member |
-| `tests/` | Unit tests, an app smoke test, and `verify.py`, which recomputes headline numbers from the data |
+| Report (41 pages, A1 report as Appendix A) | [`report/main.pdf`](report/main.pdf), built from `report/main.tex` |
+| Report figures | [`images/`](images/): `Fig1.png` to `Fig24.png`, in report order |
+| Application | Streamlit app in [`app/`](app/): one page per workflow, each feedback loop a live control |
+| Video (under 5 minutes) | [`slides/`](slides/): the deck ([pptx](slides/LatentX_A3_video_final.pptx), [pdf](slides/LatentX_A3_video_final.pdf)), the [script](slides/SCRIPT.md) with timings per member, the [demo plan](slides/DEMO.md) and the [recording guide](slides/RECORDING.md) |
+
+## Repository
+
+```
+run_all.py            preprocessing, then W1, W2, W3 (about 20 min)
+shared/               shared preprocessing, paths, plot style, workflow-diagram function
+workflows/
+  w1_when/            pipeline code, outputs/ (results.json), figures/, README with method, decisions, results, limits
+  w2_where/           same layout
+  w3_what/            same layout
+app/                  Home.py and pages/ (When, Where, What); reads only committed outputs
+report/               main.tex, sections/, refs.bib, the A1 appendix, collect_images.py
+images/               report figures FigN.png, written by report/collect_images.py
+slides/               video deck, script, demo plan, recording guide, and the code that builds them
+data/reference/       small lookups: crime and premise families, area to bureau, district polygons, MO codes
+tests/                unit tests, an app smoke test, and verify.py (headline numbers recomputed from the data)
+```
+
+Each member edits only their own workflow folder, app page and report section.
 
 ## Data
 
-The source is the A1 freeze, `Crime_Data_from_2020_to_2024.csv` (1,004,894 rows, CC0, from the [City of Los Angeles open data portal](https://data.lacity.org/Public-Safety/Crime-Data-from-2020-to-Present/2nrs-mtv8)), SHA-256 `6f0d7e06...a53373f`. It is 255 MB and is not in this repository: keep it at `../A1/` beside this folder. The pipeline checks the hash and never writes to it.
+The source is the A1 freeze, `Crime_Data_from_2020_to_2024.csv` (1,004,894 rows, CC0, from the [City of Los Angeles open data portal](https://data.lacity.org/Public-Safety/Crime-Data-from-2020-to-Present/2nrs-mtv8)), SHA-256 `6f0d7e06...a53373f`. It is 255 MB and not in this repository: keep it at `../A1/` beside this folder. The pipeline checks the hash and never writes to it.
 
-Models are fitted and compared on occurrence dates 2020 to 2023 (877,327 records); the file is incomplete after LAPD's records-system change on 7 March 2024. Counts are reports, not crime or risk, and nothing is claimed below reporting-district level. Victim descent is never a predictor.
+Models are fitted and compared on occurrence dates 2020 to 2023 (877,327 records). The file is incomplete after LAPD's records-system change on 7 March 2024; W1 uses 2024 only to measure that gap. Addresses are hundred-block, so nothing is claimed below reporting-district level. Victim descent is never a predictor.
 
 ## Run
 
@@ -46,8 +80,8 @@ Python 3.12. From this folder:
 ```
 uv venv .venv
 uv pip sync requirements.lock --python .venv/Scripts/python.exe
-.venv/Scripts/python.exe run_all.py                  # about 20 min: preprocessing, then W1, W2, W3
-.venv/Scripts/streamlit.exe run app/Home.py          # the app
+.venv/Scripts/python.exe run_all.py                  # about 20 min
+.venv/Scripts/streamlit.exe run app/Home.py          # the app, at http://localhost:8501
 ```
 
 Report (MiKTeX or TeX Live):
@@ -59,16 +93,25 @@ cd ..
 .venv/Scripts/python.exe report/collect_images.py    # writes images/FigN.png
 ```
 
-## Verify
+Video deck (Windows, PowerPoint installed; python-pptx in the system Python):
 
-After `run_all.py`:
+```
+.venv/Scripts/python.exe slides/charts.py            # slide charts from workflows/*/outputs
+python slides/excalidraw.py                          # diagrams (.excalidraw, SVG, PNG)
+python slides/build_deck.py                          # deck, speaker notes and SCRIPT.md
+powershell -File slides/finish.ps1                   # final pptx, PDF and slide PNGs
+```
+
+## Verify
 
 ```
 .venv/Scripts/python.exe -m unittest discover -s tests -v    # unit tests and app smoke test
 .venv/Scripts/python.exe tests/verify.py                     # headline numbers recomputed from the data
 .venv/Scripts/python.exe report/collect_images.py --self-check
+python slides/check_numbers.py                               # every number in the deck and script traced to the report
+python slides/check_webcam.py                                # nothing under the webcam corner of any slide
 ```
 
-## Working together
+## AI use
 
-All workflow branches are merged; work from `main` (`git pull` before editing, never force-push). Each member edits only their own workflow folder, app page and report section; shared files go in their own small commit.
+The code, figures, app, report drafts and video were written with an AI coding agent under a written plan and data rules, and the report was independently reviewed with a second AI model. Each member's declaration is in the report's AI Disclosure section.
