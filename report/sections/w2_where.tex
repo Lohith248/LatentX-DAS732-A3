@@ -2,7 +2,7 @@
 % or an output CSV beside it; workflows/w2_where/README.md section 6 gives the key for each.
 \begin{figure*}[!t]
 \centering
-\includegraphics[width=0.95\textwidth]{../workflows/w2_where/figures/w2_09_workflow.png}
+\includegraphics[width=0.95\textwidth]{../workflows/w2_where/figures/w2_09_workflow.pdf}
 \caption{W2 workflow, unrolled. Iteration 1 runs DBSCAN on the record coordinates; the view of its hotspots and of records per coordinate shows that it finds stacked addresses and volume (K1). The feedback loop changes the unit to the reporting district and takes out volume with a log-ratio transform. Iteration 2 finds the axes and types of crime mix (K2).}
 \label{fig:w2-workflow}
 \end{figure*}
@@ -24,7 +24,7 @@ A1 mapped report volume by division and found the busiest divisions by eye \cite
 \begin{figure*}[!t]
 \centering
 \includegraphics[width=0.92\textwidth]{../workflows/w2_where/figures/w2_02_dbscan_radii.png}
-\caption{Iteration 1, view of the model. DBSCAN hotspots at 50, 100 and 200 m with 100 records per core point. Blue: coordinates in a cluster; magenta: the largest cluster. Unclustered coordinates are not drawn.}
+\caption{Iteration 1, view of the model. DBSCAN hotspots at 50, 100 and 200 m with a core-point threshold of at least 100 records within the radius. Blue: coordinates in a cluster; magenta: the largest cluster. Unclustered coordinates are not drawn.}
 \label{fig:w2-dbscan}
 \end{figure*}
 
@@ -36,7 +36,7 @@ The 875,087 records of 2020-2023 that have coordinates are kept (2,240 sit at 0,
 \begin{figure*}[!t]
 \centering
 \includegraphics[width=0.92\textwidth]{../workflows/w2_where/figures/w2_03_stacks.png}
-\caption{Iteration 1, view of the model. Left: records per distinct coordinate, ranked (log axes). Right: the twelve largest stacks, coloured by their largest crime family. Place names are added from the public street addresses.}
+\caption{Iteration 1, view of the model. Left: records per distinct coordinate, ranked (log axes). Right: the twelve largest stacks, by rank and division, with the number of recorded address strings at each. No site is named: nothing is reported below reporting-district level.}
 \label{fig:w2-stacks}
 \end{figure*}
 
@@ -53,7 +53,7 @@ The 875,087 records of 2020-2023 that have coordinates are kept (2,240 sit at 0,
 \begin{figure*}[!t]
 \centering
 \includegraphics[width=0.92\textwidth]{../workflows/w2_where/figures/w2_07_types.png}
-\caption{Iteration 2, visualization. District types for $k = 3$ (left) and each type's share of each crime family against the city share, as a log2 ratio (right; 0 = same as the city).}
+\caption{Iteration 2, visualization. District types for $k = 3$ (left) and each type's share of each crime family against the pooled share across the 938 retained districts, as a log2 ratio (right; 0 = same as the pooled share).}
 \label{fig:w2-types}
 \end{figure*}
 
@@ -61,9 +61,9 @@ The 875,087 records of 2020-2023 that have coordinates are kept (2,240 sit at 0,
 M1 is DBSCAN \cite{ester1996} on the 76,404 distinct coordinates, each weighted by its record count; a coordinate is a core point when at least a minimum number of records lie within the radius. Weighting by count gives the same core points as repeating every record, on 11 times fewer rows. M1 is run on a grid of six radii (25 to 300 m) and three minimum counts (50, 100 and 200 records), 18 settings in all.
 
 \subsubsection{Visualization of the model: hotspots and address stacks}
-\Figureref{fig:w2-dbscan} shows three radii at 100 records. \emph{Why this chart:} the same method on the same data, side by side, shows directly how much of the result is the parameter. At 50 m, DBSCAN finds 1,400 clusters, and 72\% of them are one to three coordinates. At 200 m it finds 540, and the largest holds 51.1\% of all records.
+\Figureref{fig:w2-dbscan} shows three radii at 100 records. \emph{Why this chart:} the same method on the same data, side by side, shows directly how much of the result is the parameter. At 50 m, DBSCAN finds 1,400 clusters, and 72\% of them are one to three coordinates. At 200 m it finds 540, and the largest holds 51.1\% of all located records.
 
-\Figureref{fig:w2-stacks} explains why. \emph{Why this chart:} a ranked curve on log axes shows how unevenly records sit on coordinates, and the bars name the largest stacks so the reader can see what one coordinate is. 1,054 coordinates hold 100 or more records each, together 23.0\% of all records. The largest is the coordinate of 800 N Alameda St (Union Station), shared by 1,443 records; the next six are shopping centres, each led by other theft. Addresses are recorded to the hundred-block, so one coordinate stands for a whole mall or station. These stacks are real places, not geocoding errors, but a distance-based method cannot tell a mall from a neighbourhood.
+\Figureref{fig:w2-stacks} explains why. \emph{Why this chart:} a ranked curve on log axes shows how unevenly records sit on coordinates, and the bars show the twelve largest stacks so the reader can see how much one coordinate holds. 1,054 coordinates hold 100 or more records each, together 23.0\% of all located records. The largest holds 1,443 records under two recorded address strings, and the twelfth still holds 732. Addresses are recorded to the hundred-block, so a shared coordinate can combine many addresses of a block or a large site. A distance-based method cannot tell such a stack from a neighbourhood.
 
 \subsubsection{Knowledge K1}
 \emph{In this data the radius decides what a hotspot is, and at every radius the hotspots rank places by volume again.} A small radius lists single addresses; a large one chains the dense centre into one cluster. Settings in between avoid both extremes (at 100 m, 26\% of clusters are one to three coordinates and the largest holds 2.8\% of records), but they do not escape volume: at all 18 settings, hotspot records per division, with each coordinate counted in its most common division, rank like all records per division (Spearman 0.65 to 1.00; 0.79 at 50 m and 0.88 at 100 m), so the hotspots redraw A1's volume map. Distance here measures how addresses are rounded, not how places relate.
@@ -107,12 +107,12 @@ K1 says that distance between coordinates is the wrong question and that volume 
 938 of 1,207 districts have at least 300 records and hold 96.3\% of all records; every kept district has at least one record in every family. Each is one row of ten clr values.
 
 \subsubsection{Model: PCA and k-means}
-M2 is a principal component analysis of the clr table, then k-means \cite{macqueen1967} for $k = 2$ to 8, scored by the silhouette \cite{rousseeuw1987}, with Ward clustering as a cross-check. PC1 explains 40.5\% of the variance and loads burglary ($+0.58$), theft from vehicle ($+0.36$) and other theft ($+0.27$) against aggravated assault, robbery and homicide ($-0.49$), simple assault ($-0.33$) and sex offences ($-0.27$): a violence-property axis. PC2 (17.9\%) separates other theft ($+0.75$) from identity theft ($-0.44$) and vehicle theft ($-0.41$). PC1 has a rank correlation of only $-0.20$ with district volume.
+M2 has two parts, both fitted to the full clr table: a principal component analysis, and k-means \cite{macqueen1967} for $k = 2$ to 8 (k-means does not use the PCA scores; PC1 only orders the type labels), scored by the silhouette \cite{rousseeuw1987}, with Ward clustering as a cross-check. PC1 explains 40.5\% of the variance and loads burglary ($+0.58$), theft from vehicle ($+0.36$) and other theft ($+0.27$) against aggravated assault, robbery and homicide ($-0.49$), simple assault ($-0.33$) and sex offences ($-0.27$): a violence-property axis. PC2 (17.9\%) separates other theft ($+0.75$) from identity theft ($-0.44$) and vehicle theft ($-0.41$). PC1 has a rank correlation of only $-0.20$ with district volume.
 
 The number of types is chosen by stability, not by eye (\Tableref{tab:w2-k}): k-means is refitted on 50 bootstrap resamples of the districts, and each refit's labels are compared with the full fit by the adjusted Rand index \cite{hennig2007}. $k = 3$ is the largest $k$ with mean stability of at least 0.8. The silhouette is 0.24 and at most 0.25 for any $k$, so the types are a gradient cut into three groups for the map, not sharp classes. The PCA biplot and a chart of the $k$ scores are in the app; \Tableref{tab:w2-k} gives the same numbers.
 
 \subsubsection{Visualization: the crime mix of districts}
-\Figureref{fig:w2-pcmaps} maps the two components. \emph{Why this chart:} the components are continuous, so a diverging scale centred on zero shows the gradient itself, before any clustering. Both maps are smooth although no model saw a coordinate: Moran's I \cite{moran1950} with six-nearest-neighbour weights is 0.73 for PC1 and 0.34 for PC2, against at most 0.06 in 499 random shuffles ($p = 0.002$).
+\Figureref{fig:w2-pcmaps} maps the two components. \emph{Why this chart:} the components are continuous, so a diverging scale centred on zero shows the gradient itself, before any clustering. Both maps are smooth although no model saw a coordinate: Moran's I \cite{moran1950} with six-nearest-neighbour weights is 0.73 for PC1 and 0.34 for PC2, against permutation maxima of 0.0602 for PC1 and 0.0563 for PC2 in 499 random shuffles ($p = 0.002$).
 
 \Figureref{fig:w2-types} maps the three types with their profiles. \emph{Why this chart:} a categorical map shows where each type lies, and the heatmap of each type's family shares against the city's shares (log2 ratio) names the types by their mix alone. Type 1 (407 districts) has more assault, robbery and vehicle theft and less other theft and burglary; type 2 (157) has more other theft and less identity and vehicle theft, and 24.7\% of its records are on business premises against 16.3\% over all 938 districts; type 3 (374) has more burglary and theft from vehicle and less assault. 67.7\% of a district's six nearest districts share its type, against 37.4\% when the types are shuffled (highest of 499 shuffles 39.9\%, $p = 0.002$), a join-count test \cite{cliff1981}. The types do not follow division borders: 18 of 21 divisions contain all three types (NMI with division 0.16). By bureau, type 1 makes up 82\% of South Bureau's districts, and type 3 63\% of West and 53\% of Valley.
 
