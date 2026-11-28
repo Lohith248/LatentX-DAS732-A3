@@ -10,7 +10,7 @@ import numpy as np
 import pandas as pd
 
 from shared import paths, style
-from shared.workflow_diagram import team_figure
+from shared.workflow_diagram import save as save_diagram, team_figure
 from workflows.w1_when import changepoint, data, figures, forecast, heaping, tables
 
 OUT = data.OUT
@@ -239,7 +239,7 @@ def main() -> None:
     last_day = raw[raw > 0].index.max()
     occ_ratio = np.log(occ["daily"]["actual"][:last_day] / occ["daily"]["expected_b"][:last_day])
     rep_ratio = np.log(rep["daily"]["ratio"][:last_day])
-    share = idtheft_share.set_index("month")["share"]
+    share = idtheft_share.set_index("month")["share"][CORE]  # fitted on 2020-2023 like every model
     cp = {"window_end": last_day,
           "occurrence_clock": changepoint_summary(changepoint.segment_series(occ_ratio)),
           "report_clock": changepoint_summary(changepoint.segment_series(rep_ratio)),
@@ -262,7 +262,7 @@ def main() -> None:
 def export_figures() -> None:
     """PNGs from the saved outputs, through the same figure functions the app uses."""
     written = figures.export_all(FIGURES, data)
-    style.save_png(team_figure(), paths.ROOT / "shared" / "figures" / "team_workflow.png", wide=True)
+    save_diagram(team_figure(), paths.ROOT / "shared" / "figures" / "team_workflow.png")
     print(f"Exported {len(written)} W1 figures and the team workflow diagram")
 
 

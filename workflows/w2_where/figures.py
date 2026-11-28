@@ -4,7 +4,6 @@ Maps are drawn from the district polygons in projected kilometres, with no web t
 app and the export work offline. Every function takes plain tables (from
 workflows/w2_where/data.py) and returns a plotly figure with no title.
 """
-import string
 
 import numpy as np
 import pandas as pd
@@ -12,9 +11,9 @@ import plotly.graph_objects as go
 from plotly.subplots import make_subplots
 
 from shared import style
-from shared.style import (ADJUSTED, DIVERGING, DIVERGING_SCALE, FAMILY_COLOURS, GRID, HIGHLIGHT, INK_SECONDARY,
+from shared.style import (ADJUSTED, DIVERGING, DIVERGING_SCALE, GRID, HIGHLIGHT, INK_SECONDARY,
                           MUTED, RAW, SEQUENTIAL, SHORT_FAMILY)
-from shared.workflow_diagram import workflow_figure
+from shared.workflow_diagram import save as save_diagram, workflow_figure
 from workflows.w2_where import hotspots
 
 W2_ITERATIONS = [
@@ -139,7 +138,7 @@ def fig_dbscan_three(stacks: pd.DataFrame, labels: dict, summaries: dict, polygo
 
 
 def fig_stacks(stacks: pd.DataFrame, top: list[dict]) -> go.Figure:
-    """Diagnostic. Left: records per coordinate, ranked. Right: the largest stacks by address."""
+    """Diagnostic. Left: records per coordinate, ranked. Right: the largest stacks, by rank and division."""
     fig = make_subplots(rows=1, cols=2, column_widths=[0.42, 0.58], horizontal_spacing=0.30)
     r = stacks["records"].to_numpy()
     rank = np.arange(1, len(r) + 1)
@@ -152,23 +151,18 @@ def fig_stacks(stacks: pd.DataFrame, top: list[dict]) -> go.Figure:
     fig.update_xaxes(type="log", dtick=1, title_text="Coordinate rank (log)", row=1, col=1)
     fig.update_yaxes(type="log", dtick=1, title_text="Records at the coordinate (log)", row=1, col=1)
 
-    top = pd.DataFrame(top).iloc[::-1]
-    names = [f"{row.place} ({string.capwords(row.top_location)})" if isinstance(row.place, str)
-             else string.capwords(row.top_location) for row in top.itertuples()]
-    seen = set()
-    for row, name in zip(top.itertuples(), names):
-        family = row.top_family
-        fig.add_trace(go.Bar(
-            x=[row.records], y=[name], orientation="h", name=SHORT_FAMILY.get(family, family),
-            marker={"color": FAMILY_COLOURS.get(family, MUTED)}, legendgroup=family,
-            showlegend=family not in seen,
-            hovertemplate=f"{name}<br>%{{x:,}} records, {row.addresses} addresses<br>"
-                          f"{family}: {row.top_family_share:.0%}<extra></extra>"), row=1, col=2)
-        seen.add(family)
+    # Stacks are named by rank and division only: nothing is shown below reporting-district level.
+    top = pd.DataFrame(top).reset_index(drop=True)
+    top["name"] = [f"Stack {i + 1} ({row.area_name})" for i, row in enumerate(top.itertuples())]
+    top = top.iloc[::-1]
+    fig.add_trace(go.Bar(
+        x=top["records"], y=top["name"], orientation="h", marker={"color": RAW}, showlegend=False,
+        text=[f"{a} address{'es' if a > 1 else ''}" for a in top["addresses"]], textposition="inside",
+        insidetextanchor="end", textfont={"color": "white", "size": 12},
+        hovertemplate="%{y}: %{x:,} records<extra></extra>"), row=1, col=2)
     fig.update_xaxes(title_text="Records, 2020-2023", row=1, col=2)
     fig.update_yaxes(tickfont={"size": 13}, showgrid=False, row=1, col=2)
-    fig.update_layout(height=520, barmode="stack", hovermode="closest",
-                      legend={"title": {"text": "Largest family at the stack: "}, "x": 0.42})
+    fig.update_layout(height=520, hovermode="closest")
     return fig
 
 
@@ -289,7 +283,7 @@ def describe_type(profile: pd.Series, n: int = 2) -> str:
 
 def fig_types(districts: pd.DataFrame, polygons: pd.DataFrame, profiles: pd.DataFrame) -> go.Figure:
     """V2. Map of district types (left) and each type's mix against the city mix (right)."""
-    fig = _map_grid(2, ["<b>District types</b>", "<b>Mix against the city</b> (log2 of share ratio)"],
+    fig = _map_grid(2, ["<b>District types</b>", "<b>Mix against all kept districts</b> (log2 of share ratio)"],
                     widths=[0.5, 0.5])
     fig.layout.annotations[1].update(y=1.06)
     poly = polygons.set_index("rd")
@@ -342,7 +336,8 @@ def pc_ends(loadings: pd.DataFrame, pc: str, n: int = 2) -> str:
     return f"blue: more {name(s.index[:n])}<br>orange: more {name(s.index[::-1][:n])}"
 
 
-def fig_workflow() -> go.Figure:
+def fig_workflow() -> str:
+    """The unrolled workflow as standalone TikZ (see shared/workflow_diagram.py)."""
     return workflow_figure(W2_ITERATIONS)
 
 
@@ -368,12 +363,12 @@ def export_all(out_dir, data) -> list:
                                            {pc: pc_ends(data.loadings(), pc) for pc in ["PC1", "PC2"]}), True),
         "w2_07_types": (fig_types(districts, polygons, profiles), True),
         "w2_08_k_selection": (fig_k_selection(data.k_selection(), i2["k"], i2["stability_threshold"]), False),
-        "w2_09_workflow": (fig_workflow(), True),
     }
     written = []
     for name, (fig, wide) in figures.items():
         path = out_dir / f"{name}.png"
         style.save_png(fig, path, wide=wide)
         written.append(path)
+    written.append(save_diagram(fig_workflow(), out_dir / "w2_09_workflow.png"))  # vector PDF beside it
     return written
 

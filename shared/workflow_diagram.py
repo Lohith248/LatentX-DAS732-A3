@@ -1,4 +1,4 @@
-"""Visual analytics workflow diagrams (Keim et al. 2008), drawn as on the board on 26 Nov 2026.
+"""Visual analytics workflow diagrams (Keim et al. 2008), drawn in TikZ as on the board on 26 Nov 2026.
 
 diamond: the four modules Data, Visualization, Model and Knowledge, with two-way edges, self-loops
 and a "Feedback loop" edge from Knowledge back to Data.
@@ -6,25 +6,22 @@ unrolled: one row per iteration, each a chain such as Data -> Visualization -> M
 Visualization -> Knowledge. A thick edge labelled "Feedback loop" runs from each row's Knowledge
 to the next row's (changed) Data, and the last row ends at Knowledge. Each member only supplies
 the words: a list of iterations, each a list of (kind, text) steps.
+
+workflow_figure() and team_figure() return standalone LaTeX. save() compiles it with pdflatex into a
+vector PDF (the report includes it, so the text is in the report's own font) and a 300 dpi PNG
+beside it (images/ folder and the app).
 """
 import math
-import textwrap
-
-import plotly.graph_objects as go
-from plotly.subplots import make_subplots
+import shutil
+import subprocess
+import tempfile
+from pathlib import Path
 
 from shared.style import ADJUSTED, HIGHLIGHT, INK, INK_SECONDARY, MODEL, MUTED, NAIVE
 
-KIND_STYLE = {  # fill, border, title
-    "data": ("#dfe3e8", INK_SECONDARY, "Data"),
-    "view": ("#cde2fb", ADJUSTED, "Visualization"),
-    "model": ("#c9eedf", MODEL, "Model"),
-    "knowledge": ("#fde0cf", NAIVE, "Knowledge"),
-}
-STEP, BOX_W, ROW = 3.0, 2.5, 2.7  # column pitch, box width, row pitch (data units)
-WRAP = 22                          # characters per line inside an unrolled box
-FONT = 17
-LINE_PX = 21                       # height of one text line in pixels
+KIND_STYLE = {"data": ("Data", "cdata"), "view": ("Visualization", "cview"),
+              "model": ("Model", "cmodel"), "knowledge": ("Knowledge", "cknow")}
+GAP = 1.25  # cm between two rows; the feedback loop runs in its middle
 
 TEAM_ITERATIONS = [
     [("data", "Frozen LAPD file, 2020-2023, typed once"),
@@ -38,153 +35,123 @@ TEAM_ITERATIONS = [
      ("knowledge", "What the records show once the artefact is removed")],
 ]
 
+COLOURS = [("cdata", INK_SECONDARY), ("cview", ADJUSTED), ("cmodel", MODEL), ("cknow", NAIVE),
+           ("accent", HIGHLIGHT), ("ink", INK), ("muted", MUTED)]
+PREAMBLE = r"""\documentclass[border=3pt]{standalone}
+\usepackage{mathptmx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,shapes.geometric}
+""" + "".join(rf"\definecolor{{{n}}}{{HTML}}{{{c[1:]}}}" + "\n" for n, c in COLOURS) + r"""\tikzset{
+  step/.style={draw=#1, fill=#1!10, line width=0.8pt, rounded corners=2.5pt, align=flush center,
+               inner sep=3pt, font=\footnotesize, text=ink},
+  module/.style={ellipse, draw=#1, fill=#1!10, line width=0.8pt, inner xsep=1pt, inner ysep=2.5pt,
+                 font=\small\bfseries, text=ink},
+  flow/.style={-{Stealth[length=2mm]}, line width=0.7pt, draw=muted},
+  feedback/.style={-{Stealth[length=3.2mm, width=2.6mm]}, line width=2pt, draw=accent},
+  looplabel/.style={fill=white, inner xsep=3pt, text=accent, font=\small\bfseries},
+  rowlabel/.style={font=\footnotesize\bfseries, text=cdata, inner sep=1pt},
+}
+\newsavebox{\stepbox}
+% \measure{length}{width}{text}: grow the length to the height of the text set in a box of that width.
+% Done before the picture: inside tikzpicture the font is \nullfont and every text measures as one line.
+\newcommand{\measure}[3]{\sbox{\stepbox}{\parbox{#2}{\centering\footnotesize #3}}%
+  \ifdim\dimexpr\ht\stepbox+\dp\stepbox\relax>#1\setlength{#1}{\dimexpr\ht\stepbox+\dp\stepbox\relax}\fi}
+\begin{document}
+\hyphenpenalty=10000\exhyphenpenalty=10000
+"""
+BEGIN = "\\begin{tikzpicture}\n"
+END = "\\end{tikzpicture}\n\\end{document}\n"
 
-def wrap(text: str, width: int = WRAP) -> str:
-    """Break a label into short lines so it stays inside its box."""
-    return "<br>".join(textwrap.wrap(text, width, break_long_words=False)) or text
+
+def _tex(text: str) -> str:
+    return text.replace("%", r"\%").replace("&", r"\&")
 
 
-def _refs(col: int) -> dict:
-    x, y = ("x", "y") if col == 1 else (f"x{col}", f"y{col}")
-    return {"xref": x, "yref": y, "axref": x, "ayref": y}
+def _title(kind: str, i: int, first: bool) -> str:
+    title = KIND_STYLE[kind][0]
+    if kind in ("knowledge", "model"):
+        return f"{title} {'K' if kind == 'knowledge' else 'M'}{i + 1}"
+    return "Changed data" if kind == "data" and i > 0 and first else title
 
 
-def _arrow(fig, x0, y0, x1, y1, col, color=MUTED, width=1.8, head=2):
-    fig.add_annotation(x=x1, y=y1, ax=x0, ay=y0, showarrow=True, arrowhead=head, arrowsize=1.1,
-                       arrowwidth=width, arrowcolor=color, text="", **_refs(col))
-
-
-def _line(fig, points, col, color, width):
-    path = "M " + " L ".join(f"{x},{y}" for x, y in points)
-    r = _refs(col)
-    fig.add_shape(type="path", path=path, xref=r["xref"], yref=r["yref"], line={"color": color, "width": width})
-
-
-def _draw_unrolled(fig, iterations, col, px_per_unit, width=WRAP):
-    """One row per iteration, in the axes of subplot column col."""
-    r = _refs(col)
-    line_h = LINE_PX / px_per_unit
-    boxes = []  # per row: list of (x, y, half height)
+def unrolled(iterations: list, width_cm: float = 2.9, pitch_cm: float = 3.55, x0: float = 0.0,
+             top: float = 0.0) -> tuple[str, str]:
+    """(measurements for before the picture, TikZ body): one row per iteration, and the Feedback loop
+    from each Knowledge to the next Data. Every box in a row gets the height of the row's tallest text."""
+    pre, out = [], []
     for i, steps in enumerate(iterations):
-        y = -i * ROW
-        row = []
-        for j, (kind, text) in enumerate(steps):
-            x = j * STEP
-            fill, border, title = KIND_STYLE[kind]
-            if kind in ("knowledge", "model"):
-                title = f"{title} {'K' if kind == 'knowledge' else 'M'}{i + 1}"
-            elif kind == "data" and i > 0:
-                title = "Changed data"
-            label = f"<b>{title}</b><br>{wrap(text, width)}"
-            half = ((label.count("<br>") + 1) * line_h + 0.22) / 2
-            fig.add_shape(type="rect", x0=x - BOX_W / 2, x1=x + BOX_W / 2, y0=y - half, y1=y + half,
-                          xref=r["xref"], yref=r["yref"], fillcolor=fill, line={"color": border, "width": 2})
-            fig.add_annotation(x=x, y=y, text=label, showarrow=False, xref=r["xref"], yref=r["yref"],
-                               font={"size": FONT, "color": INK})
-            row.append((x, y, half))
-        for (xa, ya, _), (xb, yb, _) in zip(row, row[1:]):
-            _arrow(fig, xa + BOX_W / 2, ya, xb - BOX_W / 2, yb, col)
-        fig.add_annotation(x=0.15, y=y + 0.95, text=f"<b>Iteration {i + 1}</b>",
-                           showarrow=False, xanchor="left", xref=r["xref"], yref=r["yref"],
-                           font={"size": FONT + 1, "color": INK_SECONDARY})
-        boxes.append(row)
-    for upper, lower in zip(boxes, boxes[1:]):  # Knowledge -> changed Data, as an elbow
-        (kx, ky, kh), (dx, dy, dh) = upper[-1], lower[0]
-        mid = ky - ROW / 2 + 0.05
-        _line(fig, [(kx, ky - kh), (kx, mid), (dx, mid), (dx, mid - 0.05)], col, HIGHLIGHT, 5)
-        _arrow(fig, dx, mid - 0.05, dx, dy + dh, col, HIGHLIGHT, 5, head=2)
-        fig.add_annotation(x=(kx + dx) / 2, y=mid, text="<b>Feedback loop</b>", showarrow=False,
-                           xref=r["xref"], yref=r["yref"], bgcolor="white",
-                           font={"size": FONT + 3, "color": HIGHLIGHT})
+        h = "\\rowh" + "ABCDEFGH"[i]
+        texts = [rf"{{\small\bfseries {_title(kind, i, j == 0)}}}\\ {_tex(text)}" for j, (kind, text) in enumerate(steps)]
+        pre.append(rf"\newlength{{{h}}}" + "".join(rf"\measure{{{h}}}{{{width_cm}cm}}{{{t}}}" for t in texts))
+        out.append(rf"\coordinate (row{i}) at (0,{top});" if i == 0 else
+                   rf"\coordinate (row{i}) at ($(r{i - 1}n0.south)+(0,-{GAP})$);")
+        for j, ((kind, _), text) in enumerate(zip(steps, texts)):
+            out.append(rf"\node[step={KIND_STYLE[kind][1]}, text width={width_cm}cm, minimum height={h}+6pt, "
+                       rf"anchor=north] (r{i}n{j}) at ({x0 + j * pitch_cm:.2f},0 |- row{i}) {{{text}}};")
+            if j:
+                out.append(rf"\draw[flow] (r{i}n{j - 1}.east) -- (r{i}n{j}.west);")
+        out.append(rf"\node[rowlabel, anchor=south west] at ($(r{i}n0.north west)+(0,0.08)$) {{Iteration {i + 1}}};"
+                   if i == 0 else
+                   rf"\node[rowlabel, anchor=south west] at ($(r{i}n0.north)+(0.22,0.08)$) {{Iteration {i + 1}}};")
+        if i:
+            k = f"r{i - 1}n{len(iterations[i - 1]) - 1}"
+            out.append(rf"\draw[feedback] ({k}.south) -- ++(0,-{GAP / 2:.3f}) -| (r{i}n0.north) "
+                       rf"node[looplabel, pos=0.25] {{Feedback loop}};")
+    return "\n".join(pre) + "\n", "\n".join(out) + "\n"
 
 
-def workflow_figure(iterations: list) -> go.Figure:
-    """The unrolled workflow of one member: a list of iterations of (kind, text) steps."""
-    height, margin = 560, 10
-    fig = make_subplots(rows=1, cols=1)
-    (x0, x1), (y0, y1) = _extent(iterations)
-    px_per_unit = (height - 2 * margin) / (y1 - y0)
-    _draw_unrolled(fig, iterations, 1, px_per_unit)
-    _finish(fig, height, margin, [((x0, x1), (y0, y1))])
-    return fig
+def workflow_figure(iterations: list) -> str:
+    """The unrolled workflow of one member, as standalone LaTeX."""
+    pre, body = unrolled(iterations)
+    return PREAMBLE + pre + BEGIN + body + END
 
 
-def _extent(iterations):
-    n_cols = max(len(s) for s in iterations)
-    return (-BOX_W / 2 - 0.1, (n_cols - 1) * STEP + BOX_W / 2 + 0.1), (-(len(iterations) - 1) * ROW - 1.0, 1.3)
-
-
-def _finish(fig, height, margin, ranges):
-    for k, ((x0, x1), (y0, y1)) in enumerate(ranges, start=1):
-        fig.update_xaxes(visible=False, range=[x0, x1], row=1, col=k)
-        fig.update_yaxes(visible=False, range=[y0, y1], showgrid=False, row=1, col=k)
-    fig.update_layout(height=height, margin={"l": margin, "r": margin, "t": margin, "b": margin},
-                      hovermode=False, showlegend=False)
-
-
-# The diamond: ellipse centres and semi-axes, laid out as on the board.
-DIAMOND = {"Data": (0.0, 0.0), "Visualization": (2.5, 1.45), "Model": (2.5, -1.45), "Knowledge": (5.0, 0.0)}
-ELL_A, ELL_B = 0.98, 0.38
+# The diamond: ellipse centres (cm) as on the board; Visualization-Model is Keim et al.'s extra edge.
+DIAMOND = {"Data": (0.0, 0.0, "cdata"), "Visualization": (2.55, 1.55, "cview"),
+           "Model": (2.55, -1.55, "cmodel"), "Knowledge": (5.1, 0.0, "cknow")}
 DIAMOND_EDGES = [("Data", "Visualization"), ("Data", "Model"), ("Visualization", "Knowledge"),
                  ("Model", "Knowledge"), ("Visualization", "Model")]
-SELF_LOOP_ANGLE = {"Data": 135, "Visualization": 90, "Model": 270, "Knowledge": 45}  # degrees
+SELF_LOOP = {"Data": 135, "Visualization": 90, "Model": 270, "Knowledge": 45}  # degrees
 
 
-def _on_ellipse(node, dx, dy):
-    """Point on the node's ellipse in direction (dx, dy)."""
-    cx, cy = DIAMOND[node]
-    t = 1 / math.sqrt((dx / ELL_A) ** 2 + (dy / ELL_B) ** 2)
-    return cx + t * dx, cy + t * dy
-
-
-def _draw_diamond(fig, col):
-    r = _refs(col)
-    fills = {"Data": "data", "Visualization": "view", "Model": "model", "Knowledge": "knowledge"}
+def diamond() -> str:
+    out = []
+    for name, (x, y, colour) in DIAMOND.items():
+        out.append(rf"\node[module={colour}] ({name[:3]}) at ({x},{y}) {{{name}}};")
     for a, b in DIAMOND_EDGES:  # two parallel arrows, one each way
-        (ax_, ay_), (bx, by) = DIAMOND[a], DIAMOND[b]
-        dx, dy = bx - ax_, by - ay_
-        n = math.hypot(dx, dy)
-        ox, oy = -dy / n * 0.09, dx / n * 0.09
-        sx, sy = _on_ellipse(a, dx, dy)
-        ex, ey = _on_ellipse(b, -dx, -dy)
-        _arrow(fig, sx + ox, sy + oy, ex + ox, ey + oy, col)
-        _arrow(fig, ex - ox, ey - oy, sx - ox, sy - oy, col)
-    for node, deg in SELF_LOOP_ANGLE.items():  # small loop outside each module
-        th, d = math.radians(deg), math.radians(28)
-        cx, cy = DIAMOND[node]
-        p1 = _on_ellipse(node, math.cos(th - d), math.sin(th - d))
-        p2 = _on_ellipse(node, math.cos(th + d), math.sin(th + d))
-        c1 = (cx + 1.9 * (p1[0] - cx), cy + 2.6 * (p1[1] - cy))
-        c2 = (cx + 1.9 * (p2[0] - cx), cy + 2.6 * (p2[1] - cy))
-        fig.add_shape(type="path", path=f"M {p1[0]},{p1[1]} C {c1[0]},{c1[1]} {c2[0]},{c2[1]} {p2[0]},{p2[1]}",
-                      xref=r["xref"], yref=r["yref"], line={"color": MUTED, "width": 1.6})
-        _arrow(fig, p2[0] + 0.12 * (c2[0] - p2[0]), p2[1] + 0.12 * (c2[1] - p2[1]), p2[0], p2[1], col)
-    for node, (x, y) in DIAMOND.items():
-        fill, border, _ = KIND_STYLE[fills[node]]
-        fig.add_shape(type="circle", x0=x - ELL_A, x1=x + ELL_A, y0=y - ELL_B, y1=y + ELL_B,
-                      xref=r["xref"], yref=r["yref"], fillcolor=fill, line={"color": border, "width": 2})
-        fig.add_annotation(x=x, y=y, text=f"<b>{node}</b>", showarrow=False, xref=r["xref"], yref=r["yref"],
-                           font={"size": FONT + 1, "color": INK})
-    (kx, ky), (dx, dy) = DIAMOND["Knowledge"], DIAMOND["Data"]
-    low = -2.45
-    _line(fig, [(kx, ky - ELL_B), (kx, low), (dx, low), (dx, low + 0.05)], col, HIGHLIGHT, 5)
-    _arrow(fig, dx, low + 0.05, dx, dy - ELL_B, col, HIGHLIGHT, 5)
-    fig.add_annotation(x=(kx + dx) / 2, y=low, text="<b>Feedback loop</b>", showarrow=False, yshift=-16,
-                       xref=r["xref"], yref=r["yref"], font={"size": FONT + 3, "color": HIGHLIGHT})
-    return (-1.3, 6.3), (-2.95, 2.35)
+        (ax, ay, _), (bx, by, _) = DIAMOND[a], DIAMOND[b]
+        n = math.hypot(bx - ax, by - ay)
+        ox, oy = -(by - ay) / n * 0.09, (bx - ax) / n * 0.09
+        out.append(rf"\draw[flow, transform canvas={{shift={{({ox:.3f},{oy:.3f})}}}}] ({a[:3]}) -- ({b[:3]});")
+        out.append(rf"\draw[flow, transform canvas={{shift={{({-ox:.3f},{-oy:.3f})}}}}] ({b[:3]}) -- ({a[:3]});")
+    for name, d in SELF_LOOP.items():
+        out.append(rf"\draw[flow] ({name[:3]}.{d + 22}) .. controls +({d + 35}:0.75) and +({d - 35}:0.75) "
+                   rf".. ({name[:3]}.{d - 22});")
+    out.append(r"\draw[feedback] (Kno.south) -- ++(0,-2.55) -| (Dat.south) "
+               r"node[looplabel, pos=0.25] {Feedback loop};")
+    return "\n".join(out) + "\n"
 
 
-def team_figure() -> go.Figure:
+def team_figure() -> str:
     """Left: the diamond as drawn on the board. Right: the same loop unrolled, as every workflow fills it in."""
-    height, margin = 600, 10
-    fig = make_subplots(rows=1, cols=2, column_widths=[0.33, 0.67], horizontal_spacing=0.03,
-                        subplot_titles=["<b>The diamond</b>", "<b>Unrolled</b>"])
-    dx, dy = _draw_diamond(fig, 1)
-    (x0, x1), (y0, y1) = _extent(TEAM_ITERATIONS)
-    px_per_unit = (height - 2 * margin - 40) / (y1 - y0)
-    _draw_unrolled(fig, TEAM_ITERATIONS, 2, px_per_unit, width=16)
-    _finish(fig, height, margin, [(dx, dy), ((x0, x1), (y0, y1))])
-    fig.update_layout(margin={"t": 45})
-    for a in fig.layout.annotations[:2]:
-        a.font = {"size": FONT + 4, "color": INK_SECONDARY}
-    return fig
+    pre, flow = unrolled(TEAM_ITERATIONS, width_cm=2.15, pitch_cm=2.6, x0=7.6, top=1.75)
+    body = (diamond()
+            + r"\node[font=\small\bfseries, text=cdata] at (2.55,2.75) {The diamond};" + "\n" + flow
+            + r"\node[font=\small\bfseries, text=cdata] at (12.8,2.75) {Unrolled};" + "\n")
+    return PREAMBLE + pre + BEGIN + body + END
+
+
+def save(tex: str, png: Path) -> Path:
+    """Compile to png.with_suffix('.pdf') and a 300 dpi PNG at png. Needs pdflatex and pdftoppm."""
+    png = Path(png)
+    with tempfile.TemporaryDirectory() as tmp:
+        src = Path(tmp) / "diagram.tex"
+        src.write_text(tex, encoding="utf-8")
+        run = subprocess.run(["pdflatex", "-interaction=nonstopmode", "-halt-on-error", src.name],
+                             cwd=tmp, capture_output=True, text=True)
+        if run.returncode:
+            raise RuntimeError(f"pdflatex failed for {png.name}:\n{run.stdout[-2000:]}")
+        shutil.copyfile(Path(tmp) / "diagram.pdf", png.with_suffix(".pdf"))
+    subprocess.run(["pdftoppm", "-r", "300", "-png", "-singlefile", str(png.with_suffix(".pdf")),
+                    str(png.with_suffix(""))], check=True)
+    return png

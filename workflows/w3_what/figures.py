@@ -3,6 +3,8 @@
 Every function takes plain tables (from workflows/w3_what/data.py) and returns a plotly figure
 with no title; the report caption or the app heading names it.
 """
+import textwrap
+
 import numpy as np
 import pandas as pd
 import plotly.graph_objects as go
@@ -12,7 +14,7 @@ from scipy.cluster.hierarchy import leaves_list, linkage
 from shared import style
 from shared.style import (ADJUSTED, DIVERGING_SCALE, HIGHLIGHT, INK_SECONDARY, MODEL, MUTED, NAIVE, RAW,
                           SEQUENTIAL, SHORT_FAMILY)
-from shared.workflow_diagram import workflow_figure
+from shared.workflow_diagram import save as save_diagram, workflow_figure
 
 W3_ITERATIONS = [
     [("data", "877,327 records of 2020-2023; MO codes as binary baskets; train 2020-2022, test 2023"),
@@ -30,6 +32,11 @@ SET_LABELS = {"majority": "Majority class", "flags": "Three blank flags only",
               "context_no_victim_weapon": "Context without victim and weapon",
               "context": "Context (time, place, victim, weapon, delay)", "mo": "MO codes only",
               "context_mo": "Context and MO codes"}
+
+
+def _short(text: str, width: int) -> str:
+    """Cut a code label at a word boundary, never mid-word."""
+    return textwrap.shorten(text, width, placeholder="...")
 
 
 def short(family: str) -> str:
@@ -57,7 +64,7 @@ def _confusion_trace(confusion, families, showscale=True, colorbar_x=None):
     z = np.asarray(confusion)
     names = [short(f) for f in families]
     return go.Heatmap(z=z, x=names, y=names, colorscale=SEQUENTIAL, zmin=0, zmax=1, showscale=showscale,
-                      text=(z * 100).round().astype(int), texttemplate="%{text}", textfont={"size": 12},
+                      text=(z * 100).round().astype(int), texttemplate="%{text}", textfont={"size": 16},
                       colorbar={"title": {"text": "Share of true family", "font": {"size": 14}, "side": "right"},
                                 "tickformat": ".0%", "thickness": 12, **({"x": colorbar_x} if colorbar_x else {})},
                       hovertemplate="true %{y}<br>predicted %{x}: %{z:.1%}<extra></extra>")
@@ -78,13 +85,13 @@ def fig_confusion_pair(left: dict, right: dict, families: list[str], titles: lis
     fig.add_trace(_confusion_trace(left["confusion"], families, showscale=False), row=1, col=1)
     fig.add_trace(_confusion_trace(right["confusion"], families), row=1, col=2)
     for col in (1, 2):
-        fig.update_xaxes(title_text="Predicted family", title_font={"size": 15}, tickangle=-40, tickfont={"size": 12},
+        fig.update_xaxes(title_text="Predicted family", title_font={"size": 15}, tickangle=-40, tickfont={"size": 15},
                          row=1, col=col)
-        fig.update_yaxes(autorange="reversed", showgrid=False, tickfont={"size": 12}, row=1, col=col)
+        fig.update_yaxes(autorange="reversed", showgrid=False, tickfont={"size": 15}, row=1, col=col)
     fig.update_yaxes(title_text="True family", title_font={"size": 15}, row=1, col=1)
     for ann in fig.layout.annotations:
         ann.font = {"size": 16, "color": INK_SECONDARY}
-    fig.update_layout(height=600, hovermode="closest", margin={"t": 80})
+    fig.update_layout(height=680, hovermode="closest", margin={"t": 80})
     return fig
 
 
@@ -125,7 +132,7 @@ def fig_purity(stats: pd.DataFrame, removed: dict, purity: float, frequency: flo
     fig.add_vline(x=frequency, line={"color": NAIVE, "width": 1, "dash": "dot"})
     top = s[s["kind"] == "definitional"].nlargest(n_labels, "records").sort_values("frequency")
     for i, row in enumerate(top.itertuples()):
-        fig.add_annotation(x=np.log10(row.frequency), y=row.purity, text=f"{row.code} {names.get(row.code, '')}"[:40],
+        fig.add_annotation(x=np.log10(row.frequency), y=row.purity, text=_short(f"{row.code} {names.get(row.code, '')}", 40),
                            showarrow=True, arrowhead=0, arrowcolor=INK_SECONDARY, ax=-90, ay=-22 - 26 * i,
                            font={"size": 12, "color": INK_SECONDARY}, bgcolor="rgba(255,255,255,0.85)")
     for row in s[s["kind"] == "generic"].itertuples():
@@ -168,7 +175,7 @@ def fig_lift(lift: pd.DataFrame, names: pd.Series, records: pd.Series, top: int 
     keep = records.loc[lift.index].nlargest(top).index
     log_lift = np.log2(lift.loc[keep].clip(lower=1 / 16))
     log_lift = log_lift.loc[lift_order(log_lift)]
-    labels = [f"{c} {names.get(c, '(not in lookup)')}"[:44] for c in log_lift.index]
+    labels = [_short(f"{c} {names.get(c, '(not in lookup)')}", 46) for c in log_lift.index]
     fig = go.Figure(go.Heatmap(z=log_lift.to_numpy(), x=[short(f) for f in log_lift.columns], y=labels,
                                colorscale=DIVERGING_SCALE, zmid=0, zmin=-3, zmax=3,
                                colorbar={"title": {"text": "Lift (log scale)", "font": {"size": 14}, "side": "right"}, "thickness": 12,
@@ -177,8 +184,8 @@ def fig_lift(lift: pd.DataFrame, names: pd.Series, records: pd.Series, top: int 
                                hovertemplate="%{y}<br>%{x}: lift %{customdata:.2f}<extra></extra>",
                                customdata=lift.loc[log_lift.index].to_numpy()))
     fig.update_xaxes(side="top", tickangle=-35, tickfont={"size": 13})
-    fig.update_yaxes(autorange="reversed", showgrid=False, tickfont={"size": 12})
-    fig.update_layout(height=max(500, 22 * len(labels) + 160), hovermode="closest", margin={"t": 140})
+    fig.update_yaxes(autorange="reversed", showgrid=False, tickfont={"size": 15})
+    fig.update_layout(height=max(500, 27 * len(labels) + 160), hovermode="closest", margin={"t": 140})
     return fig
 
 
@@ -191,7 +198,7 @@ def fig_rules(before: pd.DataFrame, after: pd.DataFrame, summaries: dict) -> go.
     fig = make_subplots(rows=1, cols=2, subplot_titles=titles, shared_yaxes=True, horizontal_spacing=0.05)
     for col, rules in enumerate([before, after], start=1):
         to_family = rules["consequents"].str.startswith("family=")
-        for mask, colour, name in [(~to_family, MUTED, "Code to code"), (to_family, HIGHLIGHT, "Codes to a family")]:
+        for mask, colour, name in [(~to_family, MUTED, "Other rules"), (to_family, HIGHLIGHT, "Codes imply one family")]:
             d = rules[mask]
             fig.add_trace(go.Scatter(
                 x=d["support"], y=d["confidence"], mode="markers", name=name, legendgroup=name, showlegend=col == 1,
@@ -210,17 +217,19 @@ def fig_rules(before: pd.DataFrame, after: pd.DataFrame, summaries: dict) -> go.
 def fig_idtheft(signature: pd.DataFrame, names: pd.Series, window: str, top: int = 10) -> go.Figure:
     """Link to W1: MO codes on prompt identity-theft reports dated on days 1-3 against days 4-28."""
     d = signature.head(top).iloc[::-1]
-    labels = [f"{c} {names.get(c, '(not in lookup)')}"[:34] for c in d["code"]]
+    labels = [_short(f"{c} {names.get(c, '(not in lookup)')}", 38) for c in d["code"]]
     fig = go.Figure()
     fig.add_trace(go.Bar(y=labels, x=d["share_days_4_28"], orientation="h", name="Dated days 4-28", marker_color=RAW))
     fig.add_trace(go.Bar(y=labels, x=d["share_days_1_3"], orientation="h", name="Dated days 1-3", marker_color=MODEL))
     fig.update_xaxes(title_text=f"Share of prompt identity-theft records<br>with the code, {window}", tickformat=".0%")
-    fig.update_yaxes(showgrid=False, tickfont={"size": 13})
-    fig.update_layout(barmode="group", height=600, hovermode="closest", legend={"traceorder": "reversed"})
+    fig.update_yaxes(showgrid=False, tickfont={"size": 17})
+    fig.update_xaxes(tickfont={"size": 16}, title_font={"size": 17})
+    fig.update_layout(barmode="group", height=640, font={"size": 16}, hovermode="closest", legend={"traceorder": "reversed"})
     return fig
 
 
-def fig_workflow() -> go.Figure:
+def fig_workflow() -> str:
+    """The unrolled workflow as standalone TikZ (see shared/workflow_diagram.py)."""
     return workflow_figure(W3_ITERATIONS)
 
 
@@ -242,17 +251,17 @@ def export_all(out_dir, data) -> list:
         "w3_04_purity": (fig_purity(stats, removed, c["purity"], c["frequency"], names), True),
         "w3_05_importance": (fig_importance(data.importance()), False),
         "w3_06_confusion_before_after": (fig_confusion_pair(
-            m2["context_mo"], m2["cleaned_mo"], m2["families"],
-            [f"Context and all MO codes: macro F1 {m2['context_mo']['macro_f1']:.2f}",
+            m2["mo_all"], m2["cleaned_mo"], m2["families"],
+            [f"All 215 MO codes: macro F1 {m2['mo_all']['macro_f1']:.2f}",
              f"Cleaned MO codes only: macro F1 {m2['cleaned_mo']['macro_f1']:.2f}"]), True),
         "w3_07_lift": (fig_lift(kept_lift, names, counts.sum(axis=1)), True),
         "w3_08_rules": (fig_rules(data.rules_before(), data.rules(), r["rules"]), True),
         "w3_09_idtheft_signature": (fig_idtheft(data.idtheft_signature(), names, r["idtheft"]["window_label"]), False),
-        "w3_10_workflow": (fig_workflow(), True),
     }
     written = []
     for name, (fig, wide) in figures.items():
         path = out_dir / f"{name}.png"
         style.save_png(fig, path, wide=wide)
         written.append(path)
+    written.append(save_diagram(fig_workflow(), out_dir / "w3_10_workflow.png"))  # vector PDF beside it
     return written
