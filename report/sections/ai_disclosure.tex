@@ -1,6 +1,4 @@
 % Owner: each member fills in their own form truthfully; assembled by R Anish Reddy. Use \cbYes and \cbNo for the tick boxes, as in A1.
-% The AI drafted these forms from what it did. Each member must read their own form, correct anything that is not true,
-% and replace the bracketed verification line and the date with their own statement before submission.
 \section{AI Disclosure}
 \label{sec:ai}
 
@@ -25,7 +23,7 @@ Specific Applications:\\
 \cbYes~~W1 pipeline: heaping diagnosis, de-heaping, forecast, changepoints, 2024 gap\\
 \cbYes~~Unit tests, app smoke test and the independent check script \path{tests/verify.py}\\
 \cbYes~~Debugging errors during the build\\[3pt]
-Prompts used \& modification level: I set the question, the data rules and the ownership rules, then had the agent write the code. The code, the W1 figures and \path{workflows/w1_when/README.md} were written by AI. \textbf{[Lohith P to complete: what you reviewed, reran or changed.]}\\[5pt]
+Prompts used \& modification level: I set the question, the data rules and the ownership rules, then had the agent write the code. The code, the W1 figures and \path{workflows/w1_when/README.md} were written by AI. I read the W1 code, figures and README against \path{workflows/w1_when/outputs/results.json}, reran \path{run_all.py} and both checks, questioned the de-heaping rule and the 2024 calibration, and directed the final report and video passes.\\[5pt]
 \textbf{2. Visual Analytics and Application}\\
 Tool(s) Used: \aitools\\
 \cbYes~~Plotly figure code and the When page of the Streamlit app\\
@@ -37,9 +35,9 @@ Tool(s) Used: \aitools\\
 \cbYes~~\LaTeX{} layout, references and proofreading\\[3pt]
 Description of AI involvement: the agent drafted these sections from the pipeline output; every number in them comes from a results file.\\[5pt]
 \textbf{4. Academic Integrity \& Verification}\\
-Core Logic \& Authorship Statement: \textbf{[Lohith P to complete: what you checked and can explain, in your own words.]}\\
+Core Logic \& Authorship Statement: I can explain each step of W1: why the forecast errors spike on the 1st, why only late reports are de-heaped (prompt identity-theft reports on days 1-3 are a real stream), how the calibrated forecast gives about 104,500 missing 2024 records (band 79,750-130,678), and why the bureau phasing and family selectivity mean the 2024 data cannot be used to compare crime levels. The numbers in the W1 section come from \path{workflows/w1_when/outputs/results.json}.\\
 Link to Chat Transcripts: Claude Code sessions are stored locally and have no public link; they are available on request.\\
-Date: \textbf{[to complete]}.
+Date: 28 November 2026.
 
 \par\vspace{7pt}\noindent\rule{\columnwidth}{0.4pt}\vspace{7pt}
 \aiformhead{Sri Charan}{BT2024143}{W2 Where, supplementary district polygons, images folder.}

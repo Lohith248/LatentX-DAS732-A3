@@ -9,7 +9,7 @@ import time
 import numpy as np
 import pandas as pd
 
-from shared import paths, style
+from shared import paths, style  # noqa: F401  (style sets the plot template on import)
 from shared.workflow_diagram import save as save_diagram, team_figure
 from workflows.w1_when import changepoint, data, figures, forecast, heaping, tables
 

@@ -1,58 +1,71 @@
-# How we record the final video
+# How to record your part
 
-Limit 5:00. Planned 4:38 at 150 words a minute, 4:54 if read at 140. Lines and times are in [SCRIPT.md](SCRIPT.md) (also each slide's speaker notes); the app clicks are in [DEMO.md](DEMO.md).
+The whole video must be **under 5 minutes**. Each of us records our own slides and a 20-second app demo; Lohith joins the three parts. Each person opens with their name ("Hi, I'm ...") on their first slide, which shows their name at the top left.
 
-| Member | Slides | Time | Builds (`[click]`) |
-|---|---|---|---|
-| Lohith P | 1-7 (demo on 7) | 0:00-1:44 | slide 2: 3 clicks; 4: 2; 5: 2 |
-| Sri Charan | 8-12 (demo on 12) | 1:44-2:58 | 10: 2; 11: 2 |
-| R Anish Reddy | 13-19 (demo on 17) | 2:58-4:35 | 15: 2; 16: 1 |
+| Who | Slides | Demo on | Time | Your limit |
+|---|---|---|---|---|
+| Lohith | 1-6 | slide 6 | 0:00-1:52 | 2:00 |
+| Sri Charan | 7-10 | slide 10 | 1:52-3:05 | 1:18 |
+| Anish | 11-16 | slide 14 | 3:05-4:40 | 1:40 |
 
-## Setup (all three)
+You need: a Windows laptop with PowerPoint, a headset or earphone mic, a quiet room, and Chrome.
 
-- Windows laptop with desktop PowerPoint. The deck uses Segoe UI (on every Windows laptop); PowerPoint would not embed fonts on the build machine, so record on Windows.
-- External or headset mic, quiet room, the same mic for slides and demo. One take per member; you may restart any single slide.
-- Lohith keeps the master `LatentX_A3_video_final.pptx`; each member works on a copy and records only their slides.
+## 1. Practise once (5 minutes)
 
-## Step 1: your demo clip (before the slides)
+Read your lines from `SCRIPT.md` aloud with a phone stopwatch. They are the same as the speaker notes in the deck. Say them like you are explaining to a friend, not reading: look at the camera, not the notes, for the number you are stressing. **Bold** is the word to stress, `/` is a short pause, and `[click]` means press the right arrow.
 
-1. Prepare the app as in DEMO.md (80% zoom, F11, every page warmed once, your heading at the top).
-2. Clipchamp (comes with Windows) > Record > **Screen and camera**. Put the camera **bottom right, about 360x270 px** (the corner right of x 1440 and below y 760 on a 1920x1080 frame, kept empty in the app layout and on every slide).
-3. Say the DEMO.md lines while clicking. Trim to the slot: 19 s (W1), 19 s (W2), 18 s (W3); up to 2 s over is fine. Export **1080p** as `demo_w1.mp4`, `demo_w2.mp4`, `demo_w3.mp4`.
+If you are over your limit, skip these lines (the slide already shows them):
 
-## Step 2: record your slides
+- Lohith: "and from June simple assault almost vanishes" (slide 5); "Prompt identity theft on days one to three is real, so we keep it" (slide 4)
+- Sri Charan: "so reports stack on single points" (slide 7); "even though no model knew where a district is" (slide 9)
+- Anish: "Too good." (slide 11); "the naming codes were doing that work" (slide 13)
 
-1. Select your first slide. Slide Show > **Record** > From Current Slide.
-2. Camera on, **bottom right, about 360x270 px**; same size and place for all three. Mic on. The notes pane shows your lines, with the stressed word in `**bold**` and ` / ` for pauses.
-3. Speak at the script pace; press the right arrow at each `[click]`.
-4. On your demo slide (a full-screen cue card) say the demo lines too: if the clip later fails, the card is the fallback.
-5. Stop after your last slide; play back; re-record any slide that ran long (Record > Clear > Clear Recording on Current Slide).
-6. File > Export > Create a Video > **Full HD (1080p)**, Use Recorded Timings and Narrations. Save as `part_w1.mp4`, `part_w2.mp4`, `part_w3.mp4`.
+Never rush the numbers. Say every number exactly as written.
 
-## Step 3: join in Clipchamp
+## 2. Record your app demo (20 seconds)
 
-1. New video, 16:9. Drag in `part_w1`, `part_w2`, `part_w3` in order.
-2. At each demo slide, place your demo clip on the track above the card, starting where you begin the demo lines; mute the slide audio under it if both have voice.
-3. Export **1080p MP4** as `LatentX_DAS732_A3_video.mp4`.
+1. Start the app (see "Run the app" below). Open it in Chrome at `http://localhost:8501`.
+2. Zoom to **80%** (Ctrl and minus, twice) and press **F11** for full screen.
+3. Open your page once so it loads, press **F5**, then scroll until your heading is at the top:
+   - Lohith, When page: **Feedback loop: de-heap the recalled dates**
+   - Sri Charan, Where page: **Feedback loop: change the unit, compare mix instead of volume**
+   - Anish, What page: **Feedback loop: remove the paperwork signal**
+4. Open **Clipchamp** (built into Windows) > Record > **Screen and camera**. Put your camera **small, in the bottom-right corner**.
+5. Do the clicks and say the lines from `DEMO.md`. Check that the numbers on screen match the table there.
+6. Trim to about 20 seconds and export at **1080p**.
 
-## Step 4: check before submitting
+## 3. Record your slides
 
-1. Length under 5:00 (aim 4:35-4:45). If long, re-record only the slide that ran over.
-2. Play it at about 640x360: every number spoken must be readable on screen, and the camera never covers a label (`rendered/webcam_check/`).
-3. One sound level; no gap over 2 s between parts.
-4. Watch it end to end together: every slide readable at a small size, the camera never covers a number, and each of you can explain every number you said.
+1. Open `LatentX_A3_video_final.pptx` and click on your first slide.
+2. **Slide Show > Record > From Current Slide.**
+3. Turn the **camera on** and keep it in the **bottom-right corner**. That corner of every slide is left empty for it. Mic on.
+4. Your lines are in the notes at the bottom of the recording window. Press the **right arrow** at every `[click]`.
+5. On your demo slide, say the demo lines too (in case the clip fails).
+6. Stop after your last slide. Play it back. To redo one slide: Record > Clear > Clear Recording on Current Slide.
+7. **Put your clip on your demo slide:** Insert > Video > This Device, stretch it over the whole slide, set Playback > Start to **Automatically**.
+8. Save and send the `.pptx` to Lohith.
 
-## If your part runs long
+## 4. Lohith: join and check
 
-Time your own slides once before recording (phone stopwatch, read from the notes). Your share of the 5:00: Lohith at most 1:55, Sri Charan at most 1:20, Anish at most 1:40 (that already counts the demo). If you are over, drop these lines, in this order; each is safe to drop because the slide still shows it:
+1. Copy each person's recorded slides into one deck, or export each part with File > Export > Create a Video > **Full HD (1080p)** > Use Recorded Timings and Narrations, and join the three in Clipchamp.
+2. Export the final video as **1080p MP4**.
+3. Check that it runs **under 5:00**, the sound level stays the same throughout, the camera never covers a number, and there are no long silent gaps.
 
-| Member | Drop | Saves |
-|---|---|---|
-| Lohith | slide 6: "with almost no assault or burglary from June" (the K2 line on the slide says it) | 3 s |
-| Lohith | slide 1: "What did it learn?" (go straight to "How the form was filled in") | 1 s |
-| Sri Charan | slide 11: "So, kinds of places?" | 2 s |
-| Sri Charan | slide 9: "mostly tiny" | 1 s |
-| Anish | slide 15: "two generic ones and vehicle theft" (the diagram says it) | 2 s |
-| Anish | slide 14: "Suspiciously high." | 1 s |
+## Run the app
 
-Do not drop a slide: each member's five slides are the five steps of their workflow, which is what the video is graded on. Do not speed up the numbers; slow, clear numbers matter more than the last few seconds.
+Once per laptop, in the project folder (Python 3.12 and `uv` installed):
+
+```
+uv venv .venv
+uv pip sync requirements.lock --python .venv/Scripts/python.exe
+.venv/Scripts/streamlit.exe run app/Home.py
+```
+
+Wait for "You can now view your Streamlit app". If you can't set it up, record your demo on Lohith's laptop.
+
+## Rules
+
+- Counts are **reports, not crime**. Never call a place dangerous.
+- Never name a street, building or address.
+- Same mic and quiet room for everything.
+- Before the viva, read `VIVA.md` and your own workflow README. You must be able to explain every number you say.

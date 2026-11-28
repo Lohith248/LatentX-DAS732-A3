@@ -315,7 +315,7 @@ WORKFLOWS = {  # step texts shortened from W*_ITERATIONS in workflows/*/figures.
 
 def two_rows(sc, it1, it2, loop_text, top=0, width=SCENE_W, gap=GAP, t_size=44, b_size=38, label_size=38,
              layers=("row1", "loop", "row2"), name_only=False, node_h=None):
-    n1, n2 = len(it1), len(it2)
+    n1 = len(it1)
     w1 = (width - (n1 - 1) * gap) / n1
     w2 = w1  # same columns as iteration 1
     if node_h:
@@ -411,7 +411,7 @@ def team_scene():
     sub = Scene("tmp")
     sub.rng = sc.rng
     sub.n = sc.n
-    bottom = two_rows(sub, [("Data", None), ("Vis", None), ("Model", None), ("Vis", None), ("K1", None)],
+    two_rows(sub, [("Data", None), ("Vis", None), ("Model", None), ("Vis", None), ("K1", None)],
                       [("Data'", None), ("Model", None), ("Vis", None), ("K2", None)], None, top=170,
                       width=SCENE_W - left, gap=40, t_size=42, label_size=36, layers=("all", "all", "all"),
                       name_only=True, node_h=96)

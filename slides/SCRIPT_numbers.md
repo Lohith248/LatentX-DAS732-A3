@@ -2,76 +2,64 @@
 
 ## 1. title
 
-On the **first** of the month, our forecast of daily reports misses by 245; / on the fourth, by 6. / What did it learn? / How the **form** was filled in. / We're team LatentX.
+Hi, I'm Lohith, from team LatentX. / On the **first** of the month, our forecast of daily reports misses by 245. / On the fourth, by 6. / So what was it really learning? / How the **form** gets filled in.
 
 ## 2. diamond
 
-Our data: LAPD reports, 2020 to 2023. / A report is **not** a crime. / [click] Each workflow goes round the class diamond, / [click] a **feedback loop** changes the data, / [click] and we go **again**.
+Our data: LAPD crime reports, 2020 to 2023, / and a report is **not** a crime. / [click] Each of us takes one question round the diamond, / [click] a **feedback loop** changes the data, / [click] and we go round **again**.
 
-## 3. w1_first
+## 3. w1_k1
 
-I'm Lohith. / W1: can daily reports be **forecast**? / Without trend and weekly cycle, / the biggest spikes fall on the **first**.
+My part is **when**: can daily reports be forecast? / 51 percent of our model's squared error lands on the **first**. / [click] Real crime, or paperwork? / Filed the same day, the first is 1.1 times a normal day. / Filed a year late, 8.97 times. / That's the pattern a **default date** leaves, when nobody remembers the day. [click]
 
-## 4. w1_k1
+## 4. w1_loop
 
-Our model puts 51 percent of its squared error on the **first**. / [click] Filed the same day, the first is 1.1 times a normal day; / a year late, 8.97 times: / what a **default date** would do. / Prompt identity theft on days one to three is a **separate** stream. [click]
+[click] So the loop spreads back **only** reports filed more than 7 days late, / about 1 percent. / Prompt identity theft on days one to three is real, so we keep it. / [click] Refitted, the first's share of the error falls from 51 to **20** percent.
 
-## 5. w1_loop
+## 5. w1_k2
 
-[click] The loop spreads back **only** reports filed over 7 days late, / about 1 percent. / [click] Refitted, the first's share of the error falls from 51 to **20** percent.
+Now the clean model forecasts 2024. / From 7 March the file falls short, one bureau at a time, / by an **estimated** 104,500 records, / and from June simple assault almost vanishes. / Most likely the new records system, / not less **crime**.
 
-## 6. w1_k2
+## 6. w1_demo
 
-This model then forecasts 2024. / From 7 March the file falls short, bureau by bureau, / by an **estimated** 104,500 records, / with almost no assault or burglary from June: / knowledge about the **file**, not crime.
+Here it is live. / At seven days, the day-1 index falls from 1.47 to 1.17. / [click 1 day] One day, / [click 30 days] thirty: / it barely moves. / [click 7 days] And this orange point, a naive flatten, would push the first **below** normal.
 
-## 7. w1_demo
+## 7. w2_k1
 
-Live in our app: / at seven days, the day-1 index falls from 1.47 to 1.17. / [click 1 day] One day, / [click 30 days] thirty: / it barely moves. / [click 7 days] The orange naive flatten would push the first **below** normal.
+Hi, I'm Sri Charan; / W2 is **where**. / At 50 metres, DBSCAN finds 1,400 clusters, mostly tiny. / At 200, **one** cluster holds 51.1 percent of records. / Addresses are rounded to the block, so reports stack on single points. / The radius decides what a hotspot is, / and every setting ranks by **volume** again.
 
-## 8. w2_first
+## 8. w2_loop
 
-I'm Sri Charan. / W2: beyond busy and quiet, are there **kinds** of places? / Reports pile up **unevenly**, / so we ran DBSCAN at 18 settings.
+So the loop changes the **unit**. / [click] 938 districts, each described by its crime **mix**, with volume taken out. / [click] PCA and k-means see only that mix, / never a coordinate.
 
-## 9. w2_k1
+## 9. w2_k2
 
-At 50 metres DBSCAN finds 1,400 clusters, mostly **tiny**. / At 200, **one** cluster holds 51.1 percent of records. / Rounded addresses stack reports on single points. / K1: the **radius** decides what a hotspot is, / and every setting ranks places by **volume** again.
+So, are there distinct kinds of places? / **No**: silhouette 0.24. / [click] Instead we get a **gradient**, from violence to property, / [click] and it's smooth on the map, Moran's I 0.73, / even though no model knew where a district is.
 
-## 10. w2_loop
-
-So the loop changes the **unit**: / [click] 938 districts, each as its crime **mix**, volume taken out. / [click] PCA and k-means see only the mix, / no coordinates.
-
-## 11. w2_k2
-
-So, kinds of places? / **No**: silhouette 0.24. / [click] Instead, a **gradient** from violence to property, / [click] smooth on the map: Moran's I 0.73, / though no model saw a coordinate.
-
-## 12. w2_demo
+## 10. w2_demo
 
 Live. [k to 4] With four types the silhouette drops to 0.16, / but the map stays in **patches**. / [k back to 3] At three, 67.7 percent of the six nearest neighbours share a type; / chance gives 37.4.
 
-## 13. w3_first
+## 11. w3_k1
 
-I'm Anish. / W3: do the MO codes, how a crime was done, / say more than the crime code? / A1 already showed victim sex **blank** for 95.6 percent of vehicle thefts.
+Hi, I'm Anish; / W3 is **what**. / Our classifier predicts the crime family from MO codes and context: / macro F1 0.85. / Too good. / Three blank-field flags **alone** reach accuracy 0.30, twice the majority class. / And 46 codes sit almost only in one family; / most just **name** it, like ATM theft with PIN. / It reads the **paperwork**.
 
-## 14. w3_k1
+## 12. w3_loop
 
-Our classifier: macro F1 0.85. / Suspiciously high. / Three blank flags **alone** reach accuracy 0.30, twice the majority class. / And 46 codes sit almost only in one family; / most just **name** it, like ATM theft with PIN. / K1: it reads the **paperwork**.
+So the loop takes out those 46, / two that say nothing, / and vehicle theft, whose MO field is blank by habit. / [click] 167 codes are left; / [click] we retrain, and test on the **same** records.
 
-## 15. w3_loop
+## 13. w3_k2
 
-So the loop removes those 46 codes, two generic ones and vehicle theft. / [click] 167 codes are left; / [click] we retrain, and test on the **same** records.
+With all codes, macro F1 is 0.86. / [click] Cleaned, 0.67. / Most property crimes and simple assault keep their acts. / But sex-offence recall falls from 83 to 45 percent, / and assault grading and fraud **blur**: / the naming codes were doing that work.
 
-## 16. w3_k2
-
-All codes: macro F1 0.86. / [click] Cleaned: 0.67. / Most property crimes keep their acts; / sex offences fall from 83 to 45 percent. / K2: without the naming codes, assault grading, sex offences and fraud **blur**.
-
-## 17. w3_demo
+## 14. w3_demo
 
 Purity decides which codes count as naming the crime. / [purity 0.8] At 0.8, more go, and macro F1 is 0.62. / [purity 0.95] At 0.95, fewer go: 0.73. / Both far below 0.86. [purity 0.9]
 
-## 18. close
+## 15. close
 
-In all three, the first model learned how records are made: / heaped dates, rounded addresses, blank fields. / Each loop changed the data to get past it, / leaving knowledge about the data. / Counts are reports; / none of this predicts **crime**.
+In all three, the first model learned how records are made: / heaped dates, rounded addresses, blank fields. / Each loop changed the data to get past that. / Counts are reports, / and none of this predicts **crime**. / Thank you.
 
-## 19. end
+## 16. end
 
 [end card, silent]

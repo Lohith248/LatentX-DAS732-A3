@@ -13,18 +13,18 @@ Three segments, one per member, right after that member's K2 slide. The words ar
 
 Each control redraws in 2-5 s (the cut-off radio is the slowest). Keep talking over the redraw.
 
-## W1 When - Lohith P (1:24-1:44, 20 s)
+## W1 When - Lohith P (1:32-1:52, 20 s)
 
 Start: When page, heading **Feedback loop: de-heap the recalled dates** at the top; radio "Prompt (reliable) if filed within" on **7 days**.
 
 | s | Do | Say | Must appear | Source |
 |---|---|---|---|---|
-| 0-7 | nothing; point at the Day-1 index | "Live in our app: at seven days, the day-1 index falls from one point four seven to one point one seven." | Records moved 9,878; Day-1 index 1.17, from 1.47 | w1_when.tex line 73 |
+| 0-7 | nothing; point at the Day-1 index | "Here it is live. At seven days, the day-1 index falls from one point four seven to one point one seven." | Records moved 9,878; Day-1 index 1.17, from 1.47 | w1_when.tex line 73 |
 | 7-10 | click **1 day** | "One day," | Records moved 10,640; Day-1 index 1.16 | app (checked live) |
 | 10-14 | click **30 days** | "thirty: it barely moves." | Records moved 8,472; Day-1 index 1.21 | app (checked live, 28 Nov) |
-| 14-20 | click **7 days**, then point at the orange point at day 1 | "The orange naive flatten would push the first below normal." | back to 9,878 and 1.17; orange point below the blue line at day 1 | Fig. 7 (naive flatten) |
+| 14-20 | click **7 days**, then point at the orange point at day 1 | "And this orange point, a naive flatten, would push the first below normal." | back to 9,878 and 1.17; orange point below the blue line at day 1 | Fig. 7 (naive flatten) |
 
-## W2 Where - Sri Charan (2:38-2:58, 20 s)
+## W2 Where - Sri Charan (2:45-3:05, 20 s)
 
 Start: Where page, heading **Feedback loop: change the unit, compare mix instead of volume** at the top. The slider "Number of types, k", the five numbers and the District types map are on screen.
 
@@ -34,7 +34,7 @@ Start: Where page, heading **Feedback loop: change the unit, compare mix instead
 | 1-9 | press **Right arrow** once | "With four types the silhouette drops to zero point one six, but the map stays in patches." | k = 4; Silhouette 0.16; map recolours | w2_where.tex k table (k = 4: 0.16) |
 | 9-20 | press **Left arrow** once | "At three, sixty-seven point seven percent of the six nearest neighbours share a type; chance gives thirty-seven point four." | k = 3; Silhouette 0.24; Same type among 6 nearest 67.7%, chance 37.4% | w2_where.tex line 117 |
 
-## W3 What - R Anish Reddy (3:58-4:18, 20 s)
+## W3 What - R Anish Reddy (4:04-4:24, 20 s)
 
 Start: What page, heading **Feedback loop: remove the paperwork signal** at the top. The purity slider, the purity chart and the four numbers under it are visible.
 

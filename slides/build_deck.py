@@ -41,78 +41,73 @@ LO, SC, AN = "Lohith P", "Sri Charan", "R Anish Reddy"
 # [click] and other [...] are actions, not spoken.
 SCRIPT = [
     ("title", LO, None,
-     "On the **first** of the month, our forecast of daily reports misses by {245|two hundred and forty-five}; / "
-     "on the fourth, by {6|six}. / What did it learn? / How the **form** was filled in. / "
-     "We're team LatentX."),
+     "Hi, I'm Lohith, from team LatentX. / On the **first** of the month, our forecast of daily reports misses by "
+     "{245|two hundred and forty-five}. / On the fourth, by {6|six}. / So what was it really learning? / "
+     "How the **form** gets filled in."),
     ("diamond", LO, None,
-     "Our data: LAPD reports, {2020|twenty twenty} to {2023|twenty twenty-three}. / A report is **not** a crime. / "
-     "[click] Each workflow goes round the class diamond, / [click] a **feedback loop** changes the data, / "
-     "[click] and we go **again**."),
+     "Our data: LAPD crime reports, {2020|twenty twenty} to {2023|twenty twenty-three}, / and a report is **not** "
+     "a crime. / [click] Each of us takes one question round the diamond, / [click] a **feedback loop** changes "
+     "the data, / [click] and we go round **again**."),
     # ---- W1 ----
-    ("w1_first", LO, None,
-     "I'm Lohith. / W1: can daily reports be **forecast**? / Without trend and weekly cycle, / "
-     "the biggest spikes fall on the **first**."),
     ("w1_k1", LO, None,
-     "Our model puts {51|fifty-one} percent of its squared error on the **first**. / [click] Filed the same day, "
-     "the first is {1.1|one point one} times a normal day; / a year late, "
-     "{8.97|eight point nine seven} times: / what a **default date** would do. / "
-     "Prompt identity theft on days one to three is a **separate** stream. [click]"),
+     "My part is **when**: can daily reports be forecast? / {51|Fifty-one} percent of our model's squared error "
+     "lands on the **first**. / [click] Real crime, or paperwork? / Filed the same day, the first is "
+     "{1.1|one point one} times a normal day. / Filed a year late, {8.97|eight point nine seven} times. / That's "
+     "the pattern a **default date** leaves, when nobody remembers the day. [click]"),
     ("w1_loop", LO, None,
-     "[click] The loop spreads back **only** reports filed over {7|seven} days late, / about {1|one} percent. / "
-     "[click] Refitted, the first's share of the error falls from {51|fifty-one} to "
-     "**{20|twenty}** percent."),
+     "[click] So the loop spreads back **only** reports filed more than {7|seven} days late, / about {1|one} "
+     "percent. / Prompt identity theft on days one to three is real, so we keep it. / "
+     "[click] Refitted, the first's share of the error falls from {51|fifty-one} to **{20|twenty}** "
+     "percent."),
     ("w1_k2", LO, None,
-     "This model then forecasts {2024|twenty twenty-four}. / From {7|seven} March the file falls short, bureau by "
-     "bureau, / by an **estimated** {104,500|one hundred and four thousand five hundred} records, / with almost no "
-     "assault or burglary from June: / knowledge about the **file**, not crime."),
+     "Now the clean model forecasts {2024|twenty twenty-four}. / From {7|seven} March the file falls short, one "
+     "bureau at a time, / by an **estimated** {104,500|one hundred and four thousand five hundred} records, / and "
+     "from June simple assault almost vanishes. / Most likely the new records system, / not less **crime**."),
     ("w1_demo", LO, 20,
-     "Live in our app: / at seven days, the day-1 index falls from {1.47|one point four seven} to "
+     "Here it is live. / At seven days, the day-1 index falls from {1.47|one point four seven} to "
      "{1.17|one point one seven}. / [click 1 day] One day, / [click 30 days] thirty: / it barely moves. / "
-     "[click 7 days] The orange naive flatten would push the first **below** normal."),
+     "[click 7 days] And this orange point, a naive flatten, would push the first **below** normal."),
     # ---- W2 ----
-    ("w2_first", SC, None,
-     "I'm Sri Charan. / W2: beyond busy and quiet, are there **kinds** of places? / Reports pile up **unevenly**, / "
-     "so we ran DBSCAN at {18|eighteen} settings."),
     ("w2_k1", SC, None,
-     "At {50|fifty} metres DBSCAN finds {1,400|fourteen hundred} clusters, mostly **tiny**. / At "
-     "{200|two hundred}, **one** cluster holds {51.1|fifty-one point one} percent of records. / Rounded addresses "
-     "stack reports on single points. / K1: the **radius** decides what a "
-     "hotspot is, / and every setting ranks places by **volume** again."),
+     "Hi, I'm Sri Charan; / W2 is **where**. / At {50|fifty} metres, DBSCAN finds "
+     "{1,400|fourteen hundred} clusters, mostly tiny. / At {200|two hundred}, **one** cluster holds "
+     "{51.1|fifty-one point one} percent of records. / Addresses are rounded to the block, so reports stack "
+     "on single points. / The radius decides what a hotspot is, / and every setting ranks by **volume** again."),
     ("w2_loop", SC, None,
-     "So the loop changes the **unit**: / [click] {938|nine hundred and thirty-eight} districts, each as its "
-     "crime **mix**, volume taken out. / [click] PCA and k-means see only the mix, / no coordinates."),
+     "So the loop changes the **unit**. / [click] {938|Nine hundred and thirty-eight} districts, each described by "
+     "its crime **mix**, with volume taken out. / [click] PCA and k-means see only that mix, / never a "
+     "coordinate."),
     ("w2_k2", SC, None,
-     "So, kinds of places? / **No**: silhouette {0.24|zero point two four}. / [click] Instead, a **gradient** "
-     "from violence to property, / [click] smooth on the map: Moran's I {0.73|zero point seven three}, / though "
-     "no model saw a coordinate."),
+     "So, are there distinct kinds of places? / **No**: silhouette {0.24|zero point two four}. / [click] Instead "
+     "we get a **gradient**, from violence to property, / [click] and it's smooth on the map, Moran's I "
+     "{0.73|zero point seven three}, / even though no model knew where a district is."),
     ("w2_demo", SC, 20,
      "Live. [k to 4] With four types the silhouette drops to {0.16|zero point one six}, / but the map stays in "
      "**patches**. / [k back to 3] At three, {67.7|sixty-seven point seven} percent of the six nearest neighbours "
      "share a type; / chance gives {37.4|thirty-seven point four}."),
     # ---- W3 ----
-    ("w3_first", AN, None,
-     "I'm Anish. / W3: do the MO codes, how a crime was done, / say more than the crime code? / A1 already "
-     "showed victim sex **blank** for {95.6|ninety-five point six} percent of vehicle thefts."),
     ("w3_k1", AN, None,
-     "Our classifier: macro F1 {0.85|zero point eight five}. / Suspiciously high. / Three blank flags "
-     "**alone** reach accuracy {0.30|zero point three}, twice the majority class. / And {46|forty-six} codes sit "
-     "almost only in one family; / most just **name** it, like ATM theft with PIN. / K1: it reads the "
-     "**paperwork**."),
+     "Hi, I'm Anish; / W3 is **what**. / Our classifier predicts the crime family from MO codes and context: / "
+     "macro F1 {0.85|zero point eight five}. / Too good. / Three blank-field flags **alone** reach "
+     "accuracy {0.30|zero point three}, twice the majority class. / And {46|forty-six} codes sit almost only in "
+     "one family; / most just **name** it, like ATM theft with PIN. / It reads the **paperwork**."),
     ("w3_loop", AN, None,
-     "So the loop removes those {46|forty-six} codes, two generic ones and vehicle theft. / [click] "
-     "{167|One hundred and sixty-seven} codes are left; / [click] we retrain, and test on the **same** records."),
+     "So the loop takes out those {46|forty-six}, / two that say nothing, / and vehicle theft, "
+     "whose MO field is blank by habit. / [click] {167|One hundred and sixty-seven} codes are left; / [click] we "
+     "retrain, and test on the **same** records."),
     ("w3_k2", AN, None,
-     "All codes: macro F1 {0.86|zero point eight six}. / [click] Cleaned: {0.67|zero point six seven}. / Most "
-     "property crimes keep their acts; / sex offences fall from {83|eighty-three} to "
-     "{45|forty-five} percent. / K2: without the naming codes, assault grading, sex offences and fraud **blur**."),
+     "With all codes, macro F1 is {0.86|zero point eight six}. / [click] Cleaned, {0.67|zero point six seven}. / "
+     "Most property crimes and simple assault keep their acts. / But sex-offence recall falls from "
+     "{83|eighty-three} to {45|forty-five} percent, / and assault grading and fraud **blur**: / the naming codes "
+     "were doing that work."),
     ("w3_demo", AN, 20,
      "Purity decides which codes count as naming the crime. / [purity 0.8] At {0.8|zero point eight}, more go, "
      "and macro F1 is {0.62|zero point six two}. / [purity 0.95] At {0.95|zero point nine five}, fewer go: "
      "{0.73|zero point seven three}. / Both far below {0.86|zero point eight six}. [purity 0.9]"),
     ("close", AN, None,
-     "In all three, the first model learned how records are made: / heaped dates, rounded addresses, "
-     "blank fields. / Each loop changed the data to get past it, / leaving knowledge about the data. / Counts are reports; / none of "
-     "this predicts **crime**."),
+     "In all three, the first model learned how records are made: / heaped dates, rounded addresses, blank "
+     "fields. / Each loop changed the data to get past that. / Counts are reports, / and none of this predicts "
+     "**crime**. / Thank you."),
     ("end", AN, 1, "[end card, silent]"),
 ]
 
@@ -205,6 +200,11 @@ def headline(slide, text, pt=HEAD_PT, y=HEAD_Y, width=W, lines=1):
 def strip(slide, state):
     w, h = SIZES[f"strip-{state}"]
     pic(slide, DG / f"strip-{state}.png", R - w, 26, w, h)
+
+
+def presenter(slide, who, part):
+    """Top left, on each member's first workflow slide: who is speaking now."""
+    tbox(slide, L, 40, 1100, 40, [[run(who, 22, MAG, True), run(f"   {part}", 22, SEC)]])
 
 
 def footer(slide, n, label):
@@ -345,14 +345,8 @@ def build():
     animate(s, [[layers[0]], [layers[1]], [layers[2]]])
 
     # ---- W1 ----
-    s = new("w1_first", W1L)
-    strip(s, "v1")
-    headline(s, "The 1sts of the month stick out")
-    chart(s, "w1_remainder", L, 222)
-    tbox(s, 1440, 300, 400, 300, [[run("Daily reports, trend and weekly cycle taken out.", 26, SEC)],
-                                  [run("Magenta: the 1st of each month.", 26, MAG, True)]], spacing=14)
-
     s = new("w1_k1", W1L)
+    presenter(s, "Lohith P", "W1 When")
     strip(s, "v2")
     headline(s, "Late reports pile onto the 1st")
     chart(s, "w1_error_m1", L, 222)
@@ -382,14 +376,8 @@ def build():
              "At the saved 7-day cut-off.")
 
     # ---- W2 ----
-    s = new("w2_first", W2L)
-    strip(s, "v1")
-    headline(s, "Reports pile up unevenly across the city")
-    chart(s, "w2_density", 300, 200)
-    tbox(s, 1300, 330, 540, 300, [[run("76,404", 54, INK, True)],
-                                  [run("distinct coordinates, each with its record count", 26, SEC)]], spacing=4)
-
     s = new("w2_k1", W2L)
+    presenter(s, "Sri Charan", "W2 Where")
     strip(s, "v2")
     headline(s, "At 200 m, one cluster holds half the records")
     labels = [("50 m", "1,400 clusters, 72% of them 1-3 coordinates", INK),
@@ -426,14 +414,8 @@ def build():
              "Silhouette at k = 4. At k = 3, same type among the six nearest districts; by chance 37.4%.")
 
     # ---- W3 ----
-    s = new("w3_first", W3L)
-    strip(s, "v1")
-    headline(s, "95.6% of vehicle thefts have no victim sex")
-    chart(s, "w3_victim_sex", L, 236)
-    tbox(s, L, 780, 1340, 50, [[run("Our A1 view (Fig. 26), made before any A3 model; redrawn from the same records.",
-                                    20, SEC)]])
-
     s = new("w3_k1", W3L)
+    presenter(s, "R Anish Reddy", "W3 What")
     strip(s, "v2")
     headline(s, "Macro F1 0.85 comes from reading the form")
     chart(s, "w3_ladder", L, 222)

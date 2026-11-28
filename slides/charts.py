@@ -109,7 +109,6 @@ def w1():
 
     t = pd.DataFrame(r["heaping"]["delay_bucket_ratios"])
     t = t[t["delay_bucket"] != "all"]
-    from workflows.w1_when.figures import BUCKET_LABELS
     x = [{"0": "0", "1": "1", "2-7": "2-7", "8-30": "8-30", "31-365": "31-365", ">365": ">365"}[b]
          for b in t["delay_bucket"]]  # BUCKET_LABELS as day counts, so they fit flat
     f = base(1100, 520, {"l": 110, "r": 270, "t": 30, "b": 80})
