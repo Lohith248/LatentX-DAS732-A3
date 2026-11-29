@@ -4,7 +4,10 @@ rendered/
 diagrams/*-crop.png
 __pycache__/
 
-# Team working notes, kept locally
+# Team working notes and recording guides, kept locally
 design_pack/
-NOTES.md
-VIVA.md
+*.md
+demo_notes/
+
+# The recording copy of the deck (holds our narration and camera); the PDF is the shared version
+LatentX_A3_video_final.pptx

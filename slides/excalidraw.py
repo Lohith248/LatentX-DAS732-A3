@@ -303,8 +303,8 @@ WORKFLOWS = {  # step texts shortened from W*_ITERATIONS in workflows/*/figures.
                 ("Vis", "maps of PC1, PC2 and types"), ("K2", "no distinct kinds: a gradient, smooth in space")],
     },
     "w3": {
-        "it1": [("Data", "877,327 records with MO codes"), ("Vis", "A1: victim sex blank, vehicle theft"),
-                ("Model M1", "gradient-boosted trees, 215 codes"), ("Vis", "ladder of inputs; code purity"),
+        "it1": [("Data", "877,327 records, MO codes and blanks"), ("Vis", "A1: victim sex blank, vehicle theft"),
+                ("Model M1", "boosted trees on 215 codes"), ("Vis", "ladder of inputs; code purity"),
                 ("K1", "macro F1 0.85 comes from the form")],
         "loop": "remove 48 codes and vehicle theft",
         "it2": [("Data'", "167 cleaned codes"), ("Model M2", "classifier on cleaned codes"),
