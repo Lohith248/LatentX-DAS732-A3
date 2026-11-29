@@ -13,7 +13,6 @@ import math
 import re
 from pathlib import Path
 
-from lxml import etree
 from PIL import Image, ImageFont
 from pptx import Presentation
 from pptx.dml.color import RGBColor
@@ -31,6 +30,7 @@ L, R, W = 80, 1840, 1760
 HEAD_Y, HEAD_PT = 104, 40
 SIZES = json.loads((DG / "sizes.json").read_text())
 WPM = 150
+SPEED = {"Lohith P": 170, "Sri Charan": 155, "R Anish Reddy": 155}  # words a minute
 TEAM = [("Lohith P", "BT2024248", "W1 When"), ("Sri Charan", "BT2024143", "W2 Where"),
         ("R Anish Reddy", "BT2024228", "W3 What")]
 LO, SC, AN = "Lohith P", "Sri Charan", "R Anish Reddy"
@@ -38,76 +38,64 @@ LO, SC, AN = "Lohith P", "Sri Charan", "R Anish Reddy"
 # ---------- the script: one entry per slide ----------
 # (key, presenter, seconds for a demo or None for word-count timing, text)
 # Markup: {digits|words} = the number as printed (checked) and as said; **word** = stress; " / " = pause;
-# [click] and other [...] are actions, not spoken.
+# [...] are actions in the app (demo clips only), not spoken.
 SCRIPT = [
     ("title", LO, None,
-     "Hi, I'm Lohith, from team LatentX. / On the **first** of the month, our forecast of daily reports misses by "
-     "{245|two hundred and forty-five}. / On the fourth, by {6|six}. / So what was it really learning? / "
-     "How the **form** gets filled in."),
+     "Hi, I'm Lohith from Team LatentX, with Sri Charan and Anish. This line is daily LAPD crime reports after "
+     "removing the trend and the weekly pattern, and each red dot is the first of a month. They stick out every "
+     "time. Our forecast is off by {245|two hundred and forty-five} reports on the first, on average, but only "
+     "{6|six} on the fourth. The model wasn't learning crime. It was learning how the form gets filled in."),
     ("diamond", LO, None,
-     "Our data: LAPD crime reports, {2020|twenty twenty} to {2023|twenty twenty-three}, / and a report is **not** "
-     "a crime. / [click] Each of us takes one question round the diamond, / [click] a **feedback loop** changes "
-     "the data, / [click] and we go round **again**."),
+     "Our data is about {877,327|eight hundred and seventy-seven thousand} reports from {2020|twenty twenty} to "
+     "{2023|twenty twenty-three}. Remember, a report is not a crime, just a record someone wrote down. Each of us "
+     "goes round the diamond from class: look at the data, fit a model, and see what it got wrong. That's K1. If "
+     "the model is reading paperwork, the feedback loop changes the data and we go round again for K2."),
+    ("app", LO, 12,
+     "[Home page] We also built an app for this. The home page shows our shared workflow, [mouse down the sidebar] and each page in the sidebar lets you move one of our feedback loops yourself."),
     # ---- W1 ----
     ("w1_k1", LO, None,
-     "My part is **when**: can daily reports be forecast? / {51|Fifty-one} percent of our model's squared error "
-     "lands on the **first**. / [click] Real crime, or paperwork? / Filed the same day, the first is "
-     "{1.1|one point one} times a normal day. / Filed a year late, {8.97|eight point nine seven} times. / That's "
-     "the pattern a **default date** leaves, when nobody remembers the day. [click]"),
+     "My part is when: can we forecast daily reports? On the left is the model's error for each day of the month. "
+     "The first stands out, with {51|fifty-one} percent of all the squared error. On the right, I split reports by "
+     "how late they were filed. Filed the same day, the first is {1.1|one point one} times a normal day. Filed "
+     "over a year late, outside January, it's {8.97|eight point nine seven} times. Real crime wouldn't depend on "
+     "how late it's reported. But if you can't remember the date, the first is the easy one to write. That's what "
+     "a default date looks like, and it's K1."),
     ("w1_loop", LO, None,
-     "[click] So the loop spreads back **only** reports filed more than {7|seven} days late, / about {1|one} "
-     "percent. / Prompt identity theft on days one to three is real, so we keep it. / "
-     "[click] Refitted, the first's share of the error falls from {51|fifty-one} to **{20|twenty}** "
-     "percent."),
+     "So the feedback loop takes the extra count on the first from reports filed more than {7|seven} days late, "
+     "{9,878|nine thousand eight hundred and seventy-eight} records, about {1|one} percent, and spreads it back "
+     "over the month. Prompt reports stay, because prompt identity-theft reports really do rise on days one to "
+     "three. Refitted, the model's error on the first drops from {51|fifty-one} percent to {20|twenty}."),
     ("w1_k2", LO, None,
-     "Now the clean model forecasts {2024|twenty twenty-four}. / From {7|seven} March the file falls short, one "
-     "bureau at a time, / by an **estimated** {104,500|one hundred and four thousand five hundred} records, / and "
-     "from June simple assault almost vanishes. / Most likely the new records system, / not less **crime**."),
-    ("w1_demo", LO, 20,
-     "Here it is live. / At seven days, the day-1 index falls from {1.47|one point four seven} to "
-     "{1.17|one point one seven}. / [click 1 day] One day, / [click 30 days] thirty: / it barely moves. / "
-     "[click 7 days] And this orange point, a naive flatten, would push the first **below** normal."),
+     "Then the cleaned model forecasts {2024|twenty twenty-four}. The top line is what it expects, the lower line "
+     "is what the file has, and they match in January and February. From {7|seven} March the file falls short, one "
+     "bureau at a time, and the pink gap is an estimated {104,500|one hundred and four thousand five hundred} "
+     "records. From June, only about {2|two} percent of the expected simple assault reports are there. Most likely "
+     "they moved to LAPD's new records system. So this is about the file, not less crime. That's K2."),
+    ("w1_demo", LO, 22,
+     "Here's the When page. This control is the feedback loop: the cut-off for a late report. At seven days, the "
+     "day-1 index drops from {1.47|one point four seven} to {1.17|one point one seven}. [click 1 day] At one day, "
+     "[click 30 days] or thirty, it barely moves. [click 7 days] And flattening every first gives this orange "
+     "point, below normal, which would also erase the real identity-theft stream."),
     # ---- W2 ----
     ("w2_k1", SC, None,
-     "Hi, I'm Sri Charan; / W2 is **where**. / At {50|fifty} metres, DBSCAN finds "
-     "{1,400|fourteen hundred} clusters, mostly tiny. / At {200|two hundred}, **one** cluster holds "
-     "{51.1|fifty-one point one} percent of records. / Addresses are rounded to the block, so reports stack "
-     "on single points. / The radius decides what a hotspot is, / and every setting ranks by **volume** again."),
+     "Thanks, Lohith. I'm Sri Charan, and my part is where. At {50|fifty} metres, DBSCAN finds {1,400|fourteen hundred} clusters, mostly tiny. At {200|two hundred} metres, one cluster holds {51.1|fifty-one point one} percent of all located reports. Addresses are rounded to the hundred-block, so reports stack on single points. The radius decides what a hotspot is, and every setting ranks by volume again."),
     ("w2_loop", SC, None,
-     "So the loop changes the **unit**. / [click] {938|Nine hundred and thirty-eight} districts, each described by "
-     "its crime **mix**, with volume taken out. / [click] PCA and k-means see only that mix, / never a "
-     "coordinate."),
+     "So the loop changes the unit to the {938|nine hundred and thirty-eight} reporting districts, each described by its crime mix, with volume mostly taken out. PCA and k-means only see that mix, never a coordinate."),
     ("w2_k2", SC, None,
-     "So, are there distinct kinds of places? / **No**: silhouette {0.24|zero point two four}. / [click] Instead "
-     "we get a **gradient**, from violence to property, / [click] and it's smooth on the map, Moran's I "
-     "{0.73|zero point seven three}, / even though no model knew where a district is."),
-    ("w2_demo", SC, 20,
-     "Live. [k to 4] With four types the silhouette drops to {0.16|zero point one six}, / but the map stays in "
-     "**patches**. / [k back to 3] At three, {67.7|sixty-seven point seven} percent of the six nearest neighbours "
-     "share a type; / chance gives {37.4|thirty-seven point four}."),
+     "The silhouette is only {0.24|zero point two four}, so there are no sharp kinds of places. Instead there's a gradient from violence to property, smooth on the map with a Moran's I of {0.73|zero point seven three}, though the model never saw a location."),
+    ("w2_demo", SC, 18,
+     "[k to 4] With four types the silhouette drops to {0.16|zero point one six}, but the map stays in patches. [k back to 3] At three, {67.7|sixty-seven point seven} percent of the six nearest neighbours share a type, where chance gives {37.4|thirty-seven point four}."),
     # ---- W3 ----
     ("w3_k1", AN, None,
-     "Hi, I'm Anish; / W3 is **what**. / Our classifier predicts the crime family from MO codes and context: / "
-     "macro F1 {0.85|zero point eight five}. / Too good. / Three blank-field flags **alone** reach "
-     "accuracy {0.30|zero point three}, twice the majority class. / And {46|forty-six} codes sit almost only in "
-     "one family; / most just **name** it, like ATM theft with PIN. / It reads the **paperwork**."),
+     "Thanks, Sri Charan. I'm Anish, and my part is what. My classifier predicts the crime family from MO codes and context with a macro F1 of {0.85|zero point eight five}, which looked too good. Three blank-field flags alone reach {0.30|zero point three} accuracy, twice the majority class. And {46|forty-six} codes sit almost only in one family; most of them name the crime. It was reading the paperwork."),
     ("w3_loop", AN, None,
-     "So the loop takes out those {46|forty-six}, / two that say nothing, / and vehicle theft, "
-     "whose MO field is blank by habit. / [click] {167|One hundred and sixty-seven} codes are left; / [click] we "
-     "retrain, and test on the **same** records."),
+     "So the loop removes those {46|forty-six} codes, two so common they say nothing, and vehicle theft, whose MO field is blank by habit. We retrain on the {167|one hundred and sixty-seven} left, on the same records."),
     ("w3_k2", AN, None,
-     "With all codes, macro F1 is {0.86|zero point eight six}. / [click] Cleaned, {0.67|zero point six seven}. / "
-     "Most property crimes and simple assault keep their acts. / But sex-offence recall falls from "
-     "{83|eighty-three} to {45|forty-five} percent, / and assault grading and fraud **blur**: / the naming codes "
-     "were doing that work."),
-    ("w3_demo", AN, 20,
-     "Purity decides which codes count as naming the crime. / [purity 0.8] At {0.8|zero point eight}, more go, "
-     "and macro F1 is {0.62|zero point six two}. / [purity 0.95] At {0.95|zero point nine five}, fewer go: "
-     "{0.73|zero point seven three}. / Both far below {0.86|zero point eight six}. [purity 0.9]"),
+     "All codes give a macro F1 of {0.86|zero point eight six}; cleaned, {0.67|zero point six seven}. Most property crimes and simple assault are still recognised by their acts, but sex-offence recall drops from {83|eighty-three} to {45|forty-five} percent, and assault grading and fraud blur: the naming codes were doing that work."),
+    ("w3_demo", AN, 18,
+     "Purity decides which codes count as naming the crime. [purity 0.8] At {0.8|zero point eight}, more go, and macro F1 is {0.62|zero point six two}. [purity 0.95] At {0.95|zero point nine five}, fewer go: {0.73|zero point seven three}. Either way, well below the score with all codes. [purity 0.9]"),
     ("close", AN, None,
-     "In all three, the first model learned how records are made: / heaped dates, rounded addresses, blank "
-     "fields. / Each loop changed the data to get past that. / Counts are reports, / and none of this predicts "
-     "**crime**. / Thank you."),
+     "Across all three, the first model learned how records are made: heaped dates, rounded addresses, blank fields. Each loop changed the data to get past that. Counts are reports, and none of this predicts crime. Thank you."),
     ("end", AN, 1, "[end card, silent]"),
 ]
 
@@ -115,6 +103,11 @@ SCRIPT = [
 def say(text):
     """The line as read aloud: numbers in words, stress and pauses kept."""
     return re.sub(r"\{([^|}]*)\|([^}]*)\}", r"\2", text)
+
+
+def notes_text(text):
+    """Speaker notes: only the words to say."""
+    return say(text)
 
 
 def digits(text):
@@ -134,7 +127,7 @@ def words(text):
 def timeline():
     t, out = 0, []
     for key, who, fixed, text in SCRIPT:
-        dur = fixed if fixed else max(2, math.ceil(words(text) * 60 / WPM))
+        dur = fixed if fixed else max(2, math.ceil(words(text) * 60 / SPEED[who]))
         out.append((key, who, t, t + dur, text))
         t += dur
     return out
@@ -220,37 +213,6 @@ def box(slide, x, y, w, h):
     return s
 
 
-P = "http://schemas.openxmlformats.org/presentationml/2006/main"
-
-
-def animate(slide, clicks):
-    """clicks: list of lists of shapes; each inner list appears together on one click."""
-    ids = iter(range(3, 10_000))
-    out = []
-    for group in clicks:
-        a, b = next(ids), next(ids)
-        effects = []
-        for k, shp in enumerate(group):
-            c, d = next(ids), next(ids)
-            kind = "clickEffect" if k == 0 else "withEffect"
-            effects.append(
-                f'<p:par><p:cTn id="{c}" presetID="1" presetClass="entr" presetSubtype="0" fill="hold" nodeType="{kind}">'
-                f'<p:stCondLst><p:cond delay="0"/></p:stCondLst><p:childTnLst><p:set><p:cBhvr>'
-                f'<p:cTn id="{d}" dur="1" fill="hold"><p:stCondLst><p:cond delay="0"/></p:stCondLst></p:cTn>'
-                f'<p:tgtEl><p:spTgt spid="{shp.shape_id}"/></p:tgtEl><p:attrNameLst><p:attrName>style.visibility</p:attrName>'
-                f'</p:attrNameLst></p:cBhvr><p:to><p:strVal val="visible"/></p:to></p:set></p:childTnLst></p:cTn></p:par>')
-        out.append(f'<p:par><p:cTn id="{a}" fill="hold"><p:stCondLst><p:cond delay="indefinite"/></p:stCondLst>'
-                   f'<p:childTnLst><p:par><p:cTn id="{b}" fill="hold"><p:stCondLst><p:cond delay="0"/></p:stCondLst>'
-                   f'<p:childTnLst>{"".join(effects)}</p:childTnLst></p:cTn></p:par></p:childTnLst></p:cTn></p:par>')
-    xml = (f'<p:timing xmlns:p="{P}"><p:tnLst><p:par><p:cTn id="1" dur="indefinite" restart="never" nodeType="tmRoot">'
-           f'<p:childTnLst><p:seq concurrent="1" nextAc="seek"><p:cTn id="2" dur="indefinite" nodeType="mainSeq">'
-           f'<p:childTnLst>{"".join(out)}</p:childTnLst></p:cTn>'
-           f'<p:prevCondLst><p:cond evt="onPrev" delay="0"><p:tgtEl><p:sldTgt/></p:tgtEl></p:cond></p:prevCondLst>'
-           f'<p:nextCondLst><p:cond evt="onNext" delay="0"><p:tgtEl><p:sldTgt/></p:tgtEl></p:cond></p:nextCondLst>'
-           f'</p:seq></p:childTnLst></p:cTn></p:par></p:tnLst></p:timing>')
-    slide._element.append(etree.fromstring(xml))
-
-
 def team_row(slide, y):
     colw = 460  # three columns end at x 1440, left of the webcam corner
     for i, (n, roll, wf) in enumerate(TEAM):
@@ -258,19 +220,16 @@ def team_row(slide, y):
              spacing=4)
 
 
-def diagram_slide(s, key, question, build=False):
-    """W1 builds the diagram in three steps (the shape is explained once); W2 and W3 show it whole."""
+def diagram_slide(s, key, question):
+    """The unrolled workflow, shown whole."""
     headline(s, question)
-    shapes = []
     for lay in ("row1", "loop", "row2"):  # each layer cropped to its ink, so only row 2 reaches below y 760
         im = Image.open(DG / f"{key}-{lay}.png")
         k = 770 / im.height
         x0, y0, x1, y1 = im.getchannel("A").getbbox()
         out = DG / f"{key}-{lay}-crop.png"
         im.crop((x0, y0, x1, y1)).save(out)
-        shapes.append(pic(s, out, L - 10 + x0 * k, 214 + y0 * k, (x1 - x0) * k, (y1 - y0) * k))
-    if build:
-        animate(s, [[shapes[1]], [shapes[2]]])  # row 1 is on screen when the slide opens
+        pic(s, out, L - 10 + x0 * k, 214 + y0 * k, (x1 - x0) * k, (y1 - y0) * k)
 
 
 def band(s, key, y=196):
@@ -315,7 +274,8 @@ def build():
         s = prs.slides.add_slide(blank)
         order.append(key)
         who, t0, t1, text = tl[key]
-        s.notes_slide.notes_text_frame.text = f"{who} - {mmss(t0)}-{mmss(t1)} ({t1 - t0} s)\n\n{say(text)}"
+        talk = not (key in ("app", "end") or key.endswith("_demo"))
+        s.notes_slide.notes_text_frame.text = notes_text(text) if talk else ""
         footer(s, len(order), label)
         return s
 
@@ -341,8 +301,19 @@ def build():
     pic(s, DG / "diamond.png", L - 10, 272, dw * sc, 716)
     uw, uh = SIZES["unrolled"]
     us = (R - 880) / uw
-    layers = [pic(s, DG / f"unrolled-{lay}.png", 880, 296, R - 880, uh * us) for lay in ("u1", "u2", "u3")]
-    animate(s, [[layers[0]], [layers[1]], [layers[2]]])
+    [pic(s, DG / f"unrolled-{lay}.png", 880, 296, R - 880, uh * us) for lay in ("u1", "u2", "u3")]
+
+    # app intro: Lohith shows the app once (a short screen clip is placed over this slide)
+    s = new("app", "Intro - Lohith P")
+    headline(s, "We also built an app")
+    tbox(s, L, 196, W, 50, [[run("One page per workflow. Every feedback loop is a live control.", 28, SEC)]])
+    for i, (shot, name, who) in enumerate([("Home", "Home", "the shared workflow"), ("When", "When", "Lohith P"),
+                                           ("Where", "Where", "Sri Charan"), ("What", "What", "R Anish Reddy")]):
+        x = L + i * 440
+        im = pic(s, SHOTS / f"{shot}.png", x, 300, 410)
+        im.line.color.rgb, im.line.width = RGBColor(0xD1, 0xD5, 0xDB), Pt(1)
+        tbox(s, x, 570, 410, 90, [[run(name, 28, MAG if i else INK, True)], [run(who, 20, SEC)]], spacing=2)
+    tbox(s, L, 752, 1340, 50, [[run("Runs offline from the committed results: streamlit run app/Home.py", 22, SEC)]])
 
     # ---- W1 ----
     s = new("w1_k1", W1L)
@@ -350,25 +321,20 @@ def build():
     strip(s, "v2")
     headline(s, "Late reports pile onto the 1st")
     chart(s, "w1_error_m1", L, 222)
-    d = chart(s, "w1_delay", L + 660, 222)
-    k1 = tbox(s, L, 790, 1340, 130, [[run("K1  ", 26, INK, True),
-                                     run("in late reports the 1st grows with delay, as a default date would; "
-                                         "prompt identity-theft reports on days 1-3 are a separate stream", 24, INK)]])
-    animate(s, [[d], [k1]])
+    chart(s, "w1_delay", L + 660, 222)
+    tbox(s, L, 790, 1340, 130, [[run("K1  ", 26, INK, True),
+                                     run("in late reports the 1st grows with delay, as a default date would; prompt identity-theft reports on days 1-3 are a separate stream", 24, INK)]])
 
     s = new("w1_loop", W1L)
-    diagram_slide(s, "w1", "The feedback loop moves only the late reports", build=True)
+    diagram_slide(s, "w1", "The feedback loop moves only the late reports")
 
     s = new("w1_k2", W1L)
     strip(s, "k2")
     headline(s, "2024: an estimated 104,500 records short")
     chart(s, "w1_2024", L, 214)
     tbox(s, L, 744, 1340, 230, [[run("K2  ", 22, INK, True),
-                                 run("the file falls short of the calibrated forecast by an estimated 104,500 "
-                                     "records; bureau by bureau, 7 March to mid May; selective: violent and "
-                                     "burglary reports almost absent, theft reports mostly present", 20, INK)],
-                                [run("95% band 79,750-130,678. Not a better forecast on ordinary days: the gain "
-                                     "is knowledge about the data.", 18, SEC)]], spacing=6)
+                                 run("the file falls short of the calibrated forecast by an estimated 104,500 records; bureau by bureau, 7 March to mid May; selective: violent and burglary reports almost absent, theft reports mostly present", 20, INK)],
+                                [run("95% band 79,750-130,678. Not a better forecast on ordinary days: the gain is knowledge about the data.", 18, SEC)]], spacing=6)
 
     s = new("w1_demo", W1L)
     cue_card(s, "When", "Prompt (reliable) if filed within", "Click 1 day, then 30 days, then back to 7 days",
@@ -388,25 +354,21 @@ def build():
         tbox(s, x, 200, 560, 90, [[run(head, 24, col, True)], [run(rest, 22, col)]])
         chart(s, f"w2_dbscan_{rad}", x + 70, 290, 0.72)
     tbox(s, L, 790, 1340, 110, [[run("K1  ", 24, INK, True),
-                                 run("the radius decides what a hotspot is; every setting ranks places by volume "
-                                     "again. One coordinate holds 1,443 reports.", 24, INK)]])
+                                 run("the radius decides what a hotspot is; every setting ranks places by volume again. One coordinate holds 1,443 reports.", 24, INK)]])
 
     s = new("w2_loop", W2L)
-    diagram_slide(s, "w2", "The feedback loop compares mix, not volume", build=True)
+    diagram_slide(s, "w2", "The feedback loop compares mix, not volume")
 
     s = new("w2_k2", W2L)
     strip(s, "k2")
     headline(s, "No distinct kinds: a gradient, smooth in space", pt=38)
-    b = band(s, "w2")
+    band(s, "w2")
     chart(s, "w2_before", L + 120, 314, 0.8)
-    after = chart(s, "w2_after", 900, 314, 0.8)
-    key = tbox(s, 1440, 360, 400, 200, [[run("orange: more burglary, theft from vehicle", 20, ORANGE)],
+    chart(s, "w2_after", 900, 314, 0.8)
+    tbox(s, 1440, 360, 400, 200, [[run("orange: more burglary, theft from vehicle", 20, ORANGE)],
                                         [run("blue: more assault, robbery, homicide", 20, BLUE)]])
-    k2 = tbox(s, L, 790, 1340, 130, [[run("K2  ", 24, INK, True),
-                                      run("types only summarise (silhouette 0.24); the mix runs from violence to "
-                                          "property, smooth in space with no coordinate given, almost unrelated "
-                                          "to volume", 22, INK)]])
-    animate(s, [[b, after, key], [k2]])
+    tbox(s, L, 790, 1340, 130, [[run("K2  ", 24, INK, True),
+                                      run("types only summarise (silhouette 0.24); the mix runs from violence to property, smooth in space with no coordinate given, almost unrelated to volume", 22, INK)]])
 
     s = new("w2_demo", W2L)
     cue_card(s, "Where", "Number of types, k", "Move k from 3 to 4, then back to 3",
@@ -426,24 +388,22 @@ def build():
          spacing=18)
 
     s = new("w3_loop", W3L)
-    diagram_slide(s, "w3", "The loop removes codes that name the crime", build=True)
+    diagram_slide(s, "w3", "The loop removes codes that name the crime")
 
     s = new("w3_k2", W3L)
     strip(s, "k2")
     headline(s, "Without the codes that name the crime, F1 drops to 0.67", pt=34)
-    b = band(s, "w3")
+    band(s, "w3")
     sc = 0.78
     ax = 1420 - 760 * sc
     tbox(s, L, 296, 860, 40, [[run("all 215 codes, same records: macro F1 0.86", 22, SEC)]])
-    t2 = tbox(s, ax + 240 * sc - 60, 296, 700, 40, [[run("167 cleaned codes: macro F1 ", 22, SEC),
+    tbox(s, ax + 240 * sc - 60, 296, 700, 40, [[run("167 cleaned codes: macro F1 ", 22, SEC),
                                                       run("0.67", 22, MAG, True)]])
     chart(s, "w3_conf_before", L, 340, sc)
-    after = chart(s, "w3_conf_after", ax, 340, sc)
-    lbl = tbox(s, 1460, 520, 280, 130, [[run("sex offences", 24, MAG, True)], [run("83 → 45", 24, MAG, True)]])
-    foot = tbox(s, L, 888, 1340, 90, [[run("K2  ", 20, INK, True),
-                                       run("most property crimes and simple assault keep their acts; assault grading, "
-                                           "sex offences and fraud are separated much less well", 20, INK)]])
-    animate(s, [[b, after, t2, lbl, foot]])
+    chart(s, "w3_conf_after", ax, 340, sc)
+    tbox(s, 1460, 520, 280, 130, [[run("sex offences", 24, MAG, True)], [run("83 → 45", 24, MAG, True)]])
+    tbox(s, L, 888, 1340, 90, [[run("K2  ", 20, INK, True),
+                                       run("most property crimes and simple assault keep their acts; assault grading, sex offences and fraud are separated much less well", 20, INK)]])
 
     s = new("w3_demo", W3L)
     cue_card(s, "What", "Purity threshold", "Move purity to 0.8, then 0.95, then back to 0.9",
@@ -497,28 +457,24 @@ PRONOUNCE = [("DBSCAN", "dee-bee-scan"), ("PCA", "pee-see-ay"), ("Moran's I", "m
 def timed(wpm):
     t, out = 0, []
     for key, who, fixed, text in SCRIPT:
-        dur = fixed if fixed else max(2, math.ceil(words(text) * 60 / wpm))
+        dur = fixed if fixed else max(2, math.ceil(words(text) * 60 / (SPEED[who] - wpm)))
         out.append((key, who, t, t + dur, text))
         t += dur
     return out
 
 
 def write_script():
-    tl, slow = timeline(), timed(140)
+    tl, slow = timeline(), timed(15)
     total, total140 = tl[-1][3], slow[-1][3]
     lines = ["# Video script", "",
-             f"Word for word, as said aloud. Planned at {WPM} words a minute: **{mmss(total)}**. Read at 140 words a "
-             f"minute: **{mmss(total140)}** (must stay under 4:55; limit 5:00). Demo segments have fixed lengths. "
-             "**Bold** = the one stressed word; ` / ` = a short pause; `[click]` advances a build; other `[...]` are "
-             "actions in the app. Each slide's lines are its speaker notes. Generated by `build_deck.py` from its SCRIPT "
-             "table: edit there, not here. The same lines with numbers as the report prints them are in "
-             "`SCRIPT_numbers.md` (used by check_numbers.py).", "",
-             "| Presenter | From | To | Seconds | Words | At 140 wpm | Slack to 4:55 at 140 |", "|---|---|---|---|---|---|---|"]
+             f"Word for word, as said aloud. Planned at Lohith 170 and the others 155 words a minute: **{mmss(total)}**. "
+             f"15 words a minute slower: **{mmss(total140)}** (limit 5:00). App clips have fixed lengths; `[...]` in a clip's lines are the clicks in the app. Each slide's lines are its speaker notes. Generated by `build_deck.py` from its SCRIPT table: edit there, not here. The same lines with numbers as the report prints them are in `SCRIPT_numbers.md` (used by check_numbers.py).", "",
+             "| Presenter | From | To | Seconds | Words | 15 wpm slower | Slack to 5:00 slower |", "|---|---|---|---|---|---|---|"]
     for who in (LO, SC, AN):
         rows = [r for r in tl if r[1] == who]
         rs = [r for r in slow if r[1] == who]
         lines.append(f"| {who} | {mmss(rows[0][2])} | {mmss(rows[-1][3])} | {rows[-1][3] - rows[0][2]} | "
-                     f"{sum(words(r[4]) for r in rows)} | {rs[-1][3] - rs[0][2]} s | {295 - total140} s for the whole video |")
+                     f"{sum(words(r[4]) for r in rows)} | {rs[-1][3] - rs[0][2]} s | {300 - total140} s for the whole video |")
     lines += ["", "## Say it like this", "", "| Term | Say |", "|---|---|"]
     lines += [f"| {t} | {sound} |" for t, sound in PRONOUNCE]
     lines.append("")

@@ -43,10 +43,10 @@ Counts are reports, not crime. Nothing here predicts crime, and nothing is claim
 
 | | Where |
 |---|---|
-| Report (41 pages, A1 report as Appendix A) | [`report/main.pdf`](report/main.pdf), built from `report/main.tex` |
+| Report (40 pages, A1 report as Appendix A) | [`report/main.pdf`](report/main.pdf), built from `report/main.tex` |
 | Report figures | [`images/`](images/): `Fig1.png` to `Fig24.png`, in report order |
 | Application | Streamlit app in [`app/`](app/): one page per workflow, each feedback loop a live control |
-| Video (under 5 minutes) | [`slides/`](slides/): the deck ([pptx](slides/LatentX_A3_video_final.pptx), [pdf](slides/LatentX_A3_video_final.pdf)), the [script](slides/SCRIPT.md) with timings per member, the [demo plan](slides/DEMO.md) and the [recording guide](slides/RECORDING.md) |
+| Video | Submitted with the assignment. The slides are in [`slides/LatentX_A3_video_final.pdf`](slides/LatentX_A3_video_final.pdf), with the code that builds the deck |
 
 ## Repository
 
@@ -98,8 +98,8 @@ Video deck (Windows, PowerPoint installed; python-pptx in the system Python):
 ```
 .venv/Scripts/python.exe slides/charts.py            # slide charts from workflows/*/outputs
 python slides/excalidraw.py                          # diagrams (.excalidraw, SVG, PNG)
-python slides/build_deck.py                          # deck, speaker notes and SCRIPT.md
-powershell -File slides/finish.ps1                   # final pptx, PDF and slide PNGs
+python slides/build_deck.py                          # deck and speaker notes
+powershell -File slides/finish.ps1                   # final pptx (local), PDF and slide PNGs
 ```
 
 ## Verify
@@ -114,4 +114,4 @@ python slides/check_webcam.py                                # nothing under the
 
 ## AI use
 
-The code, figures, app, report drafts and video were written with an AI coding agent under a written plan and data rules, and the report was independently reviewed with a second AI model. Each member's declaration is in the report's AI Disclosure section.
+We used Claude and ChatGPT for much of the code, the figures, the app and the first drafts of the report and slides, working from our own plan and data rules, and for debugging and LaTeX fixes. ChatGPT also reviewed the code, results and report. We checked every number against the results files. Each member's AI disclosure statement is submitted with the assignment, and the report's AI Disclosure section summarises them.
