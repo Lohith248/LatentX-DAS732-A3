@@ -4,7 +4,7 @@ A visual analytics workflow on official LAPD crime reports, 2020 to 2024. Team L
 
 **Question.** When a model is fitted to LAPD reports, how much of what it learns is the recording process and not the crime, and what is left once that is transformed away?
 
-Each workflow runs the diamond of Keim et al., unrolled: Data, Visualization (the views that showed something), Model, Visualization of the model, Knowledge K1; then a **Feedback loop** that changes the data, and a second iteration (Changed data, Model, Visualization) that ends at Knowledge K2.
+Each workflow runs the unrolled diamond loop of Keim et al.: a first view and model, a diagnostic view, an inference (K1), a feedback loop that transforms the data (T2), and a second iteration (K2).
 
 | Member | Roll | Workflow |
 |---|---|---|
@@ -15,7 +15,7 @@ Each workflow runs the diamond of Keim et al., unrolled: Data, Visualization (th
 ## Deliverables
 
 - Report: `report/main.pdf` (built from `report/main.tex`; the A1 report is Appendix A).
-- Images folder: `images/Fig1.png` to `images/Fig24.png`, numbered in report order.
+- Images folder: `images/Fig1.png` to `images/Fig26.png`, numbered in report order.
 - Application: one Streamlit page per workflow, in which each feedback loop is a live control.
 
 ## Folder map

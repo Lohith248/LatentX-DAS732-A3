@@ -44,6 +44,13 @@ st.title("W3 What: does the MO field say more than the crime code?")
 st.image(str(ROOT / "workflows/w3_what/figures/w3_10_workflow.png"), width="stretch")
 
 # ---------- iteration 1 ----------
+st.header("Iteration 1, first visualization: unrecorded victim fields (from A1)")
+st.columns([0.7, 0.3])[0].image(str(ROOT / "workflows/w3_what/figures/a1_fig26_victim_sex.png"),
+                               width="stretch")  # right 30% empty for the webcam corner
+st.caption(f"A1's chart of recorded victim sex by crime family (A1 report, Fig. 26), made before any A3 model. Victim "
+           f"sex is not recorded for {t['blanks'].loc['Vehicle theft', 'sex_blank']:.1%} of vehicle thefts: whether a "
+           f"field is filled depends on the family, so a classifier could learn the form itself.")
+
 st.header("Iteration 1: a classifier for the crime family")
 st.markdown(f"""
 M1 is a gradient-boosted tree model that predicts the crime family of a record from its **context** (hour,
@@ -82,8 +89,10 @@ with c2:
 - **The weapon field is a label.** It is filled for {t['blanks'].loc['Simple assault', 'weapon_present']:.1%}
   of simple assaults (hands and fists have a weapon code) and
   {t['blanks'].loc['Vehicle theft', 'weapon_present']:.1%} of vehicle thefts (V {cv['weapon_present']:.2f}).
-- **Some codes name the crime**, and a few are on almost every record. Use the thresholds below.
+- **Some codes sit almost only in one family**, most of them naming it, and a few are on almost every record.
 """)
+st.success("K1: the classifier reads how the form was filled in (blank fields, the weapon field, codes that sit "
+           "almost only in one family), not what happened. The feedback loop removes that signal.")
 
 st.header("Feedback loop: remove the paperwork signal")
 c1, c2 = st.columns(2)
@@ -91,35 +100,37 @@ purity = c1.select_slider("Purity threshold (remove codes with this share or mor
                           value=c["purity"], key="purity")
 frequency = c2.select_slider("Frequency threshold (remove codes on more than this share of coded records)",
                              GRID_FREQUENCY, value=c["frequency"], key="frequency")
+st.info("The sliders update the purity chart, the grid score and the lift chart, and filter the saved rules. The "
+        "confusion matrices, the recall table and the rule scatter below use the saved run (purity 0.9, frequency 0.2).")
 stats = t["stats"]
 removed = F.removed_codes(stats, purity, frequency)
 kept = F.kept_codes(stats, purity, frequency)
 st.plotly_chart(figures.fig_purity(stats, removed, purity, frequency, names), width="stretch")
 g = t["grid"].query("purity == @purity and frequency == @frequency").iloc[0]
-m = st.columns(4)
-m[0].metric("Codes kept", f"{len(kept)}")
-m[1].metric("Removed as definitional", f"{len(removed['definitional'])}")
-m[2].metric("Removed as generic", f"{len(removed['generic'])}")
-m[3].metric("Cleaned-MO model, macro F1 (grid sample)", f"{g['macro_f1']:.3f}")
+m = st.columns([1, 1, 1, 1, 2])  # last column empty: the webcam covers the bottom-right corner of the recording
+m[0].metric("Cleaned-MO model, macro F1 (grid sample)", f"{g['macro_f1']:.3f}")
+m[1].metric("Codes kept", f"{len(kept)}")
+m[2].metric("Removed as definitional", f"{len(removed['definitional'])}")
+m[3].metric("Removed as generic", f"{len(removed['generic'])}")
 with st.expander("Removed codes, with the LAPD description"):
     rem = stats[stats["code"].isin(removed["definitional"] | removed["generic"])]
     st.dataframe(rem[["code", "description", "records", "frequency", "purity", "top_family"]], hide_index=True)
-st.caption("A definitional code is not just a good predictor: its LAPD description names the crime (for "
-           "example 'ATM theft with PIN number' for identity theft). Removing it is the point, not a loss. "
+st.columns([0.7, 0.3])[0].caption("Codes are removed by purity only. The LAPD descriptions show that most removed codes name the crime "
+           "(for example 'ATM theft with PIN number' for identity theft) and that a few are specific acts. "
            "Vehicle theft is left out of the MO analysis because its MO field is blank by recording practice.")
 
 # ---------- iteration 2 ----------
 st.header("Iteration 2: what the cleaned codes still say")
-st.markdown(f"Same records for every model: coded records without vehicle theft, test on 2023 "
+st.columns([0.7, 0.3])[0].markdown(f"Same records for every model: coded records without vehicle theft, test on 2023 "
             f"({m2['test']:,} records). Models, tables and rules below use the default thresholds "
             f"(purity {c['purity']}, frequency {c['frequency']}); the rule table drops rules with codes removed "
             f"at the thresholds chosen above (rules for codes kept only at looser thresholds are not shown).")
-m = st.columns(3)
+m = st.columns([1, 1, 1, 0.9])  # same: keep the bottom-right corner clear
 for col, (key, label) in zip(m, [("context_mo", "Context and all codes"), ("mo_all", "All codes only"),
                                  ("cleaned_mo", "Cleaned codes only (M2)")]):
-    col.metric(label, f"accuracy {m2[key]['accuracy']:.2f}", f"macro F1 {m2[key]['macro_f1']:.2f}", delta_color="off")
-st.plotly_chart(figures.fig_confusion_pair(m2["context_mo"], m2["cleaned_mo"], m2["families"],
-                                           ["Context and all MO codes", "Cleaned MO codes only"]), width="stretch")
+    col.metric(label, f"accuracy {m2[key]['accuracy']:.2f}", f"macro F1 {m2[key]['macro_f1']:.2f}", delta_color="off", delta_arrow="off")
+st.plotly_chart(figures.fig_confusion_pair(m2["mo_all"], m2["cleaned_mo"], m2["families"],
+                                           ["All 215 MO codes", "Cleaned MO codes only"]), width="stretch")
 rec = pd.DataFrame({"All codes": m2["mo_all"]["recall"], "Cleaned codes": m2["cleaned_mo"]["recall"],
                     "Cleaned codes, records with a code left": m2["empty_after_cleaning"]["recall_coded"]})
 st.dataframe(rec.style.format("{:.2f}"), width="stretch")
@@ -164,7 +175,7 @@ st.markdown(f"""
 **K1. The classifier reads the form, not the event.** Blank flags alone reach accuracy
 {ladder['flags']['accuracy']:.2f} against {ladder['majority']['accuracy']:.2f}; the weapon field is filled for
 almost every assault and almost no theft; {len(c['definitional'])} of {r['data']['codes_studied']} common codes
-put {c['purity']:.0%} or more of their records in one family, and their LAPD descriptions name the crime. A linear
+put {c['purity']:.0%} or more of their records in one family, and most of their LAPD descriptions name the crime. A linear
 baseline does as well as the trees (macro F1 {m1['logistic']['macro_f1']:.2f} against
 {m1['trees']['macro_f1']:.2f}): the score is a lookup.
 

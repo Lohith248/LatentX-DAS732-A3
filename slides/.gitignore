@@ -1,0 +1,13 @@
+# Rebuilt by build_deck.py / finish.ps1
+LatentX_A3_video_final_raw.pptx
+rendered/
+diagrams/*-crop.png
+__pycache__/
+
+# Team working notes and recording guides, kept locally
+design_pack/
+*.md
+demo_notes/
+
+# The recording copy of the deck (holds our narration and camera); the PDF is the shared version
+LatentX_A3_video_final.pptx

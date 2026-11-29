@@ -294,7 +294,7 @@ def check_w3() -> None:
     check("W3: link to W1 has 5,918 records dated days 1-3 and 4,962 dated days 4-28",
           (int(g13.sum()), int(g428.sum())) == (5918, 4962) == (idt["days_1_3"]["records"], idt["days_4_28"]["records"]),
           f"{int(g13.sum())}, {int(g428.sum())}")
-    share = {c: tuple(round(core.loc[g & ~blank, "mocodes"].str.split().map(lambda s: c in s).mean(), 4)
+    share = {c: tuple(round(core.loc[g & ~blank, "mocodes"].str.split().map(lambda s, c=c: c in s).mean(), 4)
                       for g in (g13, g428)) for c in ("0922", "0100")}
     check("W3: link codes 0922 (0.4345 / 0.1503) and 0100 (0.5059 / 0.2917)",
           share == {"0922": (0.4345, 0.1503), "0100": (0.5059, 0.2917)}, str(share))
