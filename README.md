@@ -60,7 +60,7 @@ workflows/
 app/                  Home.py and pages/ (When, Where, What); reads only committed outputs
 report/               main.tex, sections/, refs.bib, the A1 appendix, collect_images.py
 images/               report figures FigN.png, written by report/collect_images.py
-slides/               video deck, script, demo plan, recording guide, and the code that builds them
+slides/               the video slides (PDF) and the code that builds the deck
 data/reference/       small lookups: crime and premise families, area to bureau, district polygons, MO codes
 tests/                unit tests, an app smoke test, and verify.py (headline numbers recomputed from the data)
 ```
@@ -73,16 +73,31 @@ The source is the A1 freeze, `Crime_Data_from_2020_to_2024.csv` (1,004,894 rows,
 
 Models are fitted and compared on occurrence dates 2020 to 2023 (877,327 records). The file is incomplete after LAPD's records-system change on 7 March 2024; W1 uses 2024 only to measure that gap. Addresses are hundred-block, so nothing is claimed below reporting-district level. Victim descent is never a predictor.
 
-## Run
+## Preprocessing
 
-Python 3.12. From this folder:
+Nothing is plotted from the raw CSV. [`shared/prepare.py`](shared/prepare.py) is the one shared preprocessing step, and every workflow reads its output, `data/processed/incidents.parquet` (1,004,894 rows, one per report, 26 columns):
+
+1. Check the CSV against its SHA-256 hash; stop if it differs. Keep every row.
+2. Parse the occurrence and report dates and the time of occurrence; compute the reporting delay in days (no report is dated before its occurrence).
+3. Turn blank or whitespace-only text into missing values, so missing counts mean something; zero-pad area, district and time codes.
+4. Map each crime description to one of ten crime families and each premise to a premise family, with the A1 maps in `data/reference/`; stop if a description has no family.
+5. Set coordinates at 0,0 (2,240 records) to missing; add the bureau from the area code; flag the 2020-2023 rows (`in_core`).
+6. Drop victim descent, the cross street and the secondary crime codes.
+
+Row and missing-value counts are written to [`shared/outputs/prepare_stats.json`](shared/outputs/prepare_stats.json). Each workflow then builds its own tables from the parquet (its `data.py`): daily counts by delay and family for W1, district crime mixes for W2, MO-code baskets for W3.
+
+## Reproduce the results
+
+Python 3.12 and [uv](https://docs.astral.sh/uv/). Put the frozen CSV at `../A1/Crime_Data_from_2020_to_2024.csv`, then from this folder:
 
 ```
 uv venv .venv
 uv pip sync requirements.lock --python .venv/Scripts/python.exe
-.venv/Scripts/python.exe run_all.py                  # about 20 min
+.venv/Scripts/python.exe run_all.py                  # preprocessing, then W1, W2, W3: every table, result and figure (about 20 min)
 .venv/Scripts/streamlit.exe run app/Home.py          # the app, at http://localhost:8501
 ```
+
+The app reads only the committed results, so it runs without the CSV: skip `run_all.py`.
 
 Report (MiKTeX or TeX Live):
 
